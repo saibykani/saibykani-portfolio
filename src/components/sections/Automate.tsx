@@ -181,7 +181,7 @@ export default function Automate() {
           </ol>
         </div>
 
-        <div className={s.stage} ref={stage} data-step={step} data-ok={t.ok} data-taps={t.taps} data-still={still || undefined} aria-hidden="true">
+        <div className={s.stage} ref={stage} data-step={step} data-ok={t.ok} data-taps={t.taps} data-still={still || undefined} data-away={!visible || undefined} aria-hidden="true">
           <div className={s.sun} />
           {step === 3 && !still && <div className={s.wave} />}
           <div className={s.scene}>

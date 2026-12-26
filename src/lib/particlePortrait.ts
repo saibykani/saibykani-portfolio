@@ -234,9 +234,9 @@ export async function createPortrait(
     last = now;
     const s = Math.min(dt, 50) / 1000;
     time += s;
-    form = Math.min(1, form + s / 2.1);
+    form = Math.min(1, form + s / 1.25);
     shock += s;
-    if (form > 0.86) photo = Math.min(1, photo + s / 1.1);
+    if (form > (small ? 0.02 : 0.5)) photo = Math.min(1, photo + s / 0.7);
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, s * 9);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, s * 9);
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, s * 4);

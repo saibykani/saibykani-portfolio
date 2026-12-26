@@ -27,7 +27,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .name { animation: arrive 1.5s var(--ease) both; }
   .roles, .lead, .actions { animation: up 0.9s var(--ease) 0.25s both; }
-  .facts li { animation: surface 1s var(--ease) calc(2.3s + var(--i) * 0.18s) both; }
+  .facts li { animation: surface 1s var(--ease) calc(1.3s + var(--i) * 0.18s) both; }
   @keyframes surface { from { opacity: 0; scale: 0.6; } }
   @keyframes arrive { from { font-stretch: 50%; } }
   @keyframes up { from { opacity: 0; transform: translateY(1.2rem); } }

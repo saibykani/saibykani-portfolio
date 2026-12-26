@@ -22,6 +22,7 @@ export default function Solved() {
   const root = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const [run, setRun] = useState(false);
+  const [near, setNear] = useState(false);
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
@@ -32,9 +33,13 @@ export default function Solved() {
       sync();
     }, { threshold: 0.35 });
     io.observe(root.current!);
+    // Drawings stop completely once the deck leaves the screen
+    const edge = new IntersectionObserver(([e]) => setNear(e.isIntersecting));
+    edge.observe(root.current!);
     const off = onMotionChange(sync);
     return () => {
       io.disconnect();
+      edge.disconnect();
       off();
     };
   }, []);
@@ -65,7 +70,7 @@ export default function Solved() {
               <p>{x.did}</p>
               <p className={s.stat}><b><Num>{x.stat}</Num></b>{x.label}</p>
             </div>
-            <div className={s.art}><SolvedArt n={i} /></div>
+            <div className={s.art} data-live={near ? "on" : "off"}>{near && <SolvedArt n={i} />}</div>
           </div>
           <div className={s.nav}>
             <div className={s.bars}>
