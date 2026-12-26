@@ -6,6 +6,7 @@ import Automate from "@/components/sections/Automate";
 import LoadTest from "@/components/sections/LoadTest";
 import Evaluate from "@/components/sections/Evaluate";
 import Work from "@/components/sections/Work";
+import Solved from "@/components/sections/Solved";
 import Experience from "@/components/sections/Experience";
 import Certifications from "@/components/sections/Certifications";
 import FitCheck from "@/components/sections/FitCheck";
@@ -27,6 +28,7 @@ export default function Home() {
         <Evaluate />
         <Seam from="var(--crimson)" to="var(--orange)" seed={4} />
         <Work />
+        <Solved />
         <Seam from="var(--orange)" to="var(--amber)" seed={5} />
         <Experience />
         <Seam from="var(--amber)" to="var(--pale)" seed={6} />

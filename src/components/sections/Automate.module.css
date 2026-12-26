@@ -40,6 +40,11 @@
 .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-100%); }
 .stage[data-step="1"] .card::after { animation: sheen 1.5s ease-in-out 0.3s; }
 @keyframes sheen { to { transform: translateX(100%); } }
+.upi { flex-direction: row; align-items: center; gap: 1.1em; color: var(--ink); background: linear-gradient(125deg, #ffd98c, #ffbc42); }
+.upi .number { font-size: 1em; }
+.upi { padding-inline: 0.9em; gap: 0.8em; }
+.upi svg { flex: none; width: 6.2em; padding: 0.5em; border-radius: 0.7em; background: #fff; }
+.upi b { display: block; font-size: 1.6em; line-height: 1.2; }
 .chip { width: 2.3em; height: 1.7em; border-radius: 0.4em; background: linear-gradient(135deg, #fff3d0, #ffbc42); }
 .number { overflow: hidden; white-space: nowrap; width: max-content; font-size: 1.12em; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 .stage[data-step="1"] .number { animation: type 1.4s steps(19) both; }
@@ -83,7 +88,7 @@
   .intro h2 { font-size: 7.8vw; }
   .stage { min-height: 43em; margin-top: 1rem; font-size: clamp(0.7rem, 3.2vw, 1rem); }
   .script { margin-top: 1rem; }
-  .tabs { gap: 0.4rem 0.8rem; justify-content: space-between; font-size: min(1rem, 3.7vw); }
+  .tabs { gap: 0.4rem 0.8rem; font-size: min(1rem, 3.7vw); }
   .api { right: 60%; top: 15%; }
   .db { left: 52%; bottom: 9%; }
   .stage:is([data-step="3"], [data-step="4"], [data-step="5"]) .api { transform: translate3d(0, 0, 2em); }

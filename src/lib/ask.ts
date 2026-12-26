@@ -11,6 +11,7 @@ export const JUMPS = [
   { label: "Performance", href: "#performance", nav: true },
   { label: "AI testing", href: "#ai", nav: true },
   { label: "Work", href: "#work", nav: true },
+  { label: "Problems I’ve solved", href: "#solved" },
   { label: "Experience", href: "#experience", nav: true },
   { label: "Certifications", href: "#certifications" },
   { label: "Check my fit for a job", href: "#fit" },
@@ -38,7 +39,7 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
   {
     weight: 3,
     keys: ["performance", "jmeter", "load", "stress", "spike", "endurance", "grafana", "scalability"],
-    reply: { title: "Performance testing", body: [cat(2).skills.join(", "), ...job.contributions["Performance Engineering"].slice(0, 2)], links: [{ label: "Run the load test demo", href: "#performance" }] },
+    reply: { title: "Performance testing", body: [cat(2).skills.join(", "), ...job.contributions["Performance Engineering"].slice(0, 2)], links: [{ label: "Watch the load test", href: "#performance" }] },
   },
   {
     weight: 3,
@@ -74,6 +75,11 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
     weight: 4,
     keys: ["contact", "email", "mail", "phone", "call", "hire", "hiring", "reach", "linkedin", "github", "available"],
     reply: { title: "Contact Sai", body: [personal.email, personal.phone], links: [{ label: "Send a message", href: "#contact" }, { label: "Check a job description", href: "#fit" }, { label: "LinkedIn", href: personal.linkedin }, { label: "GitHub", href: personal.github }] },
+  },
+  {
+    weight: 4,
+    keys: ["problem", "challenge", "bug", "flaky", "webhook", "leak"],
+    reply: { title: "Problems I’ve solved", body: ["A memory leak at three times peak, flaky tests, late messages, and a two-day test run cut to three hours."], links: [{ label: "Watch the slides", href: "#solved" }] },
   },
   {
     weight: 5,

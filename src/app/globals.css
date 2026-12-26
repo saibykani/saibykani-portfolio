@@ -111,6 +111,7 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
     @keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
   } }
 }
+@media print { html, body { background: #fff; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,11 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, FileText, Pause, Play } from "lucide-react";
 import { reducedMotion } from "@/lib/thermal";
+import Num from "@/components/Num";
+import data from "@/data/resumeData.json";
 import { setPaused } from "@/lib/motion";
 import type { Portrait } from "@/lib/particlePortrait";
 import s from "./Hero.module.css";
+
+const { kpis } = data.experience[0];
+const FACTS: [string, string][] = [
+  [kpis.testCases, "test cases"],
+  [kpis.apisTested, "APIs tested"],
+  [kpis.peakLoad, "peak load, handled"],
+];
 
 export default function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -41,8 +51,8 @@ export default function Hero() {
   return (
     <section className={s.hero} id="top">
       <div className={s.glow} aria-hidden />
-      <canvas ref={canvas} className={s.canvas} data-state={state} role="img" aria-label="Portrait of Sai Krishna Bykani drawn in heat-coloured particles" />
-      {state === "fallback" && <div className={s.fallback} aria-hidden />}
+      <Image src="/portrait.webp" alt="" width={900} height={1125} priority sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} data-state={state} />
+      <canvas ref={canvas} className={s.canvas} data-state={state} role="img" aria-label="Portrait of Sai Krishna Bykani" />
 
       <div className={`wrap ${s.content}`}>
         <div className={s.text}>
@@ -58,6 +68,12 @@ export default function Hero() {
             <a className="btn ghost" href="/resume">Résumé <FileText aria-hidden /></a>
           </div>
         </div>
+
+        <ul className={s.facts}>
+          {FACTS.map(([n, label], i) => (
+            <li key={label} style={{ "--i": i } as React.CSSProperties}><b><Num>{n}</Num></b>{label}</li>
+          ))}
+        </ul>
 
         {state === "live" && (
           <button type="button" className={s.pause} onClick={() => { setPaused(!paused); setPausedState(!paused); }}>

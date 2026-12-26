@@ -4,12 +4,15 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Check, Lock, X } from "lucide-react";
 import Heading from "@/components/Heading";
 import { isPaused, onMotionChange } from "@/lib/motion";
-import { reducedMotion } from "@/lib/thermal";
+import { reducedMotion, seeded } from "@/lib/thermal";
 import s from "./Automate.module.css";
 
 const TESTS = [
   {
     name: "Card approved",
+    method: "card",
+    button: "Pay ₹2,499",
+    note: "₹2,499 paid",
     card: "4111 1111 1111 1111",
     taps: 1,
     ok: true,
@@ -22,6 +25,9 @@ const TESTS = [
   },
   {
     name: "Card declined",
+    method: "card",
+    button: "Pay ₹2,499",
+    note: "You have not been charged",
     card: "4000 0000 0000 0002",
     taps: 1,
     ok: false,
@@ -34,6 +40,9 @@ const TESTS = [
   },
   {
     name: "Pay tapped twice",
+    method: "card",
+    button: "Pay ₹2,499",
+    note: "₹2,499 paid",
     card: "4111 1111 1111 1111",
     taps: 2,
     ok: true,
@@ -44,7 +53,61 @@ const TESTS = [
     ledger: "₹2,499",
     ledgerNote: "Charged once, not twice",
   },
+  {
+    name: "UPI payment",
+    method: "upi",
+    button: "Pay by UPI",
+    note: "₹2,499 paid by UPI",
+    card: "customer@upi",
+    taps: 1,
+    ok: true,
+    steps: ["Given a basket worth ₹2,499", "When the customer chooses UPI", "And approves it in their app", "Then the payment is approved", "And the money reaches the right merchant"],
+    result: "Payment approved",
+    api: "SUCCESS",
+    apiNote: "UPI reference returned",
+    ledger: "₹2,499",
+    ledgerNote: "Credited to the merchant",
+  },
+  {
+    name: "Bank goes silent",
+    method: "card",
+    button: "Pay ₹2,499",
+    note: "Your money is on its way back",
+    card: "4111 1111 1111 1111",
+    taps: 1,
+    ok: false,
+    steps: ["Given a basket worth ₹2,499", "When the customer enters a valid card", "And the bank never replies", "Then the payment is reversed", "And the customer is not out of pocket"],
+    result: "Payment reversed",
+    api: "TIMEOUT",
+    apiNote: "Reversal sent by itself",
+    ledger: "₹0",
+    ledgerNote: "Charge and reversal cancel out",
+  },
+  {
+    name: "Refund",
+    method: "card",
+    button: "Refund ₹2,499",
+    note: "₹2,499 on its way back",
+    card: "4111 1111 1111 1111",
+    taps: 1,
+    ok: true,
+    steps: ["Given an order already paid for", "When the merchant opens it", "And taps Refund", "Then the refund is accepted", "And it can’t be refunded a second time"],
+    result: "Refund accepted",
+    api: "REFUNDED",
+    apiNote: "Amount matches the order",
+    ledger: "−₹2,499",
+    ledgerNote: "One refund recorded",
+  },
 ];
+// A made-up pattern that looks like a QR code; it does not scan to anything
+const QR = (() => {
+  const rnd = seeded(5);
+  let d = "";
+  const eye = (x: number, y: number) => (x < 5 && y < 5) || (x > 9 && y < 5) || (x < 5 && y > 9);
+  for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) if (!eye(x, y) && rnd() > 0.5) d += `M${x} ${y}h1v1h-1z`;
+  for (const [x, y] of [[0, 0], [11, 0], [0, 11]]) d += `M${x} ${y}h4v4h-4zM${x + 1} ${y + 1}v2h2v-2z`;
+  return d;
+})();
 const HOLD = [1100, 2000, 1700, 1700, 1500, 3200]; // ms on each step, then on the finished test
 const DONE = HOLD.length - 1;
 
@@ -131,16 +194,23 @@ export default function Automate() {
                   </span>
                   <span>Running shoes<b>₹2,499</b></span>
                 </div>
-                <div className={s.card}>
-                  <span className={s.chip} />
-                  <span className={s.number} key={`${test}-${step >= 1}`}>{step >= 1 ? t.card : "•••• •••• •••• ••••"}</span>
-                  <span className={s.cardFoot}><span>Test card</span><span>12/30</span></span>
-                </div>
-                <div className={s.pay}><span>{step === 2 ? "Processing…" : "Pay ₹2,499"}</span></div>
+                {t.method === "upi" ? (
+                  <div className={`${s.card} ${s.upi}`}>
+                    <svg viewBox="0 0 15 15" shapeRendering="crispEdges"><path d={QR} fill="#0b0812" /></svg>
+                    <span><b>UPI</b><span className={s.number} key={`${test}-${step >= 1}`}>{step >= 1 ? t.card : "Your UPI ID"}</span></span>
+                  </div>
+                ) : (
+                  <div className={s.card}>
+                    <span className={s.chip} />
+                    <span className={s.number} key={`${test}-${step >= 1}`}>{step >= 1 ? t.card : "•••• •••• •••• ••••"}</span>
+                    <span className={s.cardFoot}><span>Test card</span><span>12/30</span></span>
+                  </div>
+                )}
+                <div className={s.pay}><span>{step === 2 ? "Processing…" : t.button}</span></div>
                 <div className={s.result}>
                   <span>{t.ok ? <Check /> : <X />}</span>
                   <b>{t.result}</b>
-                  <em>{t.ok ? "₹2,499 paid" : "You have not been charged"}</em>
+                  <em>{t.note}</em>
                 </div>
                 <span className={s.finger} />
               </div>

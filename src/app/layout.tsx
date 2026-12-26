@@ -5,7 +5,7 @@ import "./globals.css";
 
 const title = "Sai Krishna Bykani | Automation, Performance & AI Test Engineer";
 const description =
-  "Test engineer for payment systems in Hyderabad. Automation with Selenium and REST Assured, load testing with JMeter, and AI evaluation. Try the live load test.";
+  "Test engineer for payment systems in Hyderabad. Automation with Selenium and REST Assured, load testing with JMeter, and AI evaluation. Watch a payment get tested live.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://saibykani-portfolio.vercel.app"),
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Reveal animations only hide content when scripts can bring it back */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <noscript><style>{"#top{background:#0b0812 url(/portrait.webp) 80% 0/auto 100% no-repeat}"}</style></noscript>
+        <noscript><style>{"#top img{opacity:1!important}"}</style></noscript>
       </head>
       <body>{children}</body>
     </html>

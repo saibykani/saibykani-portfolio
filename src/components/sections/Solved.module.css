@@ -1,0 +1,72 @@
+.section { background: var(--orange); padding-top: 0; }
+.section h2 { color: var(--ink); }
+.deck { position: relative; margin-top: clamp(2rem, 4vw, 3.5rem); border-radius: 1.6rem; overflow: hidden; background: var(--ink); box-shadow: 0 1.8rem 4rem rgb(77 17 89 / 0.35); }
+.slide { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem; min-height: clamp(30rem, 44vw, 38rem); padding: clamp(1.5rem, 4vw, 4rem); padding-bottom: 6.5rem; }
+.copy h3 { font-family: var(--display); font-weight: 820; font-size: clamp(1.8rem, 3.9vw, 3.6rem); line-height: 1; letter-spacing: -0.025em; text-wrap: balance; margin-bottom: 1.5rem; }
+.copy p { max-width: 32rem; margin-top: 0.7rem; font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.5; }
+.copy .stat { margin-top: 1.7rem; font-weight: 600; }
+.stat b { display: block; font-family: var(--display); font-weight: 850; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1; color: var(--amber); }
+.art svg { width: 100%; height: auto; max-height: 30rem; overflow: visible; }
+
+.nav { position: absolute; left: clamp(1.5rem, 4vw, 4rem); right: clamp(1.5rem, 4vw, 4rem); bottom: 1.6rem; display: flex; align-items: center; gap: 0.6rem; }
+.bars { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-right: 0.6rem; }
+.bars button { height: 2.75rem; display: grid; align-items: center; position: relative; }
+.bars button::before { content: ""; grid-area: 1 / 1; height: 5px; border-radius: 5px; background: rgb(247 239 230 / 0.3); }
+.bars span { grid-area: 1 / 1; height: 5px; border-radius: 5px; background: var(--amber); transform: scaleX(0); transform-origin: left; }
+.bars span[data-state="done"] { transform: none; }
+.bars span[data-state="now"] { transform: scaleX(0.02); }
+.arrow { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 0.8rem; background: var(--bone); color: var(--ink); transition: background-color 0.2s; }
+.arrow:hover { background: var(--amber); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bars span[data-state="now"] { animation: fill linear forwards; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: none; } }
+  .deck[data-run="off"] .bars span { animation-play-state: paused; }
+  .slide { animation: iris 1s var(--ease); }
+  @keyframes iris { from { clip-path: circle(0 at 88% 92%); } to { clip-path: circle(150% at 88% 92%); } }
+  .copy > * { animation: come 0.8s var(--ease) both 0.25s; }
+  .copy > :nth-child(2) { animation-delay: 0.38s; }
+  .copy > :nth-child(3) { animation-delay: 0.5s; }
+  .copy > :nth-child(4) { animation-delay: 0.65s; }
+  @keyframes come { from { opacity: 0; transform: translateY(1.6rem); } }
+
+  .hand { transform-origin: 220px 200px; animation: wind 2.6s cubic-bezier(0.6, 0, 0.2, 1) 0.5s both; }
+  @keyframes wind { from { transform: rotate(360deg); } to { transform: rotate(22.5deg); } }
+  .tickOff { animation: off 0.3s calc(0.5s + var(--k) * 50ms) both; }
+  .rise { animation: rise 6.5s ease-in both 0.4s; }
+  .slosh { animation: slosh var(--d) linear infinite; }
+  @keyframes slosh { to { translate: 330px 0; } }
+  .bubble { animation: bubble 2.8s ease-in infinite; animation-delay: calc(var(--k) * -0.63s); }
+  .steady { animation: settle 0.5s var(--ease) calc(var(--k) * 0.3s) both; }
+  .flaky { animation: flicker 0.42s steps(1) 7 both, heal 0.5s calc(2.9s + var(--k) * 0.6s) both; }
+  .ping { transform-origin: 100px 200px; animation: ping 2.4s ease-out calc(var(--k) * 0.8s) infinite; }
+  .reply { offset-path: path("M340 200C280 310 160 310 100 200"); animation: reply 6s ease-in-out both; }
+  .got { stroke-dasharray: 1; animation: draw 0.5s 5.7s both; }
+  .left { animation: fromLeft 0.7s var(--ease) calc(0.3s + var(--k) * 90ms) both; }
+  .right { animation: fromRight 0.7s var(--ease) calc(0.4s + var(--k) * 90ms) both; }
+  .odd { animation: found 4.6s var(--ease) 0.7s both; }
+  .link { animation: show 0.3s calc(1.4s + var(--k) * 130ms) both; }
+  .linkOdd { animation: show 0.3s 4.7s both; }
+}
+.tickOff { opacity: 0.16; }
+.rise { transform: translateY(80px); }
+.reply { offset-path: path("M340 200C280 310 160 310 100 200"); offset-distance: 50%; }
+@keyframes off { from { opacity: 1; } to { opacity: 0.16; } }
+@keyframes rise { from { transform: translateY(350px); } to { transform: translateY(62px); } }
+@keyframes bubble { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-300px); opacity: 0; } }
+@keyframes settle { from { opacity: 0; } }
+@keyframes flicker { 0% { fill: #6ee7b7; } 50% { fill: #f26a28; } }
+@keyframes heal { from { fill: #f26a28; } to { fill: #6ee7b7; } }
+@keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.1); opacity: 0; } }
+@keyframes reply { 0%, 45% { offset-distance: 0%; opacity: 0; } 50% { opacity: 1; } 94% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fromLeft { from { opacity: 0; transform: translateX(-90px); } }
+@keyframes fromRight { from { opacity: 0; transform: translateX(90px); } }
+@keyframes found { 0% { opacity: 0; transform: translateX(120px); } 15%, 62% { opacity: 1; transform: translateX(46px); fill: #ff5a3c; } 72% { transform: translateX(52px); fill: #ff5a3c; } 88%, 100% { transform: none; } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 56rem) {
+  .slide { grid-template-columns: 1fr; align-content: start; min-height: 46rem; gap: 1.2rem; }
+  .art { order: -1; }
+  .art svg { height: 15rem; }
+}

@@ -5,7 +5,7 @@
 const VERT = `#version 300 es
 precision highp float;
 in vec4 a; // x, y, brightness, seed
-uniform float uTime, uForm, uScroll, uPx, uShock;
+uniform float uTime, uPhoto, uForm, uScroll, uPx, uShock;
 uniform vec2 uScale, uOffset, uPointer, uTilt, uShockAt;
 out float vHeat; out float vAlpha;
 float h(float n){ return fract(sin(n)*43758.5453); }
@@ -24,7 +24,7 @@ void main(){
   float sweep=exp(-band*band*90.)*step(.99,uForm);
   p.x+=sweep*(h(seed*61.)-.5)*.09; p.y+=sweep*.02;
   // a few embers rise off the shoulders
-  float ember=step(.975,h(seed*311.)), life=fract(uTime*.16+seed*9.);
+  float ember=step(.95,h(seed*311.))*step(lum,.3)*max(step(.5,abs(a.x)),step(.62,a.y)), life=fract(uTime*.16+seed*9.);
   p+=ember*vec2(sin(seed*50.+life*5.)*.14,life*.8);
   // the pointer warms the skin and lifts it slightly, never opening a gap
   vec2 d=p-uPointer; float g=exp(-dot(d,d)*16.);
@@ -34,14 +34,16 @@ void main(){
   float ring=exp(-r*r*40.)*max(0.,1.-uShock*.75);
   p+=normalize(e+1e-4)*ring*(.015+.035*h(seed*77.));
   // bright areas sit closer, so tilting reads as depth
-  p+=uTilt*(lum-.35)*.13;
+  p+=uTilt*(lum-.35)*.13*(1.-uPhoto);
   p=mix(cloud,p,f);
   p.y+=uScroll*(.35+h(seed*7.)*1.4); p.x+=(h(seed*23.)-.5)*uScroll*1.5;
   gl_Position=vec4(p*uScale+uOffset,0.,1.);
   float hot=g*.2+sweep*.3+ring*.3;
-  gl_PointSize=uPx*(1.15+lum*1.5+hot*3.)*(ember>.5?1.4:1.);
+  gl_PointSize=uPx*(1.15+lum*1.5+hot*3.*(1.-uPhoto*.75))*(ember>.5?1.4:1.);
   vHeat=clamp(pow(lum,.62)*.84+hot+ember*.35*(1.-life),0.,1.);
-  vAlpha=(.34+lum*.66+hot)*(ember>.5?1.-life:1.)*mix(.5,1.,f)*(1.-smoothstep(.35,1.,uScroll));
+  // once the photo is showing it stays clean: only the rising embers remain
+  float seen=1.-uPhoto;
+  vAlpha=(.34+lum*.66+hot)*(ember>.5?smoothstep(.1,.35,life)*(1.-life):seen)*mix(.5,1.,f)*(1.-smoothstep(.35,1.,uScroll));
 }`;
 
 const FRAG = `#version 300 es
@@ -128,6 +130,7 @@ export async function createPortrait(
     return null;
   }
 
+  const host = canvas.parentElement!;
   const map = await loadMap("/portrait-map.webp");
   if (opts.cancelled()) return null;
   const small = window.innerWidth < 760;
@@ -159,13 +162,14 @@ export async function createPortrait(
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const u = Object.fromEntries(
-    ["uTime", "uShock", "uShockAt", "uForm", "uScroll", "uPx", "uScale", "uOffset", "uPointer", "uTilt"].map((n) => [
+    ["uTime", "uPhoto", "uShock", "uShockAt", "uForm", "uScroll", "uPx", "uScale", "uOffset", "uPointer", "uTilt"].map((n) => [
       n,
       gl.getUniformLocation(prog, n),
     ]),
   );
 
   let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+  let photo = opts.still ? 1 : 0;
   let shock = 9; // seconds since the last click
   let form = opts.still ? 1 : 0;
   let time = 0;
@@ -192,7 +196,14 @@ export async function createPortrait(
     const ph = narrow ? Math.min(h * 0.72, w * 1.3) : Math.min(h * 1.02, w * 0.78);
     const pw = (ph * map.width) / map.height;
     scale = [pw / w, ph / h];
-    offset = narrow ? [0, 1 - ph / h - 0.1] : [0.32, -0.13];
+    // Keep the white shirt clear of the end of the name, whatever the screen width
+    const nameEnd = Math.max(w * 0.04, (w - 1312) / 2) + Math.min(144, w * 0.084) * 7.1;
+    const clearX = Math.min(0.5, Math.max(0.41, ((nameEnd + pw * 0.1) / w) * 2 - 1));
+    offset = narrow ? [0, 1 - ph / h - 0.1] : [clearX, -0.13];
+    host.style.setProperty("--pw", `${pw}px`);
+    host.style.setProperty("--ph", `${ph}px`);
+    host.style.setProperty("--px", `${((offset[0] + 1) / 2) * w}px`);
+    host.style.setProperty("--py", `${((1 - offset[1]) / 2) * h}px`);
     gl.uniform2f(u.uScale, ...scale);
     gl.uniform2f(u.uOffset, ...offset);
     gl.uniform1f(u.uPx, (ph / 760) * 1.22 * dpr * (narrow ? 1.45 : 1));
@@ -204,6 +215,9 @@ export async function createPortrait(
 
   const draw = () => {
     gl.uniform1f(u.uTime, time);
+    const clear = photo * (1 - Math.min(1, scroll * 5));
+    gl.uniform1f(u.uPhoto, clear);
+    host.style.setProperty("--photo", clear.toFixed(3));
     gl.uniform1f(u.uShock, shock);
     gl.uniform1f(u.uForm, form);
     gl.uniform1f(u.uScroll, scroll);
@@ -222,6 +236,7 @@ export async function createPortrait(
     time += s;
     form = Math.min(1, form + s / 2.1);
     shock += s;
+    if (form > 0.86) photo = Math.min(1, photo + s / 1.1);
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, s * 9);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, s * 9);
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, s * 4);
@@ -268,6 +283,8 @@ export async function createPortrait(
     }
     tilt.tx = cx;
     tilt.ty = cy;
+    host.style.setProperty("--mx", cx.toFixed(3));
+    host.style.setProperty("--my", cy.toFixed(3));
   };
 
   const onClick = (e: PointerEvent) => {
