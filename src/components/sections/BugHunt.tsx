@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Gamepad2, MousePointer2, Keyboard } from "lucide-react";
-import { SectionHeading } from "@/components/ui/primitives";
+import { Play } from "lucide-react";
+import Heading from "@/components/Heading";
+import s from "./BugHunt.module.css";
 
 type Bug = { x: number; y: number; alive: boolean; kind: number; wiggle: number };
 type Shot = { x: number; y: number };
 type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string };
 type Popup = { x: number; y: number; life: number };
 
-const BUG_COLORS = ["#f43f5e", "#a855f7", "#22d3ee", "#f59e0b"];
+const BUG_COLORS = ["#c4265c", "#f26828", "#ffbc42", "#fff3d0"];
 const HI_KEY = "bughunt-hi";
 
 function readHi() {
   try {
-    return Number(localStorage.getItem(HI_KEY) || 0);
+    return Number(localStorage.getItem(HI_KEY)) || 0;
   } catch {
     return 0;
   }
@@ -27,7 +27,6 @@ function writeHi(v: number) {
 }
 
 export default function BugHunt() {
-  const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [phase, setPhase] = useState<"idle" | "playing" | "over">("idle");
   const [hud, setHud] = useState({ score: 0, hi: 0, wave: 1, lives: 3 });
@@ -91,11 +90,15 @@ export default function BugHunt() {
       particles = [];
       popups = [];
       invuln = 60;
+      keys = { l: false, r: false };
       spawnWave();
       setHud({ score, hi: readHi(), wave, lives });
       setPhase("playing");
     };
-    startRef.current = start;
+    startRef.current = () => {
+      start();
+      canvas.focus({ preventScroll: true });
+    };
 
     const explode = (x: number, y: number, color: string, n = 16) => {
       for (let i = 0; i < n; i++) {
@@ -125,12 +128,9 @@ export default function BugHunt() {
       ctx.lineTo(x + 8, y - 17);
       ctx.stroke();
       ctx.fillStyle = c;
-      ctx.shadowColor = c;
-      ctx.shadowBlur = 12;
       ctx.beginPath();
       ctx.ellipse(x, y, 9, 11, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.shadowBlur = 0;
       ctx.fillStyle = "rgba(0,0,0,0.45)";
       ctx.fillRect(x - 0.8, y - 10, 1.6, 20);
       ctx.fillStyle = "#fff";
@@ -142,19 +142,17 @@ export default function BugHunt() {
       ctx.save();
       ctx.translate(x, y);
       // thruster
-      ctx.fillStyle = `rgba(56,189,248,${0.5 + Math.random() * 0.5})`;
+      ctx.fillStyle = `rgba(255,188,66,${0.5 + Math.random() * 0.5})`;
       ctx.beginPath();
       ctx.moveTo(-5, 12);
       ctx.lineTo(0, 22 + Math.random() * 8);
       ctx.lineTo(5, 12);
       ctx.fill();
       const g = ctx.createLinearGradient(-16, 0, 16, 0);
-      g.addColorStop(0, "#FF0080");
-      g.addColorStop(0.5, "#7928CA");
-      g.addColorStop(1, "#38bdf8");
+      g.addColorStop(0, "#ffbc42");
+      g.addColorStop(0.5, "#fff3d0");
+      g.addColorStop(1, "#6ee7b7");
       ctx.fillStyle = g;
-      ctx.shadowColor = "#7dd3fc";
-      ctx.shadowBlur = 16;
       ctx.beginPath();
       ctx.moveTo(0, -16);
       ctx.lineTo(16, 12);
@@ -164,8 +162,7 @@ export default function BugHunt() {
       ctx.lineTo(-16, 12);
       ctx.closePath();
       ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#e0f2fe";
+      ctx.fillStyle = "#0b0812";
       ctx.beginPath();
       ctx.ellipse(0, -2, 3, 5, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -174,12 +171,22 @@ export default function BugHunt() {
 
     let raf = 0;
     let visible = false;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.2 });
-    io.observe(canvas);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible) raf = requestAnimationFrame(loop);
+    }, { threshold: 0.2 });
 
-    const loop = () => {
+    let lastTick = 0;
+    let owed = 0;
+    const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || document.hidden) return;
+      if (document.hidden) return;
+      // Cap at 60 steps a second so the game runs at the same speed on fast displays
+      owed = Math.min(owed + now - lastTick, 34);
+      lastTick = now;
+      if (owed < 16) return;
+      owed -= 16.67;
       t++;
       ctx.clearRect(0, 0, W, H);
 
@@ -234,7 +241,7 @@ export default function BugHunt() {
           if (b.alive && (by > shipY - 10 || (invuln <= 0 && Math.abs(bx - ship.x * W) < 20 && Math.abs(by - shipY) < 20))) {
             lives--;
             invuln = 90;
-            explode(ship.x * W, shipY, "#38bdf8", 30);
+            explode(ship.x * W, shipY, "#6ee7b7", 30);
             marchY = Math.max(0, marchY - 60);
             if (lives <= 0) {
               const hi = Math.max(readHi(), score);
@@ -261,11 +268,8 @@ export default function BugHunt() {
       for (const b of bugs) if (b.alive) drawBug(b.x * W * 0.8 + W * 0.1 + marchX, b.y + marchY + (playing ? 0 : Math.sin(t / 30 + b.wiggle) * 4), b.kind, b.wiggle);
 
       // shots
-      ctx.fillStyle = "#7dd3fc";
-      ctx.shadowColor = "#7dd3fc";
-      ctx.shadowBlur = 10;
+      ctx.fillStyle = "#6ee7b7";
       for (const s of shots) ctx.fillRect(s.x - 1.5, s.y - 8, 3, 12);
-      ctx.shadowBlur = 0;
 
       // particles
       particles = particles.filter((p) => (p.life -= 0.03) > 0);
@@ -282,18 +286,18 @@ export default function BugHunt() {
 
       // "+10 FIXED" popups
       popups = popups.filter((p) => (p.life -= 0.02) > 0);
-      ctx.font = "10px 'Press Start 2P', monospace";
+      ctx.font = "700 14px 'Hanken Grotesk Variable', sans-serif";
       ctx.textAlign = "center";
       for (const p of popups) {
         ctx.globalAlpha = p.life;
-        ctx.fillStyle = "#86efac";
-        ctx.fillText("+10 FIXED", p.x, p.y - (1 - p.life) * 30);
+        ctx.fillStyle = "#6ee7b7";
+        ctx.fillText("fixed", p.x, p.y - (1 - p.life) * 30);
       }
       ctx.globalAlpha = 1;
 
       if (playing && !(invuln > 0 && Math.floor(t / 5) % 2)) drawShip(ship.x * W, shipY);
     };
-    raf = requestAnimationFrame(loop);
+    io.observe(canvas);
 
     const setFromPointer = (clientX: number) => {
       const r = canvas.getBoundingClientRect();
@@ -301,15 +305,18 @@ export default function BugHunt() {
     };
     const onMove = (e: PointerEvent) => phaseRef.current === "playing" && setFromPointer(e.clientX);
     const onKey = (e: KeyboardEvent, down: boolean) => {
-      if (phaseRef.current !== "playing") return;
-      if (e.key === "ArrowLeft" || e.key === "a") {
-        keys.l = down;
-        e.preventDefault();
+      const k = e.key.toLowerCase();
+      const side = k === "arrowleft" || k === "a" ? "l" : k === "arrowright" || k === "d" ? "r" : null;
+      if (!side) return;
+      if (!down) {
+        keys[side] = false;
+        return;
       }
-      if (e.key === "ArrowRight" || e.key === "d") {
-        keys.r = down;
-        e.preventDefault();
-      }
+      // Never take keys from someone typing or reading elsewhere on the page
+      const typing = e.target instanceof HTMLElement && e.target.closest("input, textarea, select, dialog");
+      if (phaseRef.current !== "playing" || !visible || typing || e.ctrlKey || e.metaKey) return;
+      keys[side] = true;
+      e.preventDefault();
     };
     const kd = (e: KeyboardEvent) => onKey(e, true);
     const ku = (e: KeyboardEvent) => onKey(e, false);
@@ -330,58 +337,26 @@ export default function BugHunt() {
   }, []);
 
   return (
-    <section className="container relative py-10">
-      <SectionHeading eyebrow="Take a break" title="Squash some" highlight="bugs" className="mb-12" />
-
-      <div ref={wrapRef} className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-[#f2f2f20c] p-1.5 shadow-border">
-        <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,rgba(0,0,0,0)_5%,rgba(255,255,255,0.8)_35%,rgb(255,255,255)_50%,rgba(255,255,255,0.8)_65%,rgba(0,0,0,0)_95%)]" />
-        <div className="relative overflow-hidden rounded-[1.3rem] bg-[radial-gradient(120%_80%_at_50%_0%,#1e1b4b_0%,#05050f_60%)]">
-          {/* scanlines */}
-          <div className="pointer-events-none absolute inset-0 z-20 opacity-[0.08] [background-image:repeating-linear-gradient(0deg,#fff_0_1px,transparent_1px_3px)]" />
-
-          {/* HUD */}
-          <div className="relative z-10 flex items-center justify-between px-5 pt-4 font-arcade text-[10px] text-white/90 md:text-xs">
-            <span>
-              SCORE <span className="text-sky-300">{String(hud.score).padStart(5, "0")}</span>
-            </span>
-            <span className="hidden sm:inline">
-              WAVE <span className="text-fuchsia-300">{hud.wave}</span>
-            </span>
-            <span>
-              HI <span className="text-amber-300">{String(Math.max(hud.hi, hud.score)).padStart(5, "0")}</span>
-            </span>
-            <span className="text-rose-400">{"♥".repeat(Math.max(0, hud.lives))}</span>
+    <section className={`section ${s.section}`} id="game">
+      <div className="wrap">
+        <div className={s.head}>
+          <Heading lines={["Your turn."]} />
+          <p data-reveal>Clear the bugs before they reach production. Move with your mouse, finger or arrow keys. It fires by itself.</p>
+        </div>
+        <div className={`${s.cabinet} ${phase === "playing" ? s.playing : ""}`}>
+          <div className={s.hud}>
+            <span>Score <b>{hud.score}</b></span>
+            <span>Wave <b>{hud.wave}</b></span>
+            <span>Best <b>{Math.max(hud.hi, hud.score)}</b></span>
+            <span>Lives <b>{Math.max(0, hud.lives)}</b></span>
           </div>
-
-          <canvas ref={canvasRef} className="relative z-0 block h-[380px] w-full touch-none md:h-[440px]" />
-
+          <canvas ref={canvasRef} tabIndex={-1} role="img" aria-label="Bug Hunt arcade game" />
           {phase !== "playing" && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-black/40 text-center"
-            >
-              <Gamepad2 className="size-10 text-sky-300" />
-              <p className="font-arcade text-lg text-white md:text-2xl [text-shadow:0_0_18px_rgba(125,211,252,0.8)]">
-                {phase === "over" ? "GAME OVER" : "BUG HUNT"}
-              </p>
-              {phase === "over" && <p className="font-arcade text-xs text-white/80">{hud.score} BUGS × 10 FIXED BEFORE PROD</p>}
-              <button
-                onClick={() => startRef.current()}
-                className="animate-pulse rounded-md border-2 border-sky-300 bg-sky-400/10 px-6 py-3 font-arcade text-xs text-sky-200 transition hover:scale-105 hover:bg-sky-400/20"
-              >
-                {phase === "over" ? "PLAY AGAIN" : "PRESS START"}
-              </button>
-              <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px] text-white/60">
-                <span className="inline-flex items-center gap-1.5">
-                  <MousePointer2 className="size-3.5" /> Move / touch to steer
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Keyboard className="size-3.5" /> ← → keys
-                </span>
-                <span>Auto-fire on</span>
-              </div>
-            </motion.div>
+            <div className={s.overlay}>
+              <p>{phase === "over" ? "They got through" : "Bug Hunt"}</p>
+              {phase === "over" && <p>{hud.score / 10} bugs fixed before production.</p>}
+              <button type="button" className="btn" onClick={() => startRef.current()}><Play aria-hidden /> {phase === "over" ? "Play again" : "Play"}</button>
+            </div>
           )}
         </div>
       </div>

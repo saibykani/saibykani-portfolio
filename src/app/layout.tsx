@@ -1,68 +1,37 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/hanken-grotesk/index.css";
 import "./globals.css";
-import EffectsLayer from "@/components/EffectsLayer";
+
+const title = "Sai Krishna Bykani | Automation, Performance & AI Test Engineer";
+const description =
+  "Test engineer for payment systems in Hyderabad. Automation with Selenium and REST Assured, load testing with JMeter, and AI evaluation. Try the live load test.";
 
 export const metadata: Metadata = {
-  title: "Sai Krishna Bykani | QA Automation Engineer & SDET Portfolio",
-  description: "Portfolio of Sai Krishna Bykani, QA Automation Engineer & SDET specializing in premium testing frameworks, API validations, and performance scaling under concurrent peak loads.",
+  metadataBase: new URL("https://saibykani-portfolio.vercel.app"),
+  title,
+  description,
   keywords: [
-    "Sai Krishna Bykani",
-    "SDET",
-    "QA Automation Engineer",
-    "Automation Architect",
-    "Java",
-    "Selenium",
-    "REST Assured",
-    "JMeter",
-    "Fintech QA",
-    "Payment Gateway Automation",
-    "Software Quality Engineer"
+    "Sai Krishna Bykani", "Automation Test Engineer", "Performance Test Engineer", "AI Test Engineer", "SDET",
+    "Selenium", "REST Assured", "JMeter", "Cucumber BDD", "Payment testing", "UPI testing",
   ],
   authors: [{ name: "Sai Krishna Bykani" }],
-  creator: "Sai Krishna Bykani",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://saibykani.dev",
-    title: "Sai Krishna Bykani | QA Automation Engineer & SDET",
-    description: "QA Automation Engineer specializing in robust UI/API test automation frameworks, UPI transaction load testing, and database reconciliations.",
-    siteName: "Sai Krishna Bykani Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Sai Krishna Bykani | QA Automation Engineer & SDET",
-    description: "QA Automation Engineer specializing in UI/API test automation and distributed load testing.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  }
+  openGraph: { type: "website", locale: "en_US", url: "/", title, description, siteName: "Sai Krishna Bykani", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0b0812" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@200..800&family=Press+Start+2P&display=swap"
-        />
+        {/* Reveal animations only hide content when scripts can bring it back */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <noscript><style>{"#top{background:#0b0812 url(/portrait.webp) 80% 0/auto 100% no-repeat}"}</style></noscript>
       </head>
-      <body
-        className={`font-outfit antialiased text-foreground min-h-screen relative overflow-x-hidden`}
-      >
-
-        {children}
-
-        <EffectsLayer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
