@@ -1,12 +1,19 @@
-.hero { position: relative; height: 100svh; min-height: 42rem; max-height: 75rem; overflow: hidden; background: var(--ink); }
+.hero {
+  --h: clamp(42rem, 100svh, 75rem);
+  --ph: min(var(--h) * 1.02, 78vw);
+  --pw: calc(var(--ph) * 0.8);
+  --name-end: calc(max(4vw, (100vw - 82rem) / 2) + min(9rem, 8.4vw) * 7.1);
+  /* keeps the white shirt clear of the end of the name */
+  --px: clamp(70.5vw, var(--name-end) + var(--pw) * 0.1, 75vw);
+  --py: calc(var(--h) * 0.565);
+  position: relative; height: var(--h); overflow: hidden; background: var(--ink); }
 .glow {
   position: absolute; inset: 0; background: radial-gradient(45% 60% at 70% 55%, rgb(112 22 120 / 0.42), transparent 70%), radial-gradient(30% 35% at 70% 80%, rgb(242 104 40 / 0.2), transparent 70%);
 }
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 .canvas:not([data-state="loading"]) { opacity: 1; }
 /* The real photo sits exactly under the particles. Screen blending drops its black backdrop. */
-.photo { position: absolute; left: var(--px, 66%); top: var(--py, 56%); width: var(--pw, 45vw); height: var(--ph, auto); max-width: none; transform: translate(-50%, -50%); opacity: var(--photo, 0); mix-blend-mode: screen; filter: brightness(1.12) contrast(1.04) saturate(1.08); }
-.photo[data-state="fallback"] { opacity: 1; }
+.photo { position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: var(--ph); max-width: none; transform: translate(-50%, -50%); opacity: var(--photo, 1); mix-blend-mode: screen; filter: brightness(1.12) contrast(1.04) saturate(1.08); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--ink)); pointer-events: none; }
 .content { position: relative; z-index: 1; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-bottom: clamp(1.5rem, 4vh, 3rem); pointer-events: none; }
 .content a, .content button { pointer-events: auto; }
@@ -27,13 +34,15 @@
 @media (prefers-reduced-motion: no-preference) {
   .name { animation: arrive 1.5s var(--ease) both; }
   .roles, .lead, .actions { animation: up 0.9s var(--ease) 0.25s both; }
-  .facts li { animation: surface 1s var(--ease) calc(1.3s + var(--i) * 0.18s) both; }
+  .photo { animation: develop 0.7s ease-out both; }
+  @keyframes develop { from { opacity: 0; } }
+  .facts li { animation: surface 1s var(--ease) calc(0.6s + var(--i) * 0.18s) both; }
   @keyframes surface { from { opacity: 0; scale: 0.6; } }
   @keyframes arrive { from { font-stretch: 50%; } }
   @keyframes up { from { opacity: 0; transform: translateY(1.2rem); } }
 }
 @media (max-width: 60rem) {
-  .hero { height: auto; min-height: 100svh; max-height: none; }
+  .hero { --h: min(100svh, 48rem); --ph: min(var(--h) * 0.72, 130vw); --px: 50vw; --py: calc((var(--ph) + var(--h) * 0.1) / 2); height: auto; min-height: 100svh; }
   .canvas { height: min(100svh, 48rem); mask-image: linear-gradient(#000 45%, transparent 62%); }
   .photo { mask-image: linear-gradient(#000 46%, transparent 68%); }
   .facts { position: static; display: flex; justify-content: space-between; gap: 1rem; }

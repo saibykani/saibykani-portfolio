@@ -51,7 +51,7 @@ export default function Hero() {
   return (
     <section className={s.hero} id="top">
       <div className={s.glow} aria-hidden />
-      <Image src="/portrait.webp" alt="" width={900} height={1125} priority sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} data-state={state} />
+      <Image src="/portrait.webp" alt="" width={900} height={1125} priority sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} />
       <canvas ref={canvas} className={s.canvas} data-state={state} role="img" aria-label="Portrait of Sai Krishna Bykani" />
 
       <div className={`wrap ${s.content}`}>

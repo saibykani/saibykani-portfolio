@@ -131,6 +131,7 @@ export async function createPortrait(
   }
 
   const host = canvas.parentElement!;
+  const photoEl = host.querySelector("img")!;
   const map = await loadMap("/portrait-map.webp");
   if (opts.cancelled()) return null;
   const small = window.innerWidth < 760;
@@ -169,6 +170,7 @@ export async function createPortrait(
   );
 
   let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+  let shownStay = 1;
   let photo = opts.still ? 1 : 0;
   let shock = 9; // seconds since the last click
   let form = opts.still ? 1 : 0;
@@ -192,18 +194,13 @@ export async function createPortrait(
     canvas.height = Math.round(h * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     const narrow = w < 760;
-    // portrait height in CSS px, then into clip space
-    const ph = narrow ? Math.min(h * 0.72, w * 1.3) : Math.min(h * 1.02, w * 0.78);
-    const pw = (ph * map.width) / map.height;
+    // The page lays out the photo; the particles read its box so the two always line up
+    const box = photoEl.getBoundingClientRect();
+    const area = canvas.getBoundingClientRect();
+    const pw = box.width;
+    const ph = box.height;
     scale = [pw / w, ph / h];
-    // Keep the white shirt clear of the end of the name, whatever the screen width
-    const nameEnd = Math.max(w * 0.04, (w - 1312) / 2) + Math.min(144, w * 0.084) * 7.1;
-    const clearX = Math.min(0.5, Math.max(0.41, ((nameEnd + pw * 0.1) / w) * 2 - 1));
-    offset = narrow ? [0, 1 - ph / h - 0.1] : [clearX, -0.13];
-    host.style.setProperty("--pw", `${pw}px`);
-    host.style.setProperty("--ph", `${ph}px`);
-    host.style.setProperty("--px", `${((offset[0] + 1) / 2) * w}px`);
-    host.style.setProperty("--py", `${((1 - offset[1]) / 2) * h}px`);
+    offset = [((box.left - area.left + pw / 2) / w) * 2 - 1, 1 - ((box.top - area.top + ph / 2) / h) * 2];
     gl.uniform2f(u.uScale, ...scale);
     gl.uniform2f(u.uOffset, ...offset);
     gl.uniform1f(u.uPx, (ph / 760) * 1.22 * dpr * (narrow ? 1.45 : 1));
@@ -215,9 +212,12 @@ export async function createPortrait(
 
   const draw = () => {
     gl.uniform1f(u.uTime, time);
-    const clear = photo * (1 - Math.min(1, scroll * 5));
-    gl.uniform1f(u.uPhoto, clear);
-    host.style.setProperty("--photo", clear.toFixed(3));
+    const stay = 1 - Math.min(1, scroll * 5);
+    gl.uniform1f(u.uPhoto, photo * stay);
+    if (stay !== shownStay) {
+      shownStay = stay;
+      host.style.setProperty("--photo", stay.toFixed(3));
+    }
     gl.uniform1f(u.uShock, shock);
     gl.uniform1f(u.uForm, form);
     gl.uniform1f(u.uScroll, scroll);
@@ -234,9 +234,11 @@ export async function createPortrait(
     last = now;
     const s = Math.min(dt, 50) / 1000;
     time += s;
-    form = Math.min(1, form + s / 1.25);
+    // Real elapsed time, so a busy computer skips ahead instead of dragging the intro out
+    const real = Math.min(dt, 400) / 1000;
+    form = Math.min(1, form + real / 1.25);
     shock += s;
-    if (form > (small ? 0.02 : 0.5)) photo = Math.min(1, photo + s / 0.7);
+    if (form > 0.55) photo = Math.min(1, photo + real / 0.6);
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, s * 9);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, s * 9);
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, s * 4);

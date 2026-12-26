@@ -29,7 +29,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Reveal animations only hide content when scripts can bring it back */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <noscript><style>{"#top img{opacity:1!important}"}</style></noscript>
       </head>
       <body>{children}</body>
     </html>
