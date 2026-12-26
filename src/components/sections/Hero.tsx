@@ -10,10 +10,6 @@ import s from "./Hero.module.css";
 export default function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const portrait = useRef<Portrait | null>(null);
-  const fps = useRef<HTMLElement>(null);
-  const ms = useRef<HTMLElement>(null);
-  const count = useRef<HTMLElement>(null);
-  const [load, setLoad] = useState(1);
   const [paused, setPausedState] = useState(false);
   const [state, setState] = useState<"loading" | "live" | "still" | "fallback">("loading");
 
@@ -27,12 +23,6 @@ export default function Hero() {
           cancelled: () => dead,
           onLost: () => !dead && setState("fallback"),
           onReady: () => !dead && setState(still ? "still" : "live"),
-          // Written straight to the DOM: these change twice a second and need no re-render
-          onStats: (st) => {
-            if (fps.current) fps.current.textContent = st.fps ? String(st.fps) : "–";
-            if (ms.current) ms.current.textContent = st.ms ? st.ms.toFixed(1) : "–";
-            if (count.current) count.current.textContent = st.particles.toLocaleString("en-IN");
-          },
         }),
       )
       .then((p) => {
@@ -48,13 +38,8 @@ export default function Hero() {
     };
   }, []);
 
-  const change = (v: number) => {
-    setLoad(v);
-    portrait.current?.setLoad(v);
-  };
-
   return (
-    <section className={s.hero} id="top" style={{ "--load": (load - 1) / 2 } as React.CSSProperties}>
+    <section className={s.hero} id="top">
       <div className={s.glow} aria-hidden />
       <canvas ref={canvas} className={s.canvas} data-state={state} role="img" aria-label="Portrait of Sai Krishna Bykani drawn in heat-coloured particles" />
       {state === "fallback" && <div className={s.fallback} aria-hidden />}
@@ -74,26 +59,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className={s.rig}>
-          <div className={s.rigTop}>
-            <label htmlFor="hero-load">Load test this page</label>
-            <output htmlFor="hero-load">{load.toFixed(1)}<span className="x">×</span></output>
-          </div>
-          <input id="hero-load" type="range" aria-valuetext={`${load.toFixed(1)} times`} min={1} max={3} step={0.1} value={load} onChange={(e) => change(Number(e.target.value))} />
-          <dl className={s.stats}>
-            <div><dt>particles</dt><dd ref={count}>–</dd></div>
-            <div><dt>ms per frame</dt><dd ref={ms}>–</dd></div>
-            <div><dt>frames per sec</dt><dd ref={fps}>–</dd></div>
-          </dl>
-          <div className={s.foot}>
-          <p className={s.note}>{state === "still" ? "Motion is off, following your system setting." : state === "fallback" ? "Your browser can’t run the live version." : "Measured live in your browser."}</p>
-            {state === "live" && (
-              <button type="button" className={s.pause} onClick={() => { setPaused(!paused); setPausedState(!paused); }}>
-                {paused ? <Play aria-hidden /> : <Pause aria-hidden />}{paused ? "Resume motion" : "Pause motion"}
-              </button>
-            )}
-          </div>
-        </div>
+        {state === "live" && (
+          <button type="button" className={s.pause} onClick={() => { setPaused(!paused); setPausedState(!paused); }}>
+            {paused ? <Play aria-hidden /> : <Pause aria-hidden />}{paused ? "Resume motion" : "Pause motion"}
+          </button>
+        )}
       </div>
     </section>
   );

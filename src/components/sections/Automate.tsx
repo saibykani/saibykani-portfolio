@@ -1,119 +1,162 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, X, Pause, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { Check, Lock, X } from "lucide-react";
 import Heading from "@/components/Heading";
 import { isPaused, onMotionChange } from "@/lib/motion";
 import { reducedMotion } from "@/lib/thermal";
 import s from "./Automate.module.css";
 
-type Layer = "UI" | "API" | "Database";
-const STEPS: { name: string; layer: Layer; check: string; caught: string }[] = [
-  { name: "Merchant portal", layer: "UI", check: "A new merchant can sign up", caught: "The form accepted an incomplete merchant" },
-  { name: "Checkout", layer: "UI", check: "The total matches the cart", caught: "The customer was shown the wrong total" },
-  { name: "Payment gateway", layer: "API", check: "Request schema is valid", caught: "The gateway accepted a malformed request" },
-  { name: "Payment switch", layer: "API", check: "The payment takes the right route", caught: "The payment went to the wrong acquirer" },
-  { name: "Authorization", layer: "API", check: "Declined cards stay declined", caught: "A declined card was approved" },
-  { name: "Acquiring switch", layer: "API", check: "ISO 8583 fields map correctly", caught: "An ISO 8583 field was dropped" },
-  { name: "Issuer bank", layer: "API", check: "A timeout triggers a reversal", caught: "A timeout left the customer debited" },
-  { name: "Clearing", layer: "Database", check: "Every capture is in the file", caught: "A captured payment was missing" },
-  { name: "Settlement", layer: "Database", check: "Payout equals captures less fees", caught: "The merchant was paid the wrong amount" },
-  { name: "Reconciliation", layer: "Database", check: "Both ledgers agree", caught: "MongoDB and MySQL disagreed by one row" },
-  { name: "Reports", layer: "UI", check: "Totals match the ledger", caught: "The report total was out of date" },
-  { name: "Dashboard", layer: "UI", check: "Status shown is the settled one", caught: "A failed payment was shown as paid" },
+const TESTS = [
+  {
+    name: "Card approved",
+    card: "4111 1111 1111 1111",
+    taps: 1,
+    ok: true,
+    steps: ["Given a basket worth ₹2,499", "When the customer enters a valid card", "And taps Pay", "Then the payment is approved", "And the ledger shows ₹2,499, once"],
+    result: "Payment approved",
+    api: "APPROVED",
+    apiNote: "Status and amount match",
+    ledger: "₹2,499",
+    ledgerNote: "One charge recorded",
+  },
+  {
+    name: "Card declined",
+    card: "4000 0000 0000 0002",
+    taps: 1,
+    ok: false,
+    steps: ["Given a basket worth ₹2,499", "When the customer’s card has no balance", "And they tap Pay", "Then the payment is declined", "And nothing is charged"],
+    result: "Card declined",
+    api: "DECLINED",
+    apiNote: "Refused, as it should be",
+    ledger: "₹0",
+    ledgerNote: "No charge recorded",
+  },
+  {
+    name: "Pay tapped twice",
+    card: "4111 1111 1111 1111",
+    taps: 2,
+    ok: true,
+    steps: ["Given a basket worth ₹2,499", "When the customer enters a valid card", "And taps Pay twice by accident", "Then only one payment goes through", "And the ledger shows ₹2,499, once"],
+    result: "Payment approved",
+    api: "1 of 2",
+    apiNote: "Second request refused",
+    ledger: "₹2,499",
+    ledgerNote: "Charged once, not twice",
+  },
 ];
+const HOLD = [1100, 2000, 1700, 1700, 1500, 3200]; // ms on each step, then on the finished test
+const DONE = HOLD.length - 1;
 
 export default function Automate() {
   const root = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState(-1);
-  const [fault, setFault] = useState<number | null>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [test, setTest] = useState(0);
+  const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(false);
-  const [paused, setPausedState] = useState(false);
-  const still = useRef(false);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
-    still.current = reducedMotion();
-    if (still.current) setPos(STEPS.length);
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    const sync = () => {
+      const stop = reducedMotion() || isPaused();
+      setStill(stop);
+      if (stop) setStep(DONE);
+    };
+    sync();
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
     io.observe(root.current!);
-    const off = onMotionChange(() => setPausedState(isPaused()));
+    const off = onMotionChange(sync);
     return () => {
       io.disconnect();
       off();
     };
   }, []);
 
-  const stopped = fault !== null && pos === fault;
   useEffect(() => {
-    if (!visible || still.current || stopped || (paused && fault === null)) return;
-    const done = pos >= STEPS.length;
-    const t = setTimeout(() => setPos((p) => (p >= STEPS.length ? 0 : p + 1)), done ? 2600 : 420);
+    if (!visible || still) return;
+    const t = setTimeout(() => {
+      if (step < DONE) return setStep(step + 1);
+      setTest((test + 1) % TESTS.length);
+      setStep(0);
+    }, HOLD[step]);
     return () => clearTimeout(t);
-  }, [pos, visible, stopped, paused, fault]);
+  }, [step, test, visible, still]);
 
-  const breakStep = (i: number) => {
-    if (fault === i) return reset();
-    setFault(i);
-    setPos(still.current ? i : 0);
+  const choose = (i: number) => {
+    setTest(i);
+    setStep(still ? DONE : 0);
   };
-  const fix = () => {
-    root.current?.querySelectorAll<HTMLButtonElement>("ol button")[fault!]?.focus({ preventScroll: true });
-    reset();
-  };
-  const reset = () => {
-    setFault(null);
-    setPos(still.current ? STEPS.length : 0);
+  const tilt = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch" || !stage.current) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    stage.current.style.setProperty("--tx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    stage.current.style.setProperty("--ty", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
   };
 
-  const now = STEPS[Math.min(Math.max(pos, 0), STEPS.length - 1)];
-  const passed = Math.min(Math.max(pos, 0), STEPS.length);
+  const t = TESTS[test];
 
   return (
-    <section className={`section ${s.section}`} id="automation">
-      <div className="wrap">
-        <div className={s.head}>
-          <Heading lines={["Break a step.", "The suite finds it."]} />
-          <p className="lede" data-reveal>
-            This is the path one payment takes through the gateway I automate. Each stop has a check. Pick any step to plant a bug, then watch where the run stops.
-          </p>
+    <section className={`section ${s.section}`} id="automation" onPointerMove={tilt}>
+      <div className={`wrap ${s.grid}`} ref={root}>
+        <div className={s.intro}>
+          <Heading lines={["Watch me test", "a payment."]} />
+          <p className="lede" data-reveal>My automation does what a customer does, then checks what a customer can’t see.</p>
         </div>
 
-        <div className={s.rig} ref={root}>
-          <ol className={s.flow}>
-            {STEPS.map((st, i) => {
-              const state = stopped && i === fault ? "caught" : stopped && i > fault! ? "held" : i < pos ? "pass" : i === pos ? "now" : "wait";
-              return (
-                <li key={st.name} className={s.step} data-state={state} style={{ "--r4": Math.floor(i / 4) + 1, "--c4": Math.floor(i / 4) % 2 ? 4 - (i % 4) : (i % 4) + 1, "--r2": Math.floor(i / 2) + 1, "--c2": Math.floor(i / 2) % 2 ? 2 - (i % 2) : (i % 2) + 1 } as React.CSSProperties}>
-                  <button type="button" onClick={() => breakStep(i)} aria-pressed={fault === i} aria-label={`${fault === i ? "Remove the bug from" : "Plant a bug in"} ${st.name}`}>
-                    <span className={s.icon} aria-hidden>
-                      {state === "caught" ? <X /> : state === "held" ? <Pause /> : state === "pass" ? <Check /> : null}
-                    </span>
-                    <span className={s.stepName}>{st.name}</span>
-                    <span className={s.layer}>{st.layer} check</span>
-                  </button>
-                </li>
-              );
-            })}
+        <div className={s.script}>
+          <div className={s.tabs} role="group" aria-label="Choose a test">
+            {TESTS.map((x, i) => (
+              <button key={x.name} type="button" aria-pressed={i === test} onClick={() => choose(i)}>{x.name}</button>
+            ))}
+          </div>
+          <ol className={s.steps}>
+            {t.steps.map((line, i) => (
+              <li key={i} data-state={i < step ? "done" : i === step ? "now" : "next"}>
+                <span className={s.tick} aria-hidden>{i < step && <Check />}</span>{line}
+              </li>
+            ))}
           </ol>
+        </div>
 
-          <div className={s.panel} data-caught={stopped || undefined}>
-            <div className={s.count}><b>{passed}</b> of {STEPS.length} checks passed</div>
-            <p className={s.big}>{stopped ? STEPS[fault!].caught : pos >= STEPS.length ? "All clear. Safe to release." : now.check}</p>
-            <p className={s.small} role="status">
-              {stopped
-                ? `Caught by the ${STEPS[fault!].layer} check at ${STEPS[fault!].name}. ${fault! < STEPS.length - 1 ? "Nothing after it ran." : "It was the last check before release."}`
-                : ""}
-            </p>
-            {stopped && <button type="button" className="btn" onClick={fix}><RotateCcw aria-hidden /> Fix it and rerun</button>}
+        <div className={s.stage} ref={stage} data-step={step} data-ok={t.ok} data-taps={t.taps} data-still={still || undefined} aria-hidden="true">
+          <div className={s.sun} />
+          {step === 3 && !still && <div className={s.wave} />}
+          <div className={s.scene}>
+            <div className={s.phone}>
+              <div className={s.screen}>
+                <div className={s.shop}><b>Checkout</b><Lock /></div>
+                <div className={s.item}>
+                  <span className={s.shoe}>
+                    <svg viewBox="0 0 64 40"><path d="M4 30V13c6 5 12 4 15-3l22 13c6 3 17 2 19 9v3H4z" fill="#f26a28" /><path d="M3 33h58v4H7c-3 0-4-2-4-4z" fill="#fff3d0" /><path d="M24 14l-4 5M30 17l-4 5M36 21l-4 5" stroke="#fff3d0" strokeWidth="2.4" strokeLinecap="round" /></svg>
+                  </span>
+                  <span>Running shoes<b>₹2,499</b></span>
+                </div>
+                <div className={s.card}>
+                  <span className={s.chip} />
+                  <span className={s.number} key={`${test}-${step >= 1}`}>{step >= 1 ? t.card : "•••• •••• •••• ••••"}</span>
+                  <span className={s.cardFoot}><span>Test card</span><span>12/30</span></span>
+                </div>
+                <div className={s.pay}><span>{step === 2 ? "Processing…" : "Pay ₹2,499"}</span></div>
+                <div className={s.result}>
+                  <span>{t.ok ? <Check /> : <X />}</span>
+                  <b>{t.result}</b>
+                  <em>{t.ok ? "₹2,499 paid" : "You have not been charged"}</em>
+                </div>
+                <span className={s.finger} />
+              </div>
+            </div>
+            <div className={`${s.float} ${s.api}`}>
+              <small>API says</small><b>{t.api}</b><span><Check />{t.apiNote}</span>
+            </div>
+            <div className={`${s.float} ${s.db}`}>
+              <small>Database says</small><b>{t.ledger}</b><span><Check />{t.ledgerNote}</span>
+            </div>
           </div>
         </div>
 
-        <ul className={s.facts}>
-          <li data-reveal><b>Interface</b>Selenium WebDriver, Cucumber and TestNG in a page object framework, written in Java.</li>
-          <li data-reveal style={{ "--i": 1 } as React.CSSProperties}><b>API</b>REST Assured suites for payloads and business rules, with Postman and Newman on a schedule.</li>
-          <li data-reveal style={{ "--i": 2 } as React.CSSProperties}><b>Data</b>Every payment checked across the interface, API and database in MySQL, Azure SQL and MongoDB.</li>
-          <li data-reveal style={{ "--i": 3 } as React.CSSProperties}><b>Pipeline</b>Jenkins runs it nightly and before each release. Defects are traced to a root cause in Jira.</li>
-        </ul>
+        <p className={s.how} data-reveal>
+          <b>Selenium</b>, <b>Cucumber</b> and <b>TestNG</b> drive the screen. <b>REST Assured</b> and <b>Postman</b> question the API. <b>MySQL</b> and <b>MongoDB</b> prove where the money went. <b>Jenkins</b> runs it all again every night.
+        </p>
       </div>
     </section>
   );

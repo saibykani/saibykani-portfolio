@@ -5,41 +5,43 @@
 const VERT = `#version 300 es
 precision highp float;
 in vec4 a; // x, y, brightness, seed
-uniform float uTime, uLoad, uForm, uScroll, uPx;
-uniform vec2 uScale, uOffset, uPointer, uTilt;
+uniform float uTime, uForm, uScroll, uPx, uShock;
+uniform vec2 uScale, uOffset, uPointer, uTilt, uShockAt;
 out float vHeat; out float vAlpha;
 float h(float n){ return fract(sin(n)*43758.5453); }
 void main(){
-  float lum=a.z, seed=a.w, stress=(uLoad-1.)*.5;
+  float lum=a.z, seed=a.w;
   vec2 p=a.xy;
   // assemble from a wide drifting cloud
   float f=clamp(uForm*1.7-seed*.7,0.,1.); f=1.-pow(1.-f,4.);
   float ang=seed*6.2831*7., rad=.7+h(seed*91.)*1.5;
   vec2 cloud=vec2(cos(ang),sin(ang)*.8)*rad;
-  // breathing, then turbulence as load rises
-  float amp=.0025+stress*stress*.034;
-  vec2 n=vec2(sin(p.y*9.+uTime*1.3+seed*4.)+sin(p.x*5.-uTime*.9),
-              cos(p.x*8.-uTime*1.1+seed*5.)+sin(p.y*6.+uTime*.7));
-  p+=n*amp*(.35+h(seed*17.));
-  // rows tear sideways near the limit
-  float row=floor(a.y*34.), tick=floor(uTime*9.);
-  float tear=step(.86-stress*.12,h(row*3.1+tick*7.7))*smoothstep(.55,1.,stress);
-  p.x+=tear*(h(row+tick)-.5)*.34;
-  // some particles boil off
-  float boil=step(1.-stress*.22,h(seed*311.));
-  float life=fract(uTime*.22+seed*9.);
-  p+=boil*vec2(sin(seed*50.+life*5.)*.12,life*.75);
-  // pointer pushes heat away
+  // breathing
+  p+=vec2(sin(p.y*9.+uTime*1.3+seed*4.)+sin(p.x*5.-uTime*.9),
+          cos(p.x*8.-uTime*1.1+seed*5.)+sin(p.y*6.+uTime*.7))*.0025*(.35+h(seed*17.));
+  // a band of heat travels down every seven seconds
+  float band=a.y-1.25+mod(uTime,7.)*.62;
+  float sweep=exp(-band*band*90.)*step(.99,uForm);
+  p.x+=sweep*(h(seed*61.)-.5)*.09; p.y+=sweep*.02;
+  // a few embers rise off the shoulders
+  float ember=step(.975,h(seed*311.)), life=fract(uTime*.16+seed*9.);
+  p+=ember*vec2(sin(seed*50.+life*5.)*.14,life*.8);
+  // the pointer warms the skin and lifts it slightly, never opening a gap
   vec2 d=p-uPointer; float g=exp(-dot(d,d)*16.);
-  p+=normalize(d+1e-4)*g*.12;
+  p+=d*g*.16;
+  // a click sends a ring outwards
+  vec2 e=p-uShockAt; float r=length(e)-uShock*1.9;
+  float ring=exp(-r*r*40.)*max(0.,1.-uShock*.75);
+  p+=normalize(e+1e-4)*ring*(.015+.035*h(seed*77.));
   // bright areas sit closer, so tilting reads as depth
   p+=uTilt*(lum-.35)*.13;
   p=mix(cloud,p,f);
   p.y+=uScroll*(.35+h(seed*7.)*1.4); p.x+=(h(seed*23.)-.5)*uScroll*1.5;
   gl_Position=vec4(p*uScale+uOffset,0.,1.);
-  gl_PointSize=uPx*(1.15+lum*1.5+g*1.6)*(boil>.5?1.3:1.);
-  vHeat=clamp(pow(lum,.62)*(.84+stress*.16)+g*.28+stress*.05+boil*.15*(1.-life),0.,1.);
-  vAlpha=(.34+lum*.66)*(boil>.5?1.-life:1.)*mix(.5,1.,f)*(1.-smoothstep(.35,1.,uScroll))/(1.+stress*1.5);
+  float hot=g*.2+sweep*.3+ring*.3;
+  gl_PointSize=uPx*(1.15+lum*1.5+hot*3.)*(ember>.5?1.4:1.);
+  vHeat=clamp(pow(lum,.62)*.84+hot+ember*.35*(1.-life),0.,1.);
+  vAlpha=(.34+lum*.66+hot)*(ember>.5?1.-life:1.)*mix(.5,1.,f)*(1.-smoothstep(.35,1.,uScroll));
 }`;
 
 const FRAG = `#version 300 es
@@ -60,14 +62,7 @@ void main(){
 
 import { isPaused, onMotionChange } from "./motion";
 
-export interface FrameStats {
-  fps: number;
-  ms: number;
-  particles: number;
-}
-
 export interface Portrait {
-  setLoad(v: number): void;
   destroy(): void;
 }
 
@@ -113,7 +108,7 @@ function sample(map: ImageData, count: number): Float32Array {
 
 export async function createPortrait(
   canvas: HTMLCanvasElement,
-  opts: { still: boolean; onStats: (s: FrameStats) => void; onReady: () => void; onLost: () => void; cancelled: () => boolean },
+  opts: { still: boolean; onReady: () => void; onLost: () => void; cancelled: () => boolean },
 ): Promise<Portrait | null> {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, powerPreference: "high-performance" });
   if (!gl) return null;
@@ -136,12 +131,12 @@ export async function createPortrait(
   const map = await loadMap("/portrait-map.webp");
   if (opts.cancelled()) return null;
   const small = window.innerWidth < 760;
-  const base = small ? 20000 : 52000; // particles at 1x; the buffer holds 3x
+  const base = small ? 24000 : 60000;
 
   gl.useProgram(prog);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, base * 3 * 16, gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER, base * 16, gl.STATIC_DRAW);
   const SLICE = 4000;
   let ready = 0;
   let dead = false;
@@ -164,15 +159,14 @@ export async function createPortrait(
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const u = Object.fromEntries(
-    ["uTime", "uLoad", "uForm", "uScroll", "uPx", "uScale", "uOffset", "uPointer", "uTilt"].map((n) => [
+    ["uTime", "uShock", "uShockAt", "uForm", "uScroll", "uPx", "uScale", "uOffset", "uPointer", "uTilt"].map((n) => [
       n,
       gl.getUniformLocation(prog, n),
     ]),
   );
 
   let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
-  let load = 1;
-  let target = 1;
+  let shock = 9; // seconds since the last click
   let form = opts.still ? 1 : 0;
   let time = 0;
   let raf = 0;
@@ -209,17 +203,15 @@ export async function createPortrait(
   let slow = 0;
 
   const draw = () => {
-    const count = Math.min(ready, Math.round(base * load));
     gl.uniform1f(u.uTime, time);
-    gl.uniform1f(u.uLoad, load);
+    gl.uniform1f(u.uShock, shock);
     gl.uniform1f(u.uForm, form);
     gl.uniform1f(u.uScroll, scroll);
     gl.uniform2f(u.uPointer, pointer.x, pointer.y);
     gl.uniform2f(u.uTilt, tilt.x, tilt.y);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.POINTS, 0, count);
-    return count;
+    gl.drawArrays(gl.POINTS, 0, ready);
   };
 
   const loop = (now: number) => {
@@ -229,19 +221,18 @@ export async function createPortrait(
     const s = Math.min(dt, 50) / 1000;
     time += s;
     form = Math.min(1, form + s / 2.1);
-    load += (target - load) * Math.min(1, s * 5);
+    shock += s;
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, s * 9);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, s * 9);
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, s * 4);
     tilt.y += (tilt.ty - tilt.y) * Math.min(1, s * 4);
-    const count = draw();
+    draw();
     if (dt < 250) {
       frames++;
       acc += dt;
     }
     if (acc >= 500) {
       const ms = acc / frames;
-      opts.onStats({ fps: Math.round(1000 / ms), ms, particles: count });
       // Two slow seconds in a row at rest: draw fewer pixels.
       slow = ms > 24 ? slow + 1 : 0;
       if (slow >= 4 && dpr > 0.8) {
@@ -279,6 +270,14 @@ export async function createPortrait(
     tilt.ty = cy;
   };
 
+  const onClick = (e: PointerEvent) => {
+    if (!onScreen || (e.target as Element).closest("a, button, dialog")) return;
+    const cx = (e.clientX / canvas.clientWidth) * 2 - 1;
+    const cy = 1 - ((e.clientY + window.scrollY) / canvas.clientHeight) * 2;
+    gl.uniform2f(u.uShockAt, (cx - offset[0]) / scale[0], (cy - offset[1]) / scale[1]);
+    shock = 0;
+  };
+
   resize();
   const ro = new ResizeObserver(() => {
     resize();
@@ -300,21 +299,14 @@ export async function createPortrait(
   document.addEventListener("visibilitychange", sync);
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("pointermove", onMove, { passive: true });
+  window.addEventListener("pointerdown", onClick, { passive: true });
   const offMotion = onMotionChange(sync);
   onScroll();
   draw();
   opts.onReady();
   sync();
-  void fill(base * 3); // the extra load, topped up while idle
 
   return {
-    setLoad(v) {
-      target = v;
-      if (opts.still || isPaused()) {
-        load = v;
-        opts.onStats({ fps: 0, ms: 0, particles: draw() });
-      }
-    },
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);
@@ -325,6 +317,7 @@ export async function createPortrait(
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onClick);
     },
   };
 }
