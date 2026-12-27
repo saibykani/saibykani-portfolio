@@ -7,12 +7,10 @@
   --px: clamp(70.5vw, var(--name-end) + var(--pw) * 0.1, 75vw);
   --py: calc(var(--h) * 0.565);
   position: relative; height: var(--h); overflow: hidden; background: var(--ink); }
-.glow { position: absolute; inset: 0; background: radial-gradient(42% 62% at 72% 52%, rgb(43 135 146 / 0.34), transparent 72%); }
-.rosette { z-index: 0; opacity: var(--photo, 1); }
+/* One soft studio light behind the portrait, drifting very slowly */
+.glow { position: absolute; left: calc(var(--px) - var(--ph) * 0.9); top: calc(var(--py) - var(--ph) * 0.95); width: calc(var(--ph) * 1.8); height: calc(var(--ph) * 1.6); background: radial-gradient(closest-side, #2b3b63, rgb(43 59 99 / 0.45) 45%, transparent); }
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 .canvas:not([data-state="loading"]) { opacity: 1; }
-/* Shade that keeps the engraving off the face and shoulders */
-.halo { position: absolute; left: var(--px); top: calc(var(--py) - var(--ph) * 0.12); width: calc(var(--ph) * 1.12); height: calc(var(--ph) * 1.12); max-width: none; overflow: visible; opacity: var(--photo, 1); transform: translate(-50%, -50%) translate(calc(var(--mx, 0) * 22px), calc(var(--my, 0) * -22px)); transition: transform 0.7s ease-out; }
 /* The real photo sits exactly under the particles. Screen blending drops its black backdrop. */
 .photo { position: absolute; left: var(--px); top: var(--py); width: var(--pw); height: var(--ph); max-width: none; transform: translate(-50%, -50%); opacity: var(--photo, 1); mix-blend-mode: screen; filter: brightness(1.12) contrast(1.04) saturate(1.08); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--ink)); pointer-events: none; }
@@ -32,10 +30,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .roles, .lead, .actions { animation: up 0.9s var(--ease) 0.25s both; }
-  .halo { animation: open 1.4s var(--ease) both; }
-  @keyframes open { from { opacity: 0; scale: 0.7; } }
+  @media (min-width: 60.01rem) { .glow { animation: drift 14s ease-in-out infinite alternate; } }
+  @keyframes drift { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
   .name { animation: arrive 1.5s var(--ease) both, ghost 1.6s var(--ease) both; }
-  @keyframes ghost { from { text-shadow: -0.5em 0 #f6cb5c, -0.34em 0 #f39a3e, -0.17em 0 #dc4a5c; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
+  @keyframes ghost { from { text-shadow: -0.5em 0 #8ab4ff, -0.34em 0 #5b8cff, -0.17em 0 #2f62e8; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
   .photo { animation: develop 0.7s ease-out both; }
   @keyframes develop { from { opacity: 0; } }
   .facts li { animation: surface 1s var(--ease) calc(0.6s + var(--i) * 0.18s) both; }

@@ -1,7 +1,7 @@
 .fleet { width: 100%; height: auto; overflow: visible; }
-.wire { stroke: rgb(230 239 230 / 0.22); stroke-width: 1.5; }
+.wire { stroke: rgb(238 241 246 / 0.22); stroke-width: 1.5; }
 .order { stroke: var(--amber); stroke-width: 4; stroke-dasharray: 8 200; stroke-dashoffset: 9; }
-.shot { stroke: var(--orange); stroke-width: 5; stroke-dasharray: 4 200; stroke-dashoffset: 5; }
+.shot { stroke: var(--bone); stroke-width: 5; stroke-dasharray: 4 200; stroke-dashoffset: 5; }
 .words { fill: var(--bone); font-size: 21px; font-weight: 600; text-anchor: middle; }
 .boss, .machine, .target, .hit, .bar { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {

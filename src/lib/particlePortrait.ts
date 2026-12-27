@@ -50,8 +50,8 @@ const FRAG = `#version 300 es
 precision mediump float;
 in float vHeat; in float vAlpha; out vec4 o;
 vec3 iron(float t){
-  vec3 c0=vec3(.04,.14,.17),c1=vec3(.08,.33,.42),c2=vec3(.17,.53,.57),c3=vec3(.86,.29,.36),
-       c4=vec3(.95,.60,.24),c5=vec3(.96,.80,.36),c6=vec3(.96,.97,.95);
+  vec3 c0=vec3(.05,.08,.18),c1=vec3(.10,.18,.40),c2=vec3(.16,.33,.74),c3=vec3(.24,.45,.95),
+       c4=vec3(.42,.61,1.),c5=vec3(.68,.80,1.),c6=vec3(.97,.98,1.);
   float x=t*6.;
   vec3 c=mix(c0,c1,clamp(x,0.,1.)); c=mix(c,c2,clamp(x-1.,0.,1.)); c=mix(c,c3,clamp(x-2.,0.,1.));
   c=mix(c,c4,clamp(x-3.,0.,1.)); c=mix(c,c5,clamp(x-4.,0.,1.)); return mix(c,c6,clamp(x-5.,0.,1.));

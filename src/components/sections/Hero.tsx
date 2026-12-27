@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, FileText } from "lucide-react";
 import { reducedMotion } from "@/lib/thermal";
-import Engraving from "@/components/Engraving";
 import Num from "@/components/Num";
 import data from "@/data/resumeData.json";
 import type { Portrait } from "@/lib/particlePortrait";
@@ -53,12 +52,6 @@ export default function Hero() {
   return (
     <section className={s.hero} id="top">
       <div className={s.glow} aria-hidden />
-      <Engraving className={s.rosette} plate={0} inks={["#f6cb5c", "#2b8792"]} x="var(--px)" y="calc(var(--py) - var(--ph) * 0.1)" size="calc(var(--ph) * 1.3)" strength={0.46} />
-      <svg className={s.halo} viewBox="-500 -500 1000 1000" aria-hidden="true">
-        <defs><radialGradient id="dusk"><stop offset=".66" stopColor="#0a1a1c" stopOpacity=".97" /><stop offset="1" stopColor="#0a1a1c" stopOpacity="0" /></radialGradient></defs>
-        <ellipse cx="-22" cy="-135" rx="215" ry="285" fill="url(#dusk)" />
-        <ellipse cx="0" cy="370" rx="520" ry="400" fill="url(#dusk)" />
-      </svg>
       <Image src="/portrait.webp" alt="" width={900} height={1125} preload fetchPriority="high" quality={60} sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} />
       <canvas ref={canvas} className={s.canvas} data-state={state} role="img" aria-label="Portrait of Sai Krishna Bykani" />
 

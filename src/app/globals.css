@@ -6,21 +6,20 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --ink: #0a1a1c;
-  --deep: #08191d;
-  --ink-2: #12292b;
-  --indigo: #0f3a55;
-  --plum: #1c4a45;
-  --crimson: #8f1d40;
-  --orange: #f39a3e;
-  --amber: #f6cb5c;
-  --pale: #e6efe6;
-  --bone: #f5f8f3;
-  --pass: #8fe3c0;
-  --fail: #ff9db0;
-  --ironbow: linear-gradient(90deg, #14506a, #2b8792, #dc4a5c, #f39a3e, #f6cb5c, #8fe3c0);
+  --ink: #0a0f1c;
+  --deep: #0a0f1c;
+  --ink-2: #141b2d;
+  --indigo: #16213d;
+  --plum: #1b2742;
+  --crimson: #1d4ed8;
+  --orange: #ff8370; /* only for things that are slow or broken */
+  --amber: #8ab4ff;
+  --pale: #f3f5f9;
+  --bone: #f7f9fc;
+  --pass: #5fd6a0;
+  --fail: #ffa394;
+  --ironbow: linear-gradient(90deg, #1a3a8f, #2f62e8, #8ab4ff);
 
-  --sky: #8ccbd8;
 
   --display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
   --body: "Jost", "Futura", system-ui, sans-serif;
@@ -50,7 +49,7 @@ ul, ol { list-style: none; padding: 0; }
 p { text-wrap: pretty; }
 /* Two-tone ring: visible on every background in the scale */
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; box-shadow: 0 0 0 7px var(--ink) !important; }
-::selection { background: var(--orange); color: var(--ink); }
+::selection { background: var(--amber); color: var(--ink); }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: var(--bone); color: var(--ink); padding: 0.7rem 1.2rem; border-radius: 0.5rem; }
@@ -103,15 +102,8 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.75rem; he
 input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-radius: 0.5rem; background: var(--bone); border: 4px solid var(--ink); box-shadow: 0 0 0 1.5px var(--bone); }
 
 /* ---------- Seams ---------- */
-.seam { position: relative; height: clamp(7rem, 17vw, 17rem); margin-block: -1px; overflow: clip; }
-.seam[data-tall] { height: clamp(20rem, 52vw, 50rem); }
-.seam svg { position: absolute; left: -10%; top: 0; width: 120%; max-width: none; height: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .seam svg { animation: drift linear both; animation-timeline: view(); }
-    @keyframes drift { from { transform: translate3d(var(--from), 0, 0); } to { transform: translate3d(calc(var(--from) * -1), 0, 0); } }
-  }
-}
+.seam { height: clamp(1.75rem, 4vw, 3.5rem); margin-block: -1px; overflow: clip; }
+.seam i { display: block; height: 110%; border-radius: clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 3.5rem) 0 0; }
 
 /* ---------- Motion ---------- */
 /* Off-screen scenes are not painted at all. Pausing alone still leaves the browser juggling their layers. */
@@ -122,7 +114,7 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
   .js .stretch { opacity: 0; font-weight: 500; letter-spacing: 0.06em; transition: letter-spacing 1.2s var(--ease), font-weight 1.2s var(--ease), opacity 0.6s; }
   .js .stretch[data-in] { opacity: 1; font-weight: 600; letter-spacing: -0.02em; animation: echo 1.4s var(--ease); }
   /* a prism ghost that catches up with the letters */
-  @keyframes echo { from { text-shadow: -0.42em 0 #f6cb5c, -0.28em 0 #f39a3e, -0.14em 0 #dc4a5c; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
+  @keyframes echo { from { text-shadow: -0.42em 0 #8ab4ff, -0.28em 0 #5b8cff, -0.14em 0 #2f62e8; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
   /* Re-setting type every frame is too much for phones: they get a plain rise */
   @media (max-width: 60rem) {
     .js .stretch { font-weight: 600; letter-spacing: -0.02em; transform: translateY(1.5rem); transition: transform 0.8s var(--ease), opacity 0.5s; }
@@ -149,7 +141,7 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
 
 /* A light runs round the edge while a card is hovered */
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-[data-glow]::after { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: inherit; opacity: 0; pointer-events: none; background: conic-gradient(from var(--turn), transparent 55%, #f6cb5c 85%, #f5f8f3 97%, transparent); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 0.35s; }
+[data-glow]::after { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: inherit; opacity: 0; pointer-events: none; background: conic-gradient(from var(--turn), transparent 55%, #8ab4ff 85%, #f7f9fc 97%, transparent); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 0.35s; }
 [data-glow]:hover::after { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) { [data-glow]:hover::after { animation: edge 3.2s linear infinite; } }
 @keyframes edge { to { --turn: 360deg; } }

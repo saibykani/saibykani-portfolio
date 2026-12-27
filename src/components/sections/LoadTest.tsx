@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
 import { Users } from "lucide-react";
 import { createRush, type Rush } from "@/lib/rush";
@@ -124,7 +123,6 @@ export default function LoadTest() {
       <LoadShapes />
 
       <div className={`wrap ${s.fleetRow}`}>
-        <Engraving plate={1} inks={["#dc4a5c", "#f6cb5c"]} x="82%" y="50%" size="clamp(24rem, 54vw, 52rem)" strength={0.24} className={s.fleetArt} />
         <div>
           <h3 className={s.sub} data-reveal>One computer can’t fake a crowd</h3>
           <p className={s.real} data-reveal>So I run <b>Apache JMeter</b> on several machines at once, sending UPI and card payments at <b>two to three times peak</b>. Then I read <b>Grafana</b> and the logs to find what gave way: a locked database, a memory leak, a service running late.</p>

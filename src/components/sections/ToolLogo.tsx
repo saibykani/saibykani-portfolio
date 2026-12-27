@@ -15,9 +15,9 @@ export default function ToolLogo({ id }: { id: string }) {
       <svg viewBox="0 0 128 128" className={s.logo} fill="none" strokeLinecap="round" strokeLinejoin="round">
         {[24, 64, 104].map((y, i) => (
           <g key={y}>
-            <rect x="8" y={y - 15} width="30" height="30" rx="8" fill={["#1b6b78", "#c2571a", "#8f1d40"][i]} />
+            <rect x="8" y={y - 15} width="30" height="30" rx="8" fill={["#2450b8", "#2f62e8", "#1d4ed8"][i]} />
             <path className={s.tick} style={{ animationDelay: `${i * 0.35}s` }} pathLength="1" d={`M16 ${y}l6 7 9-13`} stroke="#fff" strokeWidth="5" />
-            <path className={s.row} style={{ animationDelay: `${i * 0.35}s` }} pathLength="1" d={`M52 ${y}h${[66, 48, 58][i]}`} stroke="#0a1a1c" strokeWidth="8" />
+            <path className={s.row} style={{ animationDelay: `${i * 0.35}s` }} pathLength="1" d={`M52 ${y}h${[66, 48, 58][i]}`} stroke="#0a0f1c" strokeWidth="8" />
           </g>
         ))}
       </svg>
@@ -25,9 +25,9 @@ export default function ToolLogo({ id }: { id: string }) {
   if (id === "rest")
     return (
       <svg viewBox="0 0 128 128" className={s.logo} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="9">
-        <path className={s.braceL} stroke="#1b6b78" d="M42 14c-18 0-16 12-16 26s-3 22-14 24c11 2 14 10 14 24s-2 26 16 26" />
-        <path className={s.braceR} stroke="#1b6b78" d="M86 14c18 0 16 12 16 26s3 22 14 24c-11 2-14 10-14 24s2 26-16 26" />
-        {[44, 64, 84].map((x, i) => <circle key={x} className={s.dot} style={{ animationDelay: `${i * 0.18}s` }} cx={x} cy="64" r="7" fill="#c2571a" />)}
+        <path className={s.braceL} stroke="#2450b8" d="M42 14c-18 0-16 12-16 26s-3 22-14 24c11 2 14 10 14 24s-2 26 16 26" />
+        <path className={s.braceR} stroke="#2450b8" d="M86 14c18 0 16 12 16 26s3 22 14 24c-11 2-14 10-14 24s2 26-16 26" />
+        {[44, 64, 84].map((x, i) => <circle key={x} className={s.dot} style={{ animationDelay: `${i * 0.18}s` }} cx={x} cy="64" r="7" fill="#2f62e8" />)}
       </svg>
     );
   // eslint-disable-next-line @next/next/no-img-element -- small vector files need no resizing

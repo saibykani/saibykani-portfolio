@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
 import Num from "@/components/Num";
 import data from "@/data/resumeData.json";
@@ -18,7 +17,6 @@ const WINS = ["Steadier regression", "Ready for peak", "Cleaner releases"];
 export default function Experience() {
   return (
     <section className={`section on-light ${s.section}`} id="experience">
-      <Engraving plate={1} inks={["#0f3a55", "#1b6b78"]} x="88%" y="15rem" size="clamp(24rem, 56vw, 54rem)" strength={0.45} />
       <div className="wrap">
         <div className={s.top}>
           <div>

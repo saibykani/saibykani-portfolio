@@ -24,25 +24,24 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Seam from="var(--ink)" to="var(--pale)" />
         <Services />
-        <Seam from="var(--ink)" to="var(--indigo)" />
+        <Seam from="var(--pale)" to="var(--ink)" />
         <Automate />
-        <Seam from="var(--indigo)" to="var(--deep)" />
         <LoadTest />
-        <Seam from="var(--deep)" to="var(--crimson)" />
+        <Seam from="var(--ink)" to="var(--pale)" />
         <Evaluate />
         <AiProjects />
-        <Seam from="var(--crimson)" to="var(--orange)" />
         <Work />
         <Solved />
+        <Seam from="var(--pale)" to="var(--ink)" />
         <Tools />
-        <Seam from="var(--orange)" to="var(--sky)" />
+        <Seam from="var(--ink)" to="var(--pale)" />
         <Experience />
-        <Seam from="var(--sky)" to="var(--pale)" />
         <Certifications />
         <FitCheck />
         <SelfTest />
-        <Seam tall from="var(--pale)" to="var(--ink)" />
+        <Seam from="var(--pale)" to="var(--ink)" />
         <BugHunt />
         <Contact />
       </main>

@@ -1,26 +1,25 @@
-.section { overflow: clip; padding-top: 0; background: var(--orange); color: var(--ink); }
+.section { overflow: clip; background: var(--ink); }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 2rem; }
 .head :global(.lede) { grid-column: 1; margin-top: 1rem; }
 .arrows { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 0.6rem; }
-.arrows button { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 0.9rem; background: var(--ink); color: var(--bone); transition: background-color 0.2s; }
-.arrows button:hover { background: var(--crimson); }
+.arrows button { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 0.9rem; background: var(--bone); color: var(--ink); transition: background-color 0.2s; }
+.arrows button:hover { background: var(--amber); }
 .stage { --w: clamp(12.5rem, 25vw, 24rem); --r: calc(var(--w) * 1.98); position: relative; display: grid; place-items: center; height: calc(var(--w) * 1.62); margin-top: clamp(1.5rem, 3vw, 2.5rem); perspective: calc(var(--w) * 5.2); perspective-origin: 50% 32%; touch-action: pan-y; cursor: grab; user-select: none; }
 .stage:active { cursor: grabbing; }
 .drum { position: relative; z-index: 1; width: var(--w); height: calc(var(--w) * 1.22); transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)); }
-.drum li { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1.4rem; border-radius: 1.2rem; background: #fbfdf9; color: var(--ink); box-shadow: inset 0 -0.5rem 0 var(--brand); line-height: 1.4; font-size: clamp(1.02rem, 1.35vw, 1.3rem); transform: rotateY(var(--a)) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.drum li { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1.4rem; border-radius: 1.2rem; background: #fff; color: var(--ink); box-shadow: inset 0 -0.5rem 0 var(--brand); line-height: 1.4; font-size: clamp(1.02rem, 1.35vw, 1.3rem); transform: rotateY(var(--a)) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .drum b { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1.02; letter-spacing: -0.02em; }
-.floor { position: absolute; left: 50%; bottom: 0; width: min(86vw, 70rem); height: 5rem; margin-left: calc(min(86vw, 70rem) / -2); background: radial-gradient(50% 50% at 50% 50%, rgb(124 29 31 / 0.55), transparent 72%); }
+.floor { position: absolute; left: 50%; bottom: 0; width: min(86vw, 70rem); height: 5rem; margin-left: calc(min(86vw, 70rem) / -2); background: radial-gradient(50% 50% at 50% 50%, rgb(47 98 232 / 0.45), transparent 72%); }
 .drum li > span { padding-bottom: 0.5rem; }
 .medal { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
-.guilloche { position: absolute; height: 100%; aspect-ratio: 1; color: var(--brand); opacity: 0.5; }
+.medal::before { content: ""; position: absolute; height: 88%; aspect-ratio: 1; border-radius: 50%; background: var(--brand); opacity: 0.09; }
 .logo { position: relative; width: 44%; height: auto; aspect-ratio: 1; object-fit: contain; overflow: visible; transition: scale 0.6s var(--ease); }
 .drum li[data-front] .logo { scale: 1.16; }
 
 /* Every logo has its own habit. They rest until their card faces you. */
 @media (prefers-reduced-motion: no-preference) {
-  .guilloche { animation: spin 40s linear infinite paused; }
   .logo, .steam, .tick, .row, .braceL, .braceR, .dot { animation-play-state: paused !important; }
-  .stage[data-live="on"] li[data-near] :is(.guilloche, .logo, .steam, .tick, .row, .braceL, .braceR, .dot) { animation-play-state: running !important; }
+  .stage[data-live="on"] li[data-near] :is(.logo, .steam, .tick, .row, .braceL, .braceR, .dot) { animation-play-state: running !important; }
   .steam { animation: steam 2.8s ease-in-out infinite; }
   .selenium { animation: press 2.6s var(--ease) infinite; }
   .cucumber { animation: rock 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
@@ -50,6 +49,5 @@
 @keyframes hop { 40% { transform: translateY(-13px); } 0%, 75%, 100% { transform: none; } }
 /* Phones move only the logo facing you */
 @media (max-width: 60rem) and (prefers-reduced-motion: no-preference) {
-  .guilloche { animation: none; }
   .stage[data-live="on"] li:not([data-front]) :is(.logo, .steam, .tick, .row, .braceL, .braceR, .dot) { animation-play-state: paused !important; }
 }

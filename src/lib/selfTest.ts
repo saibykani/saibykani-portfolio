@@ -145,7 +145,7 @@ export function mapPage(skip: Element): PageMap {
   const top = window.scrollY;
   const bands = all("main > *, footer").map((s) => {
     const r = s.getBoundingClientRect();
-    return { x: (r.top + top) / tall, w: r.height / tall, color: getComputedStyle(s).backgroundColor };
+    return { x: (r.top + top) / tall, w: r.height / tall, color: s.matches(".on-light") ? "#2f62e8" : "#23345c" };
   });
   const cells: Cell[] = [];
   for (const el of all("main a, main button, main img, main input, main textarea, main h1, main h2, main h3, main h4, main canvas, main li, main p, footer a")) {

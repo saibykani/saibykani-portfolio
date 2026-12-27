@@ -11,8 +11,8 @@ const TOOLS: [name: string, use: string, id: string, ink: string][] = [
   ["Java", "The language behind every framework I build", "java", "#0074bd"],
   ["Selenium", "Drives real browsers through checkout", "selenium", "#43b02a"],
   ["Cucumber", "Tests written so anyone can read them", "cucumber", "#00a818"],
-  ["TestNG", "Runs the suites and reports the damage", "testng", "#c2571a"],
-  ["REST Assured", "Asks the API hard questions", "rest", "#1b6b78"],
+  ["TestNG", "Runs the suites and reports the damage", "testng", "#2f62e8"],
+  ["REST Assured", "Asks the API hard questions", "rest", "#2450b8"],
   ["Postman", "Quick checks, then a Newman schedule", "postman", "#f37036"],
   ["JMeter", "Sends a crowd, from several machines", "jmeter", "#d22128"],
   ["Grafana", "Shows me where it started to hurt", "grafana", "#f2682a"],
@@ -22,14 +22,6 @@ const TOOLS: [name: string, use: string, id: string, ink: string][] = [
   ["Jira", "Every defect, traced to its cause", "jira", "#2684ff"],
 ];
 const STEP = 360 / TOOLS.length;
-
-/** The engraved ring behind every logo: one petal curve, turned a little ten times. */
-const ROSETTE = Array.from({ length: 10 }, (_, k) =>
-  "M" + Array.from({ length: 181 }, (_, i) => {
-    const a = (i / 180) * Math.PI * 2;
-    const r = 84 + 13 * Math.sin(a * 9 + (k / 10) * Math.PI * 2);
-    return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
-  }).join("L") + "Z");
 
 /** A drum of tool cards. Spin it by dragging, swiping or with the buttons. */
 export default function Tools() {
@@ -129,7 +121,7 @@ export default function Tools() {
   }, []);
 
   return (
-    <section className={`section on-light ${s.section}`} id="tools">
+    <section className={`section ${s.section}`} id="tools">
       <div className={`wrap ${s.head}`}>
         <Heading lines={["Give it *a spin.*"]} />
         <p className="lede" data-reveal>The tools I use, and what I use them for.</p>
@@ -138,14 +130,12 @@ export default function Tools() {
           <button type="button" onClick={() => nudge.current(-1)} aria-label="Next tool"><ArrowRight aria-hidden /></button>
         </div>
       </div>
-      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}><defs><g id="guilloche">{ROSETTE.map((d, i) => <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth=".7" />)}</g></defs></svg>
       <div className={s.stage} ref={stage} data-live="off">
         <ul className={s.drum} ref={drum}>
           {TOOLS.map(([name, use, id, ink], i) => (
             <li key={name} style={{ "--a": `${i * STEP}deg`, "--brand": ink } as React.CSSProperties}>
               <b>{name}</b>
               <div className={s.medal} aria-hidden="true">
-                <svg viewBox="-100 -100 200 200" className={s.guilloche}><use href="#guilloche" /></svg>
                 <ToolLogo id={id} />
               </div>
               <span>{use}</span>

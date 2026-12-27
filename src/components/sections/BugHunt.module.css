@@ -1,10 +1,10 @@
 .section { background: var(--ink); }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; flex-wrap: wrap; }
 .head p { max-width: 24rem; margin: 0; }
-.cabinet { position: relative; margin-top: clamp(2rem, 4vw, 3rem); border-radius: 1.2rem; overflow: hidden; background: radial-gradient(90% 80% at 50% 110%, var(--plum), var(--indigo) 50%, #071417); }
+.cabinet { position: relative; margin-top: clamp(2rem, 4vw, 3rem); border-radius: 1.2rem; overflow: hidden; background: radial-gradient(90% 80% at 50% 110%, var(--plum), var(--indigo) 50%, #080c17); }
 .hud { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.4rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .hud b { color: var(--amber); font-family: var(--display); font-size: 1.2rem; }
 .cabinet canvas { width: 100%; height: clamp(22rem, 38vw, 29rem); touch-action: pan-y; }
 .playing canvas { touch-action: none; }
-.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; background: rgb(10 26 28 / 0.45); padding: 1rem; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; background: rgb(10 15 28 / 0.45); padding: 1rem; }
 .overlay p:first-child { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; }

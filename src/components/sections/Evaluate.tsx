@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
-import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
 import s from "./Evaluate.module.css";
 
@@ -74,8 +73,7 @@ export default function Evaluate() {
   };
 
   return (
-    <section className={`section ${s.section}`} id="ai">
-      <Engraving plate={2} inks={["#f39a3e", "#dc4a5c"]} x="90%" y="14rem" size="clamp(24rem, 58vw, 56rem)" strength={0.38} />
+    <section className={`section on-light ${s.section}`} id="ai">
       <div className="wrap">
         <Heading lines={["Would you ship", "*this answer?*"]} />
         <p className="lede" data-reveal>

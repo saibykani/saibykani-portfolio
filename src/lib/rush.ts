@@ -1,5 +1,4 @@
 import { BINS } from "./terrain";
-import { thermal } from "./thermal";
 
 /**
  * The payment rush: customers (dots) arrive from the left, queue at servers (gates), and leave paid.
@@ -92,7 +91,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
         first.vx = W * 0.32 + 120;
         ready[g] = 1 / s.rate;
         flash[g] = 1;
-        if (rings.length < 40) rings.push({ x: gx + 14, y: gateY(g), age: 0, life: 0.5, size: 34, color: "143,227,192" });
+        if (rings.length < 40) rings.push({ x: gx + 14, y: gateY(g), age: 0, life: 0.5, size: 34, color: "95,214,160" });
         // Time beyond the walk across the screen is time spent queueing
         const took = BASE + Math.max(0, first.age - 1.15);
         wait += (took - wait) * 0.08;
@@ -145,7 +144,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   const draw = (fresh: boolean) => {
     ctx.globalCompositeOperation = "source-over";
     // Painting over with a little transparency leaves a trail behind moving dots
-    ctx.fillStyle = `rgba(${Math.round(8 + heat * 62)},${Math.round(25 - heat * 9)},${Math.round(29 + heat * 6)},${fresh ? 1 : 0.3})`;
+    ctx.fillStyle = `rgba(${Math.round(10 + heat * 36)},${Math.round(15 + heat * 2)},28,${fresh ? 1 : 0.3})`;
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = "lighter";
     const gx = gateX();
@@ -154,7 +153,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
       const r = W * (0.35 + front);
       for (const [wide, alpha, lag] of [[2.5, 0.5, 0], [16, 0.05, 14]]) {
         ctx.lineWidth = wide;
-        ctx.strokeStyle = `rgba(246,203,92,${alpha * Math.min(1, (1.3 - front) * 2)})`;
+        ctx.strokeStyle = `rgba(255,196,107,${alpha * Math.min(1, (1.3 - front) * 2)})`;
         ctx.beginPath();
         ctx.arc(-W * 0.35, H / 2, r - lag, -0.9, 0.9);
         ctx.stroke();
@@ -184,8 +183,8 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
       // A machine under strain shakes
       const x = gx - 2 + (load > 0.75 ? Math.sin(clock * 70 + g) * 1.6 : 0);
       const y = gateY(g) - h / 2;
-      ctx.fillStyle = "#12343b";
-      ctx.strokeStyle = flash[g] > 0.4 ? "#8fe3c0" : "#e6efe6";
+      ctx.fillStyle = "#18223a";
+      ctx.strokeStyle = flash[g] > 0.4 ? "#5fd6a0" : "#eef1f6";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(x, y, wide, h, 5);
@@ -195,11 +194,11 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
       const slots = Math.max(3, Math.floor((h - 8) / 8));
       for (let i = 0; i < slots; i++) {
         const lit = i / slots < 0.12 + load * 0.95;
-        ctx.fillStyle = lit ? thermal(0.98 - (i / slots) * 0.5) : "rgba(230,239,230,.13)";
+        ctx.fillStyle = lit ? (i / slots > 0.7 ? "#ff6b5e" : i / slots > 0.45 ? "#ffc46b" : "#8ab4ff") : "rgba(238,241,246,.13)";
         ctx.fillRect(x + 5, y + h - 9 - i * 8, wide - 10, 4);
       }
     });
-    ctx.fillStyle = "#f6cb5c";
+    ctx.fillStyle = "#ffc46b";
     for (const p of sparks) {
       ctx.globalAlpha = 1 - p.age / 0.8;
       ctx.fillRect(p.x, p.y, 3, 3);
@@ -235,7 +234,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
     setGates(SCENES[i].gates);
     if (i === 1) front = 0;
     // New machines announce themselves
-    if (i === 2) for (let g = 0; g < SCENES[2].gates; g++) rings.push({ x: gateX() + 14, y: gateY(g), age: 0, life: 1.1, size: 120, color: "143,227,192" });
+    if (i === 2) for (let g = 0; g < SCENES[2].gates; g++) rings.push({ x: gateX() + 14, y: gateY(g), age: 0, life: 1.1, size: 120, color: "95,214,160" });
     on.scene(i);
   };
 
@@ -292,7 +291,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   return {
     surge(x = W * 0.2, y = H * 0.5) {
       if (dots.length > 900) return;
-      rings.push({ x, y, age: 0, life: 0.9, size: 150, color: "246,203,92" }, { x, y, age: -0.12, life: 0.9, size: 90, color: "243,154,62" });
+      rings.push({ x, y, age: 0, life: 0.9, size: 150, color: "255,196,107" }, { x, y, age: -0.12, life: 0.9, size: 90, color: "255,157,77" });
       for (let i = 0; i < 60; i++) {
         const g = i % queues.length;
         const a = Math.random() * 7, far = Math.sqrt(Math.random()) * 70;
@@ -337,7 +336,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
 
 /** Cool blue on arrival, then saffron, orange and red the longer they stand there. */
 function waiting(k: number) {
-  const stops = [[140, 203, 216], [246, 203, 92], [243, 154, 62], [232, 78, 84]];
+  const stops = [[122, 164, 255], [255, 196, 107], [255, 157, 77], [255, 90, 79]];
   const x = Math.min(2.999, k * 3), i = Math.floor(x);
   return `rgb(${stops[i].map((v, n) => Math.round(v + (stops[i + 1][n] - v) * (x - i))).join(",")})`;
 }
@@ -347,11 +346,11 @@ function coin() {
   const c = document.createElement("canvas");
   c.width = c.height = 48;
   const x = c.getContext("2d")!;
-  x.fillStyle = "#8fe3c0";
+  x.fillStyle = "#5fd6a0";
   x.beginPath();
   x.arc(24, 24, 19, 0, 7);
   x.fill();
-  x.fillStyle = "#08191d";
+  x.fillStyle = "#0a0f1c";
   x.font = "700 27px Jost, system-ui, sans-serif";
   x.textAlign = "center";
   x.textBaseline = "middle";

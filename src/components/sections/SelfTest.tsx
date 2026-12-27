@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Bug as BugIcon, Check, Play, Wrench, X } from "lucide-react";
-import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
 import { CHECK_NAMES, mapPage, plantBug, runChecks, type Bug, type Outcome, type PageMap } from "@/lib/selfTest";
 import { reducedMotion } from "@/lib/thermal";
@@ -36,14 +35,14 @@ export default function SelfTest() {
         c.height = Math.round(H * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#0a1a1c";
+      ctx.fillStyle = "#0a0f1c";
       ctx.fillRect(0, 0, W, H);
       if (!m) return;
       for (const b of m.bands) {
         ctx.fillStyle = b.color;
         ctx.fillRect(b.x * W, 0, b.w * W + 1, H);
       }
-      ctx.fillStyle = "rgba(10,26,28,.5)";
+      ctx.fillStyle = "rgba(10,15,28,.5)";
       ctx.fillRect(0, 0, W, H);
       const at = beam.current;
       const pulse = 0.6 + 0.4 * Math.sin(performance.now() / 170);
@@ -52,18 +51,18 @@ export default function SelfTest() {
         const x = k.x * W, y = 10 + k.y * (H - 20), w = Math.max(1.6, k.w * W - 1), h = Math.max(2, k.h * (H - 20) - 2);
         if (passed && bad.current.has(k.el)) continue;
         const fresh = at <= 1 ? Math.max(0, 1 - (at - k.x) * 14) : 0;
-        ctx.fillStyle = passed ? (fresh > 0.05 ? `rgba(230,239,230,${0.45 + fresh * 0.55})` : "rgba(143,227,192,.62)") : "rgba(245,248,243,.26)";
+        ctx.fillStyle = passed ? (fresh > 0.05 ? `rgba(238,241,246,${0.45 + fresh * 0.55})` : "rgba(95,214,160,.62)") : "rgba(247,249,252,.26)";
         ctx.fillRect(x, y, w, h);
       }
       for (const k of m.cells) {
         if (at < k.x || !bad.current.has(k.el)) continue;
         const x = k.x * W + (k.w * W) / 2, y = 10 + (k.y + k.h / 2) * (H - 20);
-        ctx.strokeStyle = `rgba(245,166,83,${pulse})`;
+        ctx.strokeStyle = `rgba(255,157,77,${pulse})`;
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(x, y, 12 + pulse * 7, 0, 7);
         ctx.stroke();
-        ctx.fillStyle = "#f5a653";
+        ctx.fillStyle = "#ff9d4d";
         ctx.beginPath();
         ctx.arc(x, y, 6, 0, 7);
         ctx.fill();
@@ -71,11 +70,11 @@ export default function SelfTest() {
       if (at >= 0 && at <= 1) {
         const x = at * W;
         const g = ctx.createLinearGradient(x - 130, 0, x, 0);
-        g.addColorStop(0, "rgba(243,154,62,0)");
-        g.addColorStop(1, "rgba(246,203,92,.5)");
+        g.addColorStop(0, "rgba(91,140,255,0)");
+        g.addColorStop(1, "rgba(138,180,255,.5)");
         ctx.fillStyle = g;
         ctx.fillRect(x - 130, 0, 130, H);
-        ctx.fillStyle = "#e6efe6";
+        ctx.fillStyle = "#eef1f6";
         ctx.fillRect(x - 1.5, 0, 3, H);
       }
     };
@@ -185,7 +184,6 @@ export default function SelfTest() {
 
   return (
     <section className={`section on-light ${s.section}`} id="self-test" ref={section}>
-      <Engraving plate={2} inks={["#8f1d40", "#1b6b78"]} x="92%" y="8rem" size="clamp(22rem, 46vw, 44rem)" strength={0.2} />
       <div className="wrap">
         <div className={s.head}>
           <Heading lines={["This page", "*tests itself.*"]} />

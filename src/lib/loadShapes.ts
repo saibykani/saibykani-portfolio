@@ -11,7 +11,7 @@ const SHAPES: ((x: number) => number)[] = [
 ];
 export interface Shapes { show(i: number): void; play(on: boolean): void; destroy(): void }
 
-/** Drawn like an engraving: a row of fine upright lines whose height is the crowd. A bright run sweeps across. */
+/** Drawn as a row of fine upright lines whose height is the crowd. A bright run sweeps across. */
 export function createShapes(canvas: HTMLCanvasElement, opts: { seconds: number; still: boolean; done: () => void }): Shapes {
   const ctx = canvas.getContext("2d")!;
   const small = window.innerWidth < 760;
@@ -35,14 +35,14 @@ export function createShapes(canvas: HTMLCanvasElement, opts: { seconds: number;
       const behind = i <= at;
       const fresh = behind ? Math.exp(-(at - i) / 9) : 0;
       ctx.globalAlpha = behind ? 0.75 + fresh * 0.25 : 0.24;
-      ctx.strokeStyle = behind ? (h > LIMIT ? "#dc4a5c" : fresh > 0.35 ? "#f5f8f3" : colour(h)) : "#e6efe6";
+      ctx.strokeStyle = behind ? (h > LIMIT ? "#ff6b5e" : fresh > 0.35 ? "#f7f9fc" : colour(h)) : "#eef1f6";
       ctx.beginPath();
       ctx.moveTo(x, base);
       ctx.lineTo(x, base - h * top * (1 + fresh * 0.05));
       ctx.stroke();
     }
     ctx.globalAlpha = 0.85;
-    ctx.strokeStyle = "#f6cb5c";
+    ctx.strokeStyle = "#ffc46b";
     ctx.lineWidth = 1.5;
     ctx.setLineDash([2, 7]);
     ctx.beginPath();
@@ -58,7 +58,7 @@ export function createShapes(canvas: HTMLCanvasElement, opts: { seconds: number;
     const i = Math.min(N - 1, Math.floor(at));
     if (run > 0 && run < 1) {
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#f5f8f3";
+      ctx.fillStyle = "#f7f9fc";
       ctx.beginPath();
       ctx.arc(at * gap, base - now[i] * top, 6, 0, 7);
       ctx.fill();
@@ -77,7 +77,7 @@ export function createShapes(canvas: HTMLCanvasElement, opts: { seconds: number;
     const h = now[i];
     // Past the limit, things break
     if (run < 1 && h > LIMIT && bits.length < 120)
-      for (let k = 0; k < 2; k++) bits.push({ x: (i / N) * W, y: H - h * H * 0.94, vx: (Math.random() - 0.5) * 240, vy: -Math.random() * 160, age: 0, c: k ? "#dc4a5c" : "#f6cb5c" });
+      for (let k = 0; k < 2; k++) bits.push({ x: (i / N) * W, y: H - h * H * 0.94, vx: (Math.random() - 0.5) * 240, vy: -Math.random() * 160, age: 0, c: k ? "#ff6b5e" : "#ffc46b" });
     for (const b of bits) {
       b.age += dt;
       b.vy += 480 * dt;

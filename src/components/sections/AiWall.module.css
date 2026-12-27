@@ -25,13 +25,13 @@
 .links a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; font-weight: 700; text-underline-offset: 0.25em; }
 
 /* scenes */
-.shot { justify-self: stretch; align-self: stretch; overflow: hidden; border-radius: 0.9rem; box-shadow: 0 1.2rem 3rem rgb(10 26 28 / 0.35); }
+.shot { justify-self: stretch; align-self: stretch; overflow: hidden; border-radius: 0.9rem; box-shadow: 0 1.2rem 3rem rgb(10 15 28 / 0.35); }
 .shot img { width: 100%; height: auto; }
 .flow { display: flex; align-items: center; justify-self: stretch; font-weight: 700; font-size: 1.05rem; }
 .flow span { flex: none; padding: 0.9rem 1.1rem; border-radius: 0.8rem; background: var(--bone); color: var(--ink); }
 .flow b { flex: none; display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--pass); color: var(--ink); }
 .flow b svg { width: 2.6rem; height: 2.6rem; stroke-width: 4; }
-.flow i { position: relative; flex: 1; min-width: 0.6rem; height: 4px; background: rgb(245 248 243 / 0.28); overflow: hidden; }
+.flow i { position: relative; flex: 1; min-width: 0.6rem; height: 4px; background: rgb(247 249 252 / 0.28); overflow: hidden; }
 .flow i::after { content: ""; position: absolute; inset: 0; background: var(--amber); }
 .rings circle[pathLength] { stroke-dasharray: var(--p) 1; }
 
@@ -47,7 +47,7 @@
   @keyframes run1 { 0% { transform: translateX(-101%); } 18%, 100% { transform: none; } }
   @keyframes run2 { 0%, 20% { transform: translateX(-101%); } 38%, 100% { transform: none; } }
   @keyframes run3 { 0%, 66% { transform: translateX(-101%); } 82%, 100% { transform: none; } }
-  @keyframes approve { 0%, 52% { background: rgb(245 248 243 / 0.35); transform: scale(0.82); } 62%, 100% { background: var(--pass); transform: none; } }
+  @keyframes approve { 0%, 52% { background: rgb(247 249 252 / 0.35); transform: scale(0.82); } 62%, 100% { background: var(--pass); transform: none; } }
   .rings circle[pathLength] { animation: fill 1.8s var(--ease) calc(0.4s + var(--k) * 0.2s) both; }
   @keyframes fill { from { stroke-dasharray: 0.001 1; } }
   .scan { animation: scan 3.2s ease-in-out infinite alternate; }

@@ -29,16 +29,16 @@ export function createTerrain(canvas: HTMLCanvasElement): Terrain {
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ink = ctx.createLinearGradient(-W / 2, 0, W / 2, 0);
-    for (const [p, c] of [[0, "#8fe3c0"], [0.2, "#e6efe6"], [0.38, "#f6cb5c"], [0.6, "#f39a3e"], [0.85, "#dc4a5c"], [1, "#a32a50"]] as const) ink.addColorStop(p, c);
+    for (const [p, c] of [[0, "#5b8cff"], [0.3, "#eef1f6"], [0.55, "#ffc46b"], [0.8, "#ff8370"], [1, "#ff5a4f"]] as const) ink.addColorStop(p, c);
     body = ctx.createLinearGradient(0, -H * 0.55, 0, 8);
-    body.addColorStop(0, "#1d6670");
-    body.addColorStop(0.55, "#12343b");
-    body.addColorStop(1, "#08191d");
+    body.addColorStop(0, "#234a9e");
+    body.addColorStop(0.55, "#18223a");
+    body.addColorStop(1, "#0a0f1c");
     draw(1);
   };
 
   const draw = (k: number) => {
-    ctx.fillStyle = "#08191d";
+    ctx.fillStyle = "#0a0f1c";
     ctx.fillRect(0, 0, W, H);
     ctx.lineJoin = "round";
     const tall = H * (small ? 0.36 : 0.5);

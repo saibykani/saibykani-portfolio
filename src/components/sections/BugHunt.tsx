@@ -11,7 +11,7 @@ type Shot = { x: number; y: number };
 type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string };
 type Popup = { x: number; y: number; life: number };
 
-const BUG_COLORS = ["#dc4a5c", "#f39a3e", "#f6cb5c", "#e6efe6"];
+const BUG_COLORS = ["#ff8370", "#ffc46b", "#8ab4ff", "#eef1f6"];
 const HI_KEY = "bughunt-hi";
 
 function readHi() {
@@ -147,16 +147,16 @@ export default function BugHunt() {
       ctx.save();
       ctx.translate(x, y);
       // thruster
-      ctx.fillStyle = `rgba(246,203,92,${0.5 + Math.random() * 0.5})`;
+      ctx.fillStyle = `rgba(138,180,255,${0.5 + Math.random() * 0.5})`;
       ctx.beginPath();
       ctx.moveTo(-5, 12);
       ctx.lineTo(0, 22 + Math.random() * 8);
       ctx.lineTo(5, 12);
       ctx.fill();
       const g = ctx.createLinearGradient(-16, 0, 16, 0);
-      g.addColorStop(0, "#f6cb5c");
-      g.addColorStop(0.5, "#e6efe6");
-      g.addColorStop(1, "#8fe3c0");
+      g.addColorStop(0, "#8ab4ff");
+      g.addColorStop(0.5, "#eef1f6");
+      g.addColorStop(1, "#5fd6a0");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(0, -16);
@@ -167,7 +167,7 @@ export default function BugHunt() {
       ctx.lineTo(-16, 12);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = "#0a1a1c";
+      ctx.fillStyle = "#0a0f1c";
       ctx.beginPath();
       ctx.ellipse(0, -2, 3, 5, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -246,7 +246,7 @@ export default function BugHunt() {
           if (b.alive && (by > shipY - 10 || (invuln <= 0 && Math.abs(bx - ship.x * W) < 20 && Math.abs(by - shipY) < 20))) {
             lives--;
             invuln = 90;
-            explode(ship.x * W, shipY, "#8fe3c0", 30);
+            explode(ship.x * W, shipY, "#5fd6a0", 30);
             marchY = Math.max(0, marchY - 60);
             if (lives <= 0) {
               const hi = Math.max(readHi(), score);
@@ -273,7 +273,7 @@ export default function BugHunt() {
       for (const b of bugs) if (b.alive) drawBug(b.x * W * 0.8 + W * 0.1 + marchX, b.y + marchY + (playing ? 0 : Math.sin(t / 30 + b.wiggle) * 4), b.kind, b.wiggle);
 
       // shots
-      ctx.fillStyle = "#8fe3c0";
+      ctx.fillStyle = "#5fd6a0";
       for (const s of shots) ctx.fillRect(s.x - 1.5, s.y - 8, 3, 12);
 
       // particles
@@ -295,7 +295,7 @@ export default function BugHunt() {
       ctx.textAlign = "center";
       for (const p of popups) {
         ctx.globalAlpha = p.life;
-        ctx.fillStyle = "#8fe3c0";
+        ctx.fillStyle = "#5fd6a0";
         ctx.fillText("fixed", p.x, p.y - (1 - p.life) * 30);
       }
       ctx.globalAlpha = 1;
