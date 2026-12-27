@@ -155,7 +155,7 @@ export default function Automate() {
     <section className={`section ${s.section}`} id="automation" onPointerMove={tilt}>
       <div className={`wrap ${s.grid}`} ref={root}>
         <div className={s.intro}>
-          <Heading lines={["Watch me test", "a payment."]} />
+          <Heading lines={["Watch me test", "*a payment.*"]} />
           <p className="lede" data-reveal>My automation does what a customer does, then checks what a customer can’t see.</p>
         </div>
 
@@ -183,13 +183,13 @@ export default function Automate() {
                 <div className={s.shop}><b>Checkout</b><Lock /></div>
                 <div className={s.item}>
                   <span className={s.shoe}>
-                    <svg viewBox="0 0 64 40"><path d="M4 30V13c6 5 12 4 15-3l22 13c6 3 17 2 19 9v3H4z" fill="#f26a28" /><path d="M3 33h58v4H7c-3 0-4-2-4-4z" fill="#fff3d0" /><path d="M24 14l-4 5M30 17l-4 5M36 21l-4 5" stroke="#fff3d0" strokeWidth="2.4" strokeLinecap="round" /></svg>
+                    <svg viewBox="0 0 64 40"><path d="M4 30V13c6 5 12 4 15-3l22 13c6 3 17 2 19 9v3H4z" fill="#ff8a6b" /><path d="M3 33h58v4H7c-3 0-4-2-4-4z" fill="#f1ecff" /><path d="M24 14l-4 5M30 17l-4 5M36 21l-4 5" stroke="#f1ecff" strokeWidth="2.4" strokeLinecap="round" /></svg>
                   </span>
                   <span>Running shoes<b>₹2,499</b></span>
                 </div>
                 {t.method === "upi" ? (
                   <div className={`${s.card} ${s.upi}`}>
-                    <svg viewBox="0 0 15 15" shapeRendering="crispEdges"><path d={QR} fill="#0b0812" /></svg>
+                    <svg viewBox="0 0 15 15" shapeRendering="crispEdges"><path d={QR} fill="#07051a" /></svg>
                     <span><b>UPI</b><span className={s.number} key={`${test}-${step >= 1}`}>{step >= 1 ? t.card : "Your UPI ID"}</span></span>
                   </div>
                 ) : (

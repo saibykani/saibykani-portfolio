@@ -16,11 +16,11 @@ const WINS = ["Steadier regression", "Ready for peak", "Cleaner releases"];
 
 export default function Experience() {
   return (
-    <section className={`section ${s.section}`} id="experience">
+    <section className={`section on-light ${s.section}`} id="experience">
       <div className="wrap">
         <div className={s.top}>
           <div>
-            <Heading lines={["Three years", "inside payments."]} />
+            <Heading lines={["Three years", "inside *payments.*"]} />
             <p className="lede" data-reveal>
               I joined {job.company.replace(" Private Limited", "")} in {job.duration.split(" – ")[0]} and I’m still there, testing gateways, acquiring, UPI and settlement in {data.personal.location.split(",")[0]}.
             </p>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Send } from "lucide-react";
 import Heading from "@/components/Heading";
+import Bubbles from "@/components/Bubbles";
 import Footer from "@/components/Footer";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import data from "@/data/resumeData.json";
@@ -49,9 +50,10 @@ export default function Contact() {
   return (
     <>
       <section className={`section ${s.section}`} id="contact">
+        <Bubbles spots={[[50, 15, 4], [2, 9, 6], [40, 93, 3], [98, 95, 7]]} />
         <div className={`wrap ${s.grid}`}>
           <div>
-            <Heading lines={["Let’s test", "something."]} />
+            <Heading lines={["Let’s test", "*something.*"]} />
             <p className="lede" data-reveal>I’m open to full-time automation, performance and AI testing roles. Tell me what you’re building and what worries you about it.</p>
             <button type="button" onClick={copy} className={s.email}>
               <span>{email}</span>{copied ? <Check aria-hidden /> : <Copy aria-hidden />}<span className="sr">Copy email address</span>

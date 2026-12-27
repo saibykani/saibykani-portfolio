@@ -58,7 +58,7 @@ export default function EvalsPage() {
                   <h3>{r.model}</h3>
                   <p className={s.big}><b>{r.pass}</b> of {r.cases} passed</p>
                   <div className={s.bar} role="img" aria-label={`${r.pass} passed, ${r.flaky} flaky, ${r.fail} failed`}>
-                    <i style={v({ flexGrow: r.pass, background: "#138a5e" })} /><i style={v({ flexGrow: r.flaky, background: "var(--amber)" })} /><i style={v({ flexGrow: r.fail, background: "var(--crimson)" })} />
+                    <i style={v({ flexGrow: r.pass, background: "#0d8272" })} /><i style={v({ flexGrow: r.flaky, background: "var(--amber)" })} /><i style={v({ flexGrow: r.fail, background: "var(--crimson)" })} />
                   </div>
                   <table>
                     <thead><tr><th scope="col">Area</th><th scope="col">Passed</th><th scope="col">Flaky</th><th scope="col">Failed</th></tr></thead>

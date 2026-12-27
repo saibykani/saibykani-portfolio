@@ -7,18 +7,18 @@ import { reducedMotion } from "@/lib/thermal";
 import s from "./Tools.module.css";
 
 const TOOLS: [name: string, use: string, tone: string, dark?: boolean][] = [
-  ["Java", "The language behind every framework I build", "#0b0812"],
-  ["Selenium", "Drives real browsers through checkout", "#1d1250"],
-  ["Cucumber", "Tests written so anyone can read them", "#4d1159"],
-  ["TestNG", "Runs the suites and reports the damage", "#a01b4b"],
-  ["REST Assured", "Asks the API hard questions", "#7c1d1f"],
-  ["Postman", "Quick checks, then a Newman schedule", "#ffbc42", true],
-  ["JMeter", "Sends a crowd, from several machines", "#fff3d0", true],
-  ["Grafana", "Shows me where it started to hurt", "#14304f"],
-  ["Jenkins", "Runs everything while we sleep", "#0b0812"],
-  ["MySQL", "Where settlements are proved", "#1d1250"],
-  ["MongoDB", "Where transactions leave their trail", "#4d1159"],
-  ["Jira", "Every defect, traced to its cause", "#a01b4b"],
+  ["Java", "The language behind every framework I build", "#07051a"],
+  ["Selenium", "Drives real browsers through checkout", "#17105c"],
+  ["Cucumber", "Tests written so anyone can read them", "#42107a"],
+  ["TestNG", "Runs the suites and reports the damage", "#a3147f"],
+  ["REST Assured", "Asks the API hard questions", "#6b1466"],
+  ["Postman", "Quick checks, then a Newman schedule", "#ffd27d", true],
+  ["JMeter", "Sends a crowd, from several machines", "#f1ecff", true],
+  ["Grafana", "Shows me where it started to hurt", "#0b4a7a"],
+  ["Jenkins", "Runs everything while we sleep", "#07051a"],
+  ["MySQL", "Where settlements are proved", "#17105c"],
+  ["MongoDB", "Where transactions leave their trail", "#42107a"],
+  ["Jira", "Every defect, traced to its cause", "#a3147f"],
 ];
 const STEP = 360 / TOOLS.length;
 
@@ -108,9 +108,9 @@ export default function Tools() {
   }, []);
 
   return (
-    <section className={`section ${s.section}`} id="tools">
+    <section className={`section on-light ${s.section}`} id="tools">
       <div className={`wrap ${s.head}`}>
-        <Heading lines={["Give it a spin."]} />
+        <Heading lines={["Give it *a spin.*"]} />
         <p className="lede" data-reveal>The tools I use, and what I use them for.</p>
         <div className={s.arrows}>
           <button type="button" onClick={() => nudge.current(1)} aria-label="Previous tool"><ArrowLeft aria-hidden /></button>

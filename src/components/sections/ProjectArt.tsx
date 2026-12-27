@@ -24,8 +24,8 @@ function Routes() {
           </g>
         );
       })}
-      <rect x="196" y="161" width="88" height="88" rx="16" fill="#fff3d0" />
-      <path d="M219 206l15 15 28-31" fill="none" stroke="#0b0812" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="196" y="161" width="88" height="88" rx="16" fill="#f1ecff" />
+      <path d="M219 206l15 15 28-31" fill="none" stroke="#07051a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -38,7 +38,7 @@ function Homes() {
     <svg viewBox="0 0 480 410" className={s.svg} aria-hidden="true">
       {blocks.map(([x, y, cols, rows], b) => (
         <g key={b}>
-          <rect x={x} y={y} width={cols * 26 + 10} height={420 - y} fill="#0b0812" opacity=".55" rx="6" />
+          <rect x={x} y={y} width={cols * 26 + 10} height={420 - y} fill="#07051a" opacity=".55" rx="6" />
           {Array.from({ length: cols * rows }, (_, i) => {
             const on = rnd();
             return <rect key={i} x={x + 10 + (i % cols) * 26} y={y + 14 + Math.floor(i / cols) * 30} width="16" height="18" rx="2" fill={on > 0.3 ? thermal(0.68 + rnd() * 0.3) : "#5c2a2f"} className={on > 0.62 ? s.window : undefined} style={{ animationDelay: `${(-rnd() * 9).toFixed(2)}s` }} />;
@@ -59,7 +59,7 @@ function Giving() {
     }
   return (
     <svg viewBox="0 0 480 410" className={s.svg} aria-hidden="true">
-      <circle cx="240" cy="205" r="20" fill="#fff3d0" />
+      <circle cx="240" cy="205" r="20" fill="#f1ecff" />
       {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={thermal(0.98 - d.k * 0.08)} className={s.ring} style={{ animationDelay: `${d.k * 0.22}s` }} />)}
     </svg>
   );
@@ -78,9 +78,9 @@ function FaceScan() {
     (y === -1 && (Math.abs(x) === 2 || Math.abs(x) === 3)) || (x === 0 && y >= -1 && y <= 1) || (y === 3 && Math.abs(x) <= 1);
   return (
     <svg viewBox="0 0 480 410" className={s.svg} aria-hidden="true">
-      <path d="M90 90V40h50M340 40h50v50M390 320v50h-50M140 370H90v-50" fill="none" stroke="#fff3d0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      {pts.map(([x, y]) => <circle key={`${x},${y}`} cx={240 + x * 21} cy={200 + y * 22} r={feature(x, y) ? 8.5 : 4} fill={feature(x, y) ? "#ffbc42" : "#e889b4"} />)}
-      <rect x="100" y="60" width="280" height="5" rx="2.5" fill="#6ee7b7" className={s.scan} />
+      <path d="M90 90V40h50M340 40h50v50M390 320v50h-50M140 370H90v-50" fill="none" stroke="#f1ecff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      {pts.map(([x, y]) => <circle key={`${x},${y}`} cx={240 + x * 21} cy={200 + y * 22} r={feature(x, y) ? 8.5 : 4} fill={feature(x, y) ? "#ffd27d" : "#e889b4"} />)}
+      <rect x="100" y="60" width="280" height="5" rx="2.5" fill="#7df3e1" className={s.scan} />
     </svg>
   );
 }

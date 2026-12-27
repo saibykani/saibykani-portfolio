@@ -1,9 +1,9 @@
 .section { background: var(--pale); color: var(--ink); }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
 .frame { --x: 0.5; --y: 0.5; display: block; perspective: 60rem; }
-.sheet { position: relative; display: block; overflow: hidden; border-radius: 0.6rem; background: #fff; box-shadow: 0 1.2rem 3rem rgb(77 17 89 / 0.25); transform: rotateY(calc((var(--x) - 0.5) * 16deg)) rotateX(calc((0.5 - var(--y)) * 16deg)); transition: transform 0.25s ease-out; }
+.sheet { position: relative; display: block; overflow: hidden; border-radius: 0.6rem; background: #fff; box-shadow: 0 1.2rem 3rem rgb(66 16 122 / 0.25); transform: rotateY(calc((var(--x) - 0.5) * 16deg)) rotateX(calc((0.5 - var(--y)) * 16deg)); transition: transform 0.25s ease-out; }
 .sheet img { width: 100%; height: auto; }
-.sheet::after { content: ""; position: absolute; inset: -60%; opacity: 0; transition: opacity 0.4s; mix-blend-mode: multiply; background: linear-gradient(115deg, transparent 40%, rgb(255 188 66 / 0.6) 46%, rgb(242 104 40 / 0.5) 50%, rgb(196 38 92 / 0.4) 54%, transparent 60%); transform: translateX(calc((var(--x) - 0.5) * 70%)); }
+.sheet::after { content: ""; position: absolute; inset: -60%; opacity: 0; transition: opacity 0.4s; mix-blend-mode: multiply; background: linear-gradient(115deg, transparent 40%, rgb(255 210 125 / 0.6) 46%, rgb(255 138 107 / 0.5) 50%, rgb(196 38 92 / 0.4) 54%, transparent 60%); transform: translateX(calc((var(--x) - 0.5) * 70%)); }
 .frame:hover .sheet::after { opacity: 1; }
 .grid h3 { margin-top: 1.5rem; font-size: 1.6rem; line-height: 1.2; }
 .verify { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.6rem; font-weight: 700; color: var(--crimson); text-underline-offset: 0.25em; }

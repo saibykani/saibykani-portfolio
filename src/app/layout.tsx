@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0812" };
+export const viewport: Viewport = { themeColor: "#07051a" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/kalnia.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {/* Reveal animations only hide content when scripts can bring it back */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');window.__errors=[];addEventListener('error',function(e){if(e.message)window.__errors.push(e.message)})" }} />
       </head>

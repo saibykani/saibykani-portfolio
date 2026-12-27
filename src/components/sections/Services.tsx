@@ -1,4 +1,5 @@
 import { ArrowUpRight, Check } from "lucide-react";
+import Bubbles from "@/components/Bubbles";
 import Heading from "@/components/Heading";
 import s from "./Services.module.css";
 
@@ -7,8 +8,9 @@ const v = (o: Record<string, string | number>) => o as React.CSSProperties;
 export default function Services() {
   return (
     <section className={`section ${s.section}`} id="services">
+      <Bubbles spots={[[72, 9, 5], [88, 17, 2.4], [60, 14, 1.8]]} />
       <div className="wrap">
-        <Heading lines={["Hand me the", "risky parts."]} />
+        <Heading lines={["Hand me the", "*risky parts.*"]} />
         <div className={s.board}>
           <a className={`${s.card} ${s.auto}`} href="#automation" data-glow data-reveal>
             <div className={s.copy}><h3>Test automation</h3><p>Frameworks in Java that read like plain English and run without anyone watching.</p></div>

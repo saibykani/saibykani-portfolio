@@ -1,24 +1,24 @@
 .page { background: var(--bone); color: var(--ink); }
-.head { padding-top: clamp(6.5rem, 10vw, 9rem); background: radial-gradient(50% 70% at 80% 40%, rgb(242 106 40 / 0.28), transparent 70%), var(--tone); color: var(--bone); }
+.head { padding-top: clamp(6.5rem, 10vw, 9rem); background: radial-gradient(50% 70% at 80% 40%, rgb(255 138 107 / 0.28), transparent 70%), var(--tone); color: var(--bone); }
 .headGrid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; min-height: min(32rem, 60vh); }
 .back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; text-decoration: none; }
 .back:hover { color: var(--amber); }
-.intro h1 { margin-top: 0.8rem; font-family: var(--display); font-weight: 640; font-stretch: 104%; font-size: clamp(2.3rem, 5.6vw, 5.4rem); line-height: 0.96; letter-spacing: -0.018em; text-wrap: balance; }
+.intro h1 { margin-top: 0.8rem; font-family: var(--display); font-weight: 600; font-size: clamp(2.3rem, 5.6vw, 5.4rem); line-height: 0.96; letter-spacing: -0.018em; text-wrap: balance; }
 .overview { max-width: 38rem; margin-top: 1.5rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; }
 .role { margin-top: 1.2rem; font-weight: 600; }
 .art { min-width: 0; }
 .metrics { display: flex; flex-wrap: wrap; gap: 1.2rem clamp(2rem, 6vw, 6rem); padding-block: 2.2rem 3rem; }
 .metrics div { display: flex; flex-direction: column-reverse; }
-.metrics dd { font-family: var(--display); font-weight: 640; font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1; color: var(--amber); }
+.metrics dd { font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1; color: var(--amber); }
 
 .story { padding-block: clamp(3.5rem, 7vw, 7rem); display: grid; gap: clamp(3.5rem, 7vw, 7rem); }
-.story h2, .result h2 { font-family: var(--display); font-weight: 640; font-size: clamp(1.6rem, 2.7vw, 2.4rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.3rem; }
+.story h2, .result h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 2.7vw, 2.4rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.3rem; }
 .big { max-width: 62rem; font-size: clamp(1.5rem, 3.1vw, 2.8rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
 .mid { font-size: clamp(1.25rem, 1.9vw, 1.65rem); font-weight: 600; line-height: 1.35; margin-bottom: 0.8rem; }
 
 .path { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); gap: 0.6rem; }
 .path[data-ordered] { padding-right: 0.9rem; }
-.path li { display: flex; align-items: flex-end; min-height: 6.6rem; padding: 0.9rem 1rem; border-radius: 0.3rem; font-weight: 700; line-height: 1.2; color: var(--bone); background: color-mix(in oklab, #26145f, #c4265c calc(var(--h) * 100%)); }
+.path li { display: flex; align-items: flex-end; min-height: 6.6rem; padding: 0.9rem 1rem; border-radius: 0.3rem; font-weight: 700; line-height: 1.2; color: var(--bone); background: color-mix(in oklab, #2a1d9e, #a3147f calc(var(--h) * 100%)); }
 .path[data-ordered] li { padding-right: 1.8rem; clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%, 0.9rem 50%); padding-left: 1.7rem; margin-right: -0.9rem; }
 
 .split { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 4rem; }
@@ -30,10 +30,10 @@
 .layers article { --gx: 50%; --gy: -40%; position: relative; isolation: isolate; overflow: hidden; grid-column: span 2; min-height: 11rem; padding: 1.6rem; border-radius: 1.2rem; color: var(--bone); background: var(--indigo); }
 .layers article:nth-child(-n + 2) { grid-column: span 3; }
 .layers article:nth-child(2) { background: var(--plum); }
-.layers article:nth-child(3) { background: #14304f; }
+.layers article:nth-child(3) { background: #0b4a7a; }
 .layers article:nth-child(4) { background: var(--crimson); }
 .layers article:nth-child(5) { background: var(--ink); }
-.layers article::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(20rem circle at var(--gx) var(--gy), rgb(255 188 66 / 0.35), transparent 65%); transition: opacity 0.3s; }
+.layers article::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(20rem circle at var(--gx) var(--gy), rgb(255 210 125 / 0.35), transparent 65%); transition: opacity 0.3s; }
 .layers article:hover::before { opacity: 1; }
 .layers h3, .hard h3 { font-size: 1.35rem; line-height: 1.2; margin-bottom: 0.5rem; }
 .hard { display: grid; gap: 1.6rem; }
@@ -47,7 +47,7 @@
 
 .next { display: block; color: var(--bone); text-decoration: none; }
 .next > span { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
-.next b { display: block; margin-top: 0.3rem; font-family: var(--display); font-weight: 640; font-size: clamp(1.6rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
+.next b { display: block; margin-top: 0.3rem; font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em; }
 .next svg { flex: none; width: clamp(2.2rem, 5vw, 4.5rem); height: auto; transition: transform 0.5s var(--ease); }
 .next:hover svg { transform: translateX(0.8rem); }
 @media (max-width: 60rem) {

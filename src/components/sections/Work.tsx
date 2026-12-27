@@ -7,9 +7,9 @@ import s from "./Work.module.css";
 
 export default function Work() {
   return (
-    <section className={`section ${s.section}`} id="work">
+    <section className={`section on-light ${s.section}`} id="work">
       <div className="wrap">
-        <Heading lines={["Four platforms,", "tested end to end."]} />
+        <Heading lines={["Four platforms,", "tested *end to end.*"]} />
         <div className={s.stack}>
           {PROJECTS.map((x, i) => (
             <article key={x.id} className={s.card} data-id={x.id} style={{ "--n": i, background: x.tone } as React.CSSProperties}>

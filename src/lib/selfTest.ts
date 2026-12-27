@@ -1,3 +1,5 @@
+import { MOODS, SECTIONS } from "./aurora";
+
 /** Real checks on the page the visitor is looking at. Nothing here is scripted to pass. */
 export interface Outcome {
   name: string;
@@ -145,9 +147,8 @@ export function mapPage(skip: Element): PageMap {
   const top = window.scrollY;
   const bands = all("main > *, footer").map((s) => {
     const r = s.getBoundingClientRect();
-    const c = getComputedStyle(s);
-    const flat = c.backgroundColor !== "rgba(0, 0, 0, 0)" ? c.backgroundColor : (c.backgroundImage.match(/rgba?\([^)]+\)(?=[^(]*$)/)?.[0] ?? "#0b0812");
-    return { x: (r.top + top) / tall, w: r.height / tall, color: flat };
+    const mood = MOODS[SECTIONS[s.id]];
+    return { x: (r.top + top) / tall, w: r.height / tall, color: mood ? mood.c[mood.light ? 0 : 2] : "#07051a" };
   });
   const cells: Cell[] = [];
   for (const el of all("main a, main button, main img, main input, main textarea, main h1, main h2, main h3, main h4, main canvas, main li, main p, footer a")) {

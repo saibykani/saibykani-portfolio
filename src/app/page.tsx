@@ -1,3 +1,4 @@
+import Aurora from "@/components/Aurora";
 import Nav from "@/components/Nav";
 import Reveals from "@/components/Reveals";
 import Seam from "@/components/Seam";
@@ -21,6 +22,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#automation">Skip to content</a>
+      <Aurora />
       <Nav />
       <main>
         <Hero />

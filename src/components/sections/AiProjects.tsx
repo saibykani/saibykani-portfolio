@@ -10,7 +10,7 @@ export default function AiProjects() {
   return (
     <section className={`section ${s.section}`} id="ai-projects">
       <div className="wrap">
-        <Heading lines={["AI I’ve tested.", "AI I’ve built."]} />
+        <Heading lines={["AI I’ve *tested.*", "AI I’ve *built.*"]} />
         <div className={s.grid}>
           <a className={`${s.card} ${s.evals}`} href="/work/ai-evals" data-glow data-reveal>
             <div className={s.copy}>

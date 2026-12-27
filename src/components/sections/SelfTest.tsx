@@ -35,14 +35,14 @@ export default function SelfTest() {
         c.height = Math.round(H * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#0b0812";
+      ctx.fillStyle = "#07051a";
       ctx.fillRect(0, 0, W, H);
       if (!m) return;
       for (const b of m.bands) {
         ctx.fillStyle = b.color;
         ctx.fillRect(b.x * W, 0, b.w * W + 1, H);
       }
-      ctx.fillStyle = "rgba(11,8,18,.62)";
+      ctx.fillStyle = "rgba(7,5,26,.5)";
       ctx.fillRect(0, 0, W, H);
       const at = beam.current;
       const pulse = 0.6 + 0.4 * Math.sin(performance.now() / 170);
@@ -51,18 +51,18 @@ export default function SelfTest() {
         const x = k.x * W, y = 10 + k.y * (H - 20), w = Math.max(1.6, k.w * W - 1), h = Math.max(2, k.h * (H - 20) - 2);
         if (passed && bad.current.has(k.el)) continue;
         const fresh = at <= 1 ? Math.max(0, 1 - (at - k.x) * 14) : 0;
-        ctx.fillStyle = passed ? (fresh > 0.05 ? `rgba(255,243,208,${0.45 + fresh * 0.55})` : "rgba(110,231,183,.62)") : "rgba(247,239,230,.26)";
+        ctx.fillStyle = passed ? (fresh > 0.05 ? `rgba(241,236,255,${0.45 + fresh * 0.55})` : "rgba(110,231,183,.62)") : "rgba(246,243,255,.26)";
         ctx.fillRect(x, y, w, h);
       }
       for (const k of m.cells) {
         if (at < k.x || !bad.current.has(k.el)) continue;
         const x = k.x * W + (k.w * W) / 2, y = 10 + (k.y + k.h / 2) * (H - 20);
-        ctx.strokeStyle = `rgba(255,143,63,${pulse})`;
+        ctx.strokeStyle = `rgba(255,157,107,${pulse})`;
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(x, y, 12 + pulse * 7, 0, 7);
         ctx.stroke();
-        ctx.fillStyle = "#ff8f3f";
+        ctx.fillStyle = "#ff9d6b";
         ctx.beginPath();
         ctx.arc(x, y, 6, 0, 7);
         ctx.fill();
@@ -70,11 +70,11 @@ export default function SelfTest() {
       if (at >= 0 && at <= 1) {
         const x = at * W;
         const g = ctx.createLinearGradient(x - 130, 0, x, 0);
-        g.addColorStop(0, "rgba(242,106,40,0)");
-        g.addColorStop(1, "rgba(255,188,66,.5)");
+        g.addColorStop(0, "rgba(255,138,107,0)");
+        g.addColorStop(1, "rgba(255,210,125,.5)");
         ctx.fillStyle = g;
         ctx.fillRect(x - 130, 0, 130, H);
-        ctx.fillStyle = "#fff3d0";
+        ctx.fillStyle = "#f1ecff";
         ctx.fillRect(x - 1.5, 0, 3, H);
       }
     };
@@ -183,10 +183,10 @@ export default function SelfTest() {
         : `All ${outcomes.length} passed.`;
 
   return (
-    <section className={`section ${s.section}`} id="self-test" ref={section}>
+    <section className={`section on-light ${s.section}`} id="self-test" ref={section}>
       <div className="wrap">
         <div className={s.head}>
-          <Heading lines={["This page", "tests itself."]} />
+          <Heading lines={["This page", "*tests itself.*"]} />
           <p className="lede" data-reveal>A tester’s own website should survive a test. Press run and {CHECK_NAMES.length} real checks go through the page you’re on. Then plant a bug and see if it gets caught.</p>
         </div>
 

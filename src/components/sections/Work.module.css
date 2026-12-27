@@ -1,13 +1,13 @@
 .section { background: var(--orange); }
 .section > :global(.wrap) > h2 { color: var(--ink); }
 .stack { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: grid; gap: 1.5rem; }
-.card { position: sticky; top: calc(5.2rem + var(--n) * 0.9rem); display: grid; grid-template-columns: 1.1fr 1fr; min-height: min(36rem, 78vh); border-radius: 1.4rem; overflow: hidden; background: var(--ink); box-shadow: 0 -0.6rem 2.5rem rgb(11 8 18 / 0.22); }
+.card { position: sticky; top: calc(5.2rem + var(--n) * 0.9rem); display: grid; grid-template-columns: 1.1fr 1fr; min-height: min(36rem, 78vh); border-radius: 1.4rem; overflow: hidden; background: var(--ink); box-shadow: 0 -0.6rem 2.5rem rgb(7 5 26 / 0.22); }
 .body { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 3.2vw, 3rem); }
-.card h3 { font-family: var(--display); font-weight: 640; font-stretch: 101%; font-size: clamp(1.7rem, 3.3vw, 3rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.card h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 3.3vw, 3rem); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
 .summary { margin: 1.1rem 0 2rem; max-width: 32rem; font-size: 1.15rem; line-height: 1.5; }
 .metrics { display: flex; flex-wrap: wrap; gap: 1.2rem 2.2rem; margin: auto 0 2rem; }
 .metrics div { display: flex; flex-direction: column-reverse; }
-.metrics dd { font-family: var(--display); font-weight: 640; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.05; color: var(--amber); }
+.metrics dd { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.05; color: var(--amber); }
 .metrics dt { font-size: 0.95rem; }
 .art { position: relative; min-height: 15rem; padding: clamp(1rem, 2.5vw, 2.5rem); display: grid; }
 

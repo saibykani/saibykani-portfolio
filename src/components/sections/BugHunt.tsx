@@ -11,7 +11,7 @@ type Shot = { x: number; y: number };
 type Particle = { x: number; y: number; vx: number; vy: number; life: number; color: string };
 type Popup = { x: number; y: number; life: number };
 
-const BUG_COLORS = ["#c4265c", "#f26828", "#ffbc42", "#fff3d0"];
+const BUG_COLORS = ["#f0379a", "#ff8a6b", "#ffd27d", "#f1ecff"];
 const HI_KEY = "bughunt-hi";
 
 function readHi() {
@@ -147,16 +147,16 @@ export default function BugHunt() {
       ctx.save();
       ctx.translate(x, y);
       // thruster
-      ctx.fillStyle = `rgba(255,188,66,${0.5 + Math.random() * 0.5})`;
+      ctx.fillStyle = `rgba(255,210,125,${0.5 + Math.random() * 0.5})`;
       ctx.beginPath();
       ctx.moveTo(-5, 12);
       ctx.lineTo(0, 22 + Math.random() * 8);
       ctx.lineTo(5, 12);
       ctx.fill();
       const g = ctx.createLinearGradient(-16, 0, 16, 0);
-      g.addColorStop(0, "#ffbc42");
-      g.addColorStop(0.5, "#fff3d0");
-      g.addColorStop(1, "#6ee7b7");
+      g.addColorStop(0, "#ffd27d");
+      g.addColorStop(0.5, "#f1ecff");
+      g.addColorStop(1, "#7df3e1");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(0, -16);
@@ -167,7 +167,7 @@ export default function BugHunt() {
       ctx.lineTo(-16, 12);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = "#0b0812";
+      ctx.fillStyle = "#07051a";
       ctx.beginPath();
       ctx.ellipse(0, -2, 3, 5, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -246,7 +246,7 @@ export default function BugHunt() {
           if (b.alive && (by > shipY - 10 || (invuln <= 0 && Math.abs(bx - ship.x * W) < 20 && Math.abs(by - shipY) < 20))) {
             lives--;
             invuln = 90;
-            explode(ship.x * W, shipY, "#6ee7b7", 30);
+            explode(ship.x * W, shipY, "#7df3e1", 30);
             marchY = Math.max(0, marchY - 60);
             if (lives <= 0) {
               const hi = Math.max(readHi(), score);
@@ -273,7 +273,7 @@ export default function BugHunt() {
       for (const b of bugs) if (b.alive) drawBug(b.x * W * 0.8 + W * 0.1 + marchX, b.y + marchY + (playing ? 0 : Math.sin(t / 30 + b.wiggle) * 4), b.kind, b.wiggle);
 
       // shots
-      ctx.fillStyle = "#6ee7b7";
+      ctx.fillStyle = "#7df3e1";
       for (const s of shots) ctx.fillRect(s.x - 1.5, s.y - 8, 3, 12);
 
       // particles
@@ -295,7 +295,7 @@ export default function BugHunt() {
       ctx.textAlign = "center";
       for (const p of popups) {
         ctx.globalAlpha = p.life;
-        ctx.fillStyle = "#6ee7b7";
+        ctx.fillStyle = "#7df3e1";
         ctx.fillText("fixed", p.x, p.y - (1 - p.life) * 30);
       }
       ctx.globalAlpha = 1;
@@ -345,7 +345,7 @@ export default function BugHunt() {
     <section className={`section ${s.section}`} id="game" ref={section}>
       <div className="wrap">
         <div className={s.head}>
-          <Heading lines={["Your turn."]} />
+          <Heading lines={["Your *turn.*"]} />
           <p data-reveal>Clear the bugs before they reach production. Move with your mouse, finger or arrow keys. It fires by itself.</p>
         </div>
         <div className={`${s.cabinet} ${phase === "playing" ? s.playing : ""}`}>

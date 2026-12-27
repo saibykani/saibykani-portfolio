@@ -45,7 +45,7 @@ export default function Reveals() {
       for (let i = 0; i < 14; i++) {
         const dot = document.createElement("i");
         dot.className = "spark";
-        dot.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${["#ffbc42", "#f26a28", "#c4265c", "#fff3d0"][i % 4]}`;
+        dot.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${["#ffd27d", "#ff8a6b", "#f0379a", "#f1ecff"][i % 4]}`;
         document.body.append(dot);
         const a = (i / 14) * Math.PI * 2 + Math.random();
         const d = 40 + Math.random() * 60;

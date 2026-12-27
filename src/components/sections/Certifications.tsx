@@ -23,9 +23,9 @@ export default function Certifications() {
   };
 
   return (
-    <section className={`section ${s.section}`} id="certifications">
+    <section className={`section on-light ${s.section}`} id="certifications">
       <div className="wrap">
-        <Heading lines={["Certified", "in AI."]} />
+        <Heading lines={["Certified", "in *AI.*"]} />
         <div className={s.grid}>
           {data.certifications.map((c, i) => (
             <article key={c.id} data-reveal style={{ "--i": i } as React.CSSProperties}>

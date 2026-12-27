@@ -20,9 +20,9 @@ export default function FitCheck() {
   const total = fit ? fit.matched.length + fit.missing.length : 0;
 
   return (
-    <section className={`section ${s.section}`} id="fit">
+    <section className={`section on-light ${s.section}`} id="fit">
       <div className="wrap">
-        <Heading lines={["Hiring? Test me", "against the job."]} />
+        <Heading lines={["Hiring? Test me", "against *the job.*"]} />
         <p className="lede" data-reveal>Paste a job description. You’ll see which skills it names, which ones I have, and the proof. Nothing leaves your browser.</p>
         <div className={s.grid}>
           <form onSubmit={(e) => { e.preventDefault(); check(text); }}>

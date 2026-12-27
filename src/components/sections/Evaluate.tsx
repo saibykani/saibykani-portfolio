@@ -75,7 +75,7 @@ export default function Evaluate() {
   return (
     <section className={`section ${s.section}`} id="ai">
       <div className="wrap">
-        <Heading lines={["Would you ship", "this answer?"]} />
+        <Heading lines={["Would you ship", "*this answer?*"]} />
         <p className="lede" data-reveal>
           A payments chatbot gives five answers. You’re the tester. Ship the good ones and block the rest.
         </p>

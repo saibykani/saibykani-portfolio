@@ -1,12 +1,12 @@
-/** Ironbow: the colour scale thermal cameras use. The whole site is keyed to it. */
+/** Cold to hot, in the site's own light: indigo, violet, pink, coral, gold, pearl. */
 export const IRONBOW: [number, number, number][] = [
-  [11, 8, 18],
-  [38, 20, 96],
-  [112, 22, 120],
-  [196, 38, 92],
-  [242, 104, 40],
-  [255, 188, 66],
-  [255, 243, 208],
+  [10, 6, 30],
+  [42, 29, 158],
+  [122, 43, 255],
+  [240, 55, 154],
+  [255, 138, 107],
+  [255, 210, 125],
+  [241, 236, 255],
 ];
 
 export function thermal(t: number): string {

@@ -118,7 +118,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   const draw = (fresh: boolean) => {
     ctx.globalCompositeOperation = "source-over";
     // Painting over with a little transparency leaves a trail behind moving dots
-    ctx.fillStyle = fresh ? "#1c0726" : "rgba(28,7,38,.3)";
+    ctx.fillStyle = fresh ? "#0d0730" : "rgba(13,7,48,.3)";
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = "lighter";
     const gx = gateX();
@@ -131,7 +131,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
     const tall = Math.min(74, (H * 0.62) / SCENES[scene].gates);
     queues.forEach((_, g) => {
       const h = tall * open[g];
-      ctx.fillStyle = flash[g] > 0.4 ? "#6ee7b7" : "#fff3d0";
+      ctx.fillStyle = flash[g] > 0.4 ? "#7df3e1" : "#f1ecff";
       ctx.beginPath();
       ctx.roundRect(gx - 4, gateY(g) - h / 2, 8, h, 4);
       ctx.fill();

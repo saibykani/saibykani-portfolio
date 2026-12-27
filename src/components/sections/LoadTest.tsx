@@ -75,7 +75,7 @@ export default function LoadTest() {
   return (
     <section className={`section ${s.section}`} id="performance" ref={section}>
       <div className="wrap">
-        <Heading lines={["Watch me break it,", "then fix it."]} />
+        <Heading lines={["Watch me *break it,*", "then *fix it.*"]} />
         <p className="lede" data-reveal>Every dot is a customer trying to pay. The hotter the dot, the longer they’ve waited.</p>
       </div>
 

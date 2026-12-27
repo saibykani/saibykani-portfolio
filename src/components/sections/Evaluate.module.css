@@ -1,9 +1,9 @@
 .section { background: var(--crimson); }
 .bench { margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.2rem, 3vw, 2.6rem); border-radius: 1.2rem; background: var(--pale); color: var(--ink); }
 .dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
-.dots li { height: 0.6rem; border-radius: 0.2rem; background: rgb(11 8 18 / 0.16); transition: background-color 0.3s; }
+.dots li { height: 0.6rem; border-radius: 0.2rem; background: rgb(7 5 26 / 0.16); transition: background-color 0.3s; }
 .dots li[data-now] { background: var(--ink); }
-.dots li[data-ok="true"] { background: #138a5e; }
+.dots li[data-ok="true"] { background: #0d8272; }
 .dots li[data-ok="false"] { background: var(--orange); }
 .case { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); margin-top: 2rem; min-height: 21rem; animation: swap 0.6s var(--ease); }
 @keyframes swap { from { opacity: 0; transform: translateX(2rem); } }
@@ -24,10 +24,10 @@
 .reveal li { display: flex; align-items: center; gap: 0.7rem; font-weight: 650; animation: swap 0.5s var(--ease) both; }
 .reveal li:nth-child(2) { animation-delay: 0.12s; }
 .reveal li:nth-child(3) { animation-delay: 0.24s; }
-.reveal li svg { width: 1.6rem; height: 1.6rem; padding: 0.25rem; border-radius: 0.4rem; background: #138a5e; color: #fff; stroke-width: 3.5; }
+.reveal li svg { width: 1.6rem; height: 1.6rem; padding: 0.25rem; border-radius: 0.4rem; background: #0d8272; color: #fff; stroke-width: 3.5; }
 .reveal li[data-ok="false"] svg { background: var(--orange); color: var(--ink); }
 .end { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; min-height: 23rem; animation: swap 0.6s var(--ease); }
-.score { font-family: var(--display); font-weight: 640; font-size: clamp(5rem, 14vw, 11rem); line-height: 0.85; color: var(--crimson); }
+.score { font-family: var(--display); font-weight: 600; font-size: clamp(5rem, 14vw, 11rem); line-height: 0.85; color: var(--crimson); }
 .endText { font-size: 1.3rem; max-width: 32rem; }
 .foot { margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.8; }
 .stance { display: flex; justify-content: space-between; align-items: center; gap: 2rem 4rem; margin-top: 3rem; }
