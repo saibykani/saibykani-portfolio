@@ -5,6 +5,7 @@ import Heading from "@/components/Heading";
 import { isPaused, onMotionChange } from "@/lib/motion";
 import { createRush, type Rush } from "@/lib/rush";
 import { reducedMotion } from "@/lib/thermal";
+import { useNear } from "@/lib/useNear";
 import s from "./LoadTest.module.css";
 
 const ACTS = [
@@ -20,7 +21,11 @@ export default function LoadTest() {
   const list = useRef<HTMLOListElement>(null);
   const [act, setAct] = useState(0);
 
+  const section = useRef<HTMLElement>(null);
+  const near = useNear(section);
+
   useEffect(() => {
+    if (!near) return;
     let visible = false;
     const still = () => reducedMotion() || isPaused();
     const r = createRush(canvas.current!, {
@@ -50,10 +55,10 @@ export default function LoadTest() {
       document.removeEventListener("visibilitychange", sync);
       r.destroy();
     };
-  }, []);
+  }, [near]);
 
   return (
-    <section className={`section ${s.section}`} id="performance">
+    <section className={`section ${s.section}`} id="performance" ref={section}>
       <div className="wrap">
         <Heading lines={["Watch me break it,", "then fix it."]} />
         <p className="lede" data-reveal>Every dot is a customer trying to pay. The hotter the dot, the longer they’ve waited.</p>

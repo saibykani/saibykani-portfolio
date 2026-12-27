@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import Heading from "@/components/Heading";
+import { useNear } from "@/lib/useNear";
 import s from "./BugHunt.module.css";
 
 type Bug = { x: number; y: number; alive: boolean; kind: number; wiggle: number };
@@ -34,7 +35,11 @@ export default function BugHunt() {
   phaseRef.current = phase;
   const startRef = useRef<() => void>(() => {});
 
+  const section = useRef<HTMLElement>(null);
+  const near = useNear(section);
+
   useEffect(() => {
+    if (!near) return;
     setHud((h) => ({ ...h, hi: readHi() }));
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
@@ -334,10 +339,10 @@ export default function BugHunt() {
       window.removeEventListener("keydown", kd);
       window.removeEventListener("keyup", ku);
     };
-  }, []);
+  }, [near]);
 
   return (
-    <section className={`section ${s.section}`} id="game">
+    <section className={`section ${s.section}`} id="game" ref={section}>
       <div className="wrap">
         <div className={s.head}>
           <Heading lines={["Your turn."]} />

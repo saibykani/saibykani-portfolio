@@ -1,3 +1,8 @@
+/* Trimmed to the characters and weights this site uses (99 KB down to about 50) */
+@font-face { font-family: "Anybody Variable"; src: url("/fonts/anybody.woff2") format("woff2"); font-weight: 500 850; font-stretch: 50% 118%; font-display: swap; unicode-range: U+0-20B8, U+20BA-FFFF; }
+@font-face { font-family: "Hanken Grotesk Variable"; src: url("/fonts/hanken.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Anybody Variable"; src: url("/fonts/anybody-rupee.woff2") format("woff2"); font-weight: 500 850; font-stretch: 50% 118%; font-display: swap; unicode-range: U+20B9; }
+
 /* ---------- Tokens ----------
    Backgrounds climb the ironbow (thermal camera) scale from top to bottom. */
 :root {
@@ -14,7 +19,7 @@
   --fail: #ff8f7a;
   --ironbow: linear-gradient(90deg, #26145f, #701678, #c4265c, #f26828, #ffbc42, #fff3d0);
 
-  --display: "Anybody Variable", "Arial Black", sans-serif;
+  --display: "Anybody Variable", "Hanken Grotesk Variable", "Arial Black", sans-serif;
   --body: "Hanken Grotesk Variable", system-ui, sans-serif;
 
   --gutter: clamp(1rem, 4vw, 4rem);
@@ -89,8 +94,15 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.75rem; he
 input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-radius: 0.5rem; background: var(--bone); border: 4px solid var(--ink); box-shadow: 0 0 0 1.5px var(--bone); }
 
 /* ---------- Seams ---------- */
-.seam { height: clamp(5rem, 13vw, 13rem); margin-block: -1px; }
-.seam[data-tall] { height: clamp(16rem, 42vw, 40rem); }
+.seam { position: relative; height: clamp(7rem, 17vw, 17rem); margin-block: -1px; overflow: clip; }
+.seam[data-tall] { height: clamp(20rem, 52vw, 50rem); }
+.seam svg { position: absolute; left: -10%; bottom: -1px; width: 120%; max-width: none; height: var(--rise); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .seam svg { animation: dune linear both; animation-timeline: view(); }
+    @keyframes dune { from { transform: translate3d(var(--from), 38%, 0); } to { transform: translate3d(calc(var(--from) * -1), 0, 0); } }
+  }
+}
 
 /* ---------- Motion ---------- */
 /* Off-screen scenes are not painted at all. Pausing alone still leaves the browser juggling their layers. */
@@ -100,7 +112,9 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
   .js [data-reveal] { opacity: 0; transform: translateY(2.2rem); transition: opacity 0.8s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
   .js [data-reveal][data-in] { opacity: 1; transform: none; }
   .js .stretch { font-stretch: 50%; opacity: 0; transition: font-stretch 1.2s var(--ease), opacity 0.4s; }
-  .js .stretch[data-in] { font-stretch: 112%; opacity: 1; }
+  .js .stretch[data-in] { font-stretch: 112%; opacity: 1; animation: echo 1.3s var(--ease); }
+  /* a thermal ghost that catches up with the letters */
+  @keyframes echo { from { text-shadow: -0.42em 0 #ffbc42, -0.28em 0 #f26a28, -0.14em 0 #c4265c; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
   /* Re-setting type every frame is too much for phones: they get a plain rise */
   @media (max-width: 60rem) {
     .js .stretch { font-stretch: 112%; transform: translateY(1.5rem); transition: transform 0.8s var(--ease), opacity 0.5s; }
@@ -117,3 +131,10 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* First paint skips laying out what is far below the fold. Reveals.tsx then readies
+   one section at a time while the browser is idle, so jumps still land exactly. */
+.js main > section ~ section:not([data-ready]) { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+
+/* Heat sparks from buttons */
+.spark { position: fixed; z-index: 90; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; pointer-events: none; }

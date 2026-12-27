@@ -26,7 +26,7 @@ export default function Experience() {
             </p>
             <dl className={s.numbers}>
               {NUMBERS.map(([n, l], i) => (
-                <div key={l} data-reveal style={{ "--i": i } as React.CSSProperties}><dt>{l}</dt><dd><Num>{n}</Num></dd></div>
+                <div key={l} data-reveal style={{ "--i": i } as React.CSSProperties}><dt>{l}</dt><dd data-count><Num>{n}</Num></dd></div>
               ))}
             </dl>
           </div>

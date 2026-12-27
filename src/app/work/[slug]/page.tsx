@@ -51,7 +51,7 @@ export default async function CasePage({ params }: Props) {
             <div className={s.art} data-live="on" style={v({ viewTransitionName: `art-${p.id}` })}><ProjectArt id={p.id} /></div>
           </div>
           <dl className={`wrap ${s.metrics}`}>
-            {p.metrics.map(([k, val]) => <div key={k}><dt>{k}</dt><dd><Num>{val}</Num></dd></div>)}
+            {p.metrics.map(([k, val]) => <div key={k}><dt>{k}</dt><dd data-count><Num>{val}</Num></dd></div>)}
           </dl>
         </header>
 

@@ -17,7 +17,7 @@ export default function Work() {
                 <h3>{x.title}</h3>
                 <p className={s.summary}>{x.summary}</p>
                 <dl className={s.metrics}>
-                  {x.metrics.map(([k, v]) => <div key={k}><dt>{k}</dt><dd><Num>{v}</Num></dd></div>)}
+                  {x.metrics.map(([k, v]) => <div key={k}><dt>{k}</dt><dd data-count><Num>{v}</Num></dd></div>)}
                 </dl>
                 <a className="btn" href={`/work/${x.slug}`}>How I tested it<span className="sr">: {x.title}</span> <ArrowUpRight aria-hidden /></a>
               </div>

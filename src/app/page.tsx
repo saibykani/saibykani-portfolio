@@ -9,6 +9,7 @@ import LoadTest from "@/components/sections/LoadTest";
 import Evaluate from "@/components/sections/Evaluate";
 import Work from "@/components/sections/Work";
 import Solved from "@/components/sections/Solved";
+import Tools from "@/components/sections/Tools";
 import Experience from "@/components/sections/Experience";
 import Certifications from "@/components/sections/Certifications";
 import FitCheck from "@/components/sections/FitCheck";
@@ -32,13 +33,14 @@ export default function Home() {
         <Seam stops={["var(--crimson)", "var(--orange)"]} />
         <Work />
         <Solved />
+        <Tools />
         <Seam stops={["var(--orange)", "var(--amber)"]} />
         <Experience />
         <Seam stops={["var(--amber)", "var(--pale)"]} />
         <Certifications />
         <FitCheck />
         <PlaybookTeaser />
-        <Seam tall stops={["var(--pale)", "var(--amber) 18%", "var(--orange) 38%", "var(--crimson) 58%", "var(--plum) 76%", "var(--ink)"]} />
+        <Seam tall stops={["var(--pale)", "var(--amber)", "var(--orange)", "var(--crimson)", "var(--plum)", "var(--ink)"]} />
         <BugHunt />
         <Contact />
       </main>

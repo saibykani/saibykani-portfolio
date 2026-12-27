@@ -26,7 +26,10 @@ export default function Hero() {
   useEffect(() => {
     let dead = false;
     const still = reducedMotion();
-    import("@/lib/particlePortrait")
+    // The photo and text come first; particles wait until the page has settled
+    const settled = document.readyState === "complete" ? Promise.resolve() : new Promise<unknown>((r) => window.addEventListener("load", r, { once: true }));
+    settled
+      .then(() => import("@/lib/particlePortrait"))
       .then(({ createPortrait }) =>
         createPortrait(canvas.current!, {
           still,
@@ -51,7 +54,15 @@ export default function Hero() {
   return (
     <section className={s.hero} id="top">
       <div className={s.glow} aria-hidden />
-      <Image src="/portrait.webp" alt="" width={900} height={1125} priority sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} />
+      <svg className={s.halo} viewBox="-500 -500 1000 1000" aria-hidden="true">
+        <g className={s.ringA}><circle r="330" fill="none" stroke="#f26a28" strokeWidth="26" strokeDasharray="3 31.5" /></g>
+        <g className={s.ringB}><circle r="400" fill="none" stroke="#c4265c" strokeWidth="2.5" strokeDasharray="500 126" strokeLinecap="round" /><circle cx="400" r="11" fill="#ffbc42" /><circle cx="-400" r="6" fill="#fff3d0" /></g>
+        <g className={s.ringC}><circle r="468" fill="none" stroke="#701678" strokeWidth="9" strokeDasharray="1.5 23" /><circle cy="468" r="8" fill="#6ee7b7" /></g>
+        {/* Fades the rings out behind the shoulders */}
+        <defs><linearGradient id="dusk" x2="0" y2="1"><stop offset="0" stopColor="#0b0812" stopOpacity="0" /><stop offset=".28" stopColor="#0b0812" /><stop offset=".62" stopColor="#0b0812" /><stop offset="1" stopColor="#0b0812" stopOpacity="0" /></linearGradient></defs>
+        <rect x="-520" y="-90" width="1040" height="960" fill="url(#dusk)" />
+      </svg>
+      <Image src="/portrait.webp" alt="" width={900} height={1125} preload fetchPriority="high" quality={60} sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} />
       <canvas ref={canvas} className={s.canvas} data-state={state} role="img" aria-label="Portrait of Sai Krishna Bykani" />
 
       <div className={`wrap ${s.content}`}>

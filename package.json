@@ -9,8 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@fontsource-variable/anybody": "^6.0.0",
-    "@fontsource-variable/hanken-grotesk": "^6.0.0",
     "@types/nodemailer": "^8.0.1",
     "@types/pdfkit": "^0.17.6",
     "lucide-react": "^1.21.0",
