@@ -26,6 +26,8 @@ const SLOWEST = 5; // seconds at the right-hand edge of the landscape
 
 export interface Rush {
   start(scene: number): void;
+  /** Drops extra people into the crowd, at a point on the canvas if given. */
+  surge(x?: number, y?: number): void;
   play(on: boolean, visible?: boolean): void;
   destroy(): void;
 }
@@ -34,10 +36,14 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   const ctx = canvas.getContext("2d", { alpha: false })!;
   const small = window.innerWidth < 760;
   // Glows are drawn once and stamped, which is far cheaper than blurring every dot
-  const sprites = Array.from({ length: 13 }, (_, i) => glow(i === 12 ? "rgb(110,231,183)" : thermal(0.42 + i * 0.05)));
+  const sprites = Array.from({ length: 13 }, (_, i) => i === 12 ? coin() : glow(waiting(i / 11)));
   let W = 1, H = 1, raf = 0, last = 0, scene = 0, t = 0, owed = 0, wait = BASE, shownAt = 0;
   let served = 0;
   let paidLog: { at: number; wait: number }[] = [];
+  let rings: { x: number; y: number; age: number; life: number; size: number; color: string }[] = [];
+  let sparks: { x: number; y: number; vx: number; vy: number; age: number }[] = [];
+  let front = -1; // the shockwave crossing the screen when the rush lands
+  let heat = 0; // 0 calm, 1 overwhelmed: tints the whole scene
   let clock = 0, sampledAt = 0, showing = true;
   let dots: Dot[] = [];
   let queues: Dot[][] = [];
@@ -46,6 +52,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   let open: number[] = []; // how far each gate has grown in, 0..1
 
   const gateX = () => W * (W < 700 ? 0.76 : 0.72);
+  const height = () => Math.min(96, (H * 0.7) / SCENES[scene].gates);
   const gateY = (g: number) => ((g + 0.5) / SCENES[scene].gates) * H * 0.86 + H * 0.07;
 
   const setGates = (n: number) => {
@@ -85,6 +92,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
         first.vx = W * 0.32 + 120;
         ready[g] = 1 / s.rate;
         flash[g] = 1;
+        if (rings.length < 40) rings.push({ x: gx + 14, y: gateY(g), age: 0, life: 0.5, size: 34, color: "143,227,192" });
         // Time beyond the walk across the screen is time spent queueing
         const took = BASE + Math.max(0, first.age - 1.15);
         wait += (took - wait) * 0.08;
@@ -110,6 +118,25 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
         d.y += Math.sin(d.age * 4 + d.j * 9) * 14 * dt;
       }
     }
+    heat += (Math.min(1, Math.max(0, wait - 0.6) / 3.2) - heat) * Math.min(1, dt * 2);
+    if (front >= 0) {
+      front += dt * 0.95;
+      if (front > 1.3) front = -1;
+    }
+    // Overloaded machines throw sparks
+    queues.forEach((q, g) => {
+      if (q.length > 26 && sparks.length < 90 && Math.random() < dt * 9)
+        for (let i = 0; i < 5; i++) sparks.push({ x: gx + 12, y: gateY(g) - height() / 2, vx: (Math.random() - 0.4) * 190, vy: -60 - Math.random() * 170, age: 0 });
+    });
+    for (const p of sparks) {
+      p.age += dt;
+      p.vy += 420 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+    }
+    sparks = sparks.filter((p) => p.age < 0.8);
+    for (const o of rings) o.age += dt;
+    rings = rings.filter((o) => o.age < o.life);
     let keep = 0;
     for (const d of dots) if (d.x < W + 20) dots[keep++] = d;
     dots.length = keep;
@@ -118,24 +145,66 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   const draw = (fresh: boolean) => {
     ctx.globalCompositeOperation = "source-over";
     // Painting over with a little transparency leaves a trail behind moving dots
-    ctx.fillStyle = fresh ? "#0d0730" : "rgba(13,7,48,.3)";
+    ctx.fillStyle = `rgba(${Math.round(8 + heat * 62)},${Math.round(25 - heat * 9)},${Math.round(29 + heat * 6)},${fresh ? 1 : 0.3})`;
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = "lighter";
     const gx = gateX();
+    if (front >= 0) {
+      // A bow wave: one bright curve, one soft one behind it
+      const r = W * (0.35 + front);
+      for (const [wide, alpha, lag] of [[2.5, 0.5, 0], [16, 0.05, 14]]) {
+        ctx.lineWidth = wide;
+        ctx.strokeStyle = `rgba(246,203,92,${alpha * Math.min(1, (1.3 - front) * 2)})`;
+        ctx.beginPath();
+        ctx.arc(-W * 0.35, H / 2, r - lag, -0.9, 0.9);
+        ctx.stroke();
+      }
+    }
+    ctx.globalCompositeOperation = "source-over"; // keeps each dot's own colour when they crowd together
     for (const d of dots) {
-      const heat = d.paid ? 12 : Math.min(11, Math.floor(Math.max(0, d.age - 0.8) * 2.1));
-      const size = d.paid ? 20 : 15;
-      ctx.drawImage(sprites[heat], d.x - size / 2, d.y - size / 2, size, size);
+      const hot = d.paid ? 12 : Math.min(11, Math.floor(Math.max(0, d.age - 0.8) * 2.1));
+      const size = d.paid ? 22 : 15;
+      ctx.drawImage(sprites[hot], d.x - size / 2, d.y - size / 2, size, size);
+    }
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineWidth = 2;
+    for (const o of rings) {
+      const k = Math.max(0, o.age / o.life);
+      ctx.strokeStyle = `rgba(${o.color},${(1 - k) * 0.7})`;
+      ctx.beginPath();
+      ctx.arc(o.x, o.y, Math.max(0, 4 + o.size * (1 - (1 - k) ** 3)), 0, 7);
+      ctx.stroke();
     }
     ctx.globalCompositeOperation = "source-over";
-    const tall = Math.min(74, (H * 0.62) / SCENES[scene].gates);
-    queues.forEach((_, g) => {
+    const tall = height();
+    const wide = small ? 20 : 30;
+    queues.forEach((q, g) => {
+      const load = Math.min(1, q.length / 34);
       const h = tall * open[g];
-      ctx.fillStyle = flash[g] > 0.4 ? "#7df3e1" : "#f1ecff";
+      // A machine under strain shakes
+      const x = gx - 2 + (load > 0.75 ? Math.sin(clock * 70 + g) * 1.6 : 0);
+      const y = gateY(g) - h / 2;
+      ctx.fillStyle = "#12343b";
+      ctx.strokeStyle = flash[g] > 0.4 ? "#8fe3c0" : "#e6efe6";
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(gx - 4, gateY(g) - h / 2, 8, h, 4);
+      ctx.roundRect(x, y, wide, h, 5);
       ctx.fill();
+      ctx.stroke();
+      // Its load, as a stack of lights
+      const slots = Math.max(3, Math.floor((h - 8) / 8));
+      for (let i = 0; i < slots; i++) {
+        const lit = i / slots < 0.12 + load * 0.95;
+        ctx.fillStyle = lit ? thermal(0.98 - (i / slots) * 0.5) : "rgba(230,239,230,.13)";
+        ctx.fillRect(x + 5, y + h - 9 - i * 8, wide - 10, 4);
+      }
     });
+    ctx.fillStyle = "#f6cb5c";
+    for (const p of sparks) {
+      ctx.globalAlpha = 1 - p.age / 0.8;
+      ctx.fillRect(p.x, p.y, 3, 3);
+    }
+    ctx.globalAlpha = 1;
   };
 
   const report = (now: number) => {
@@ -164,6 +233,9 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
     scene = i;
     t = 0;
     setGates(SCENES[i].gates);
+    if (i === 1) front = 0;
+    // New machines announce themselves
+    if (i === 2) for (let g = 0; g < SCENES[2].gates; g++) rings.push({ x: gateX() + 14, y: gateY(g), age: 0, life: 1.1, size: 120, color: "143,227,192" });
     on.scene(i);
   };
 
@@ -218,6 +290,17 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   ro.observe(canvas);
 
   return {
+    surge(x = W * 0.2, y = H * 0.5) {
+      if (dots.length > 900) return;
+      rings.push({ x, y, age: 0, life: 0.9, size: 150, color: "246,203,92" }, { x, y, age: -0.12, life: 0.9, size: 90, color: "243,154,62" });
+      for (let i = 0; i < 60; i++) {
+        const g = i % queues.length;
+        const a = Math.random() * 7, far = Math.sqrt(Math.random()) * 70;
+        const d: Dot = { x: Math.min(gateX() - 30, x + Math.cos(a) * far), y: y + Math.sin(a) * far, vx: 0, vy: 0, gate: g, age: 0.4, joined: performance.now() + t, paid: false, j: Math.random(), row: served++ };
+        dots.push(d);
+        queues[g].push(d);
+      }
+    },
     start(i) {
       dots = [];
       queues = [];
@@ -252,13 +335,38 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   };
 }
 
+/** Cool blue on arrival, then saffron, orange and red the longer they stand there. */
+function waiting(k: number) {
+  const stops = [[140, 203, 216], [246, 203, 92], [243, 154, 62], [232, 78, 84]];
+  const x = Math.min(2.999, k * 3), i = Math.floor(x);
+  return `rgb(${stops[i].map((v, n) => Math.round(v + (stops[i + 1][n] - v) * (x - i))).join(",")})`;
+}
+
+/** A paid customer turns into a coin. */
+function coin() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 48;
+  const x = c.getContext("2d")!;
+  x.fillStyle = "#8fe3c0";
+  x.beginPath();
+  x.arc(24, 24, 19, 0, 7);
+  x.fill();
+  x.fillStyle = "#08191d";
+  x.font = "700 27px Jost, system-ui, sans-serif";
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.fillText("\u20b9", 24, 26);
+  return c;
+}
+
 function glow(color: string) {
   const c = document.createElement("canvas");
   c.width = c.height = 32;
   const x = c.getContext("2d")!;
   const g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
   g.addColorStop(0, "#fff");
-  g.addColorStop(0.18, color);
+  g.addColorStop(0.12, color);
+  g.addColorStop(0.3, color);
   g.addColorStop(0.42, color.replace("rgb(", "rgba(").replace(")", ",.35)"));
   g.addColorStop(1, color.replace("rgb(", "rgba(").replace(")", ",0)"));
   x.fillStyle = g;

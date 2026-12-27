@@ -1,6 +1,6 @@
 .section { background: var(--orange); padding-top: 0; }
 .section h2 { color: var(--ink); }
-.deck { position: relative; margin-top: clamp(2rem, 4vw, 3.5rem); border-radius: 1.6rem; overflow: hidden; background: var(--ink); box-shadow: 0 1.8rem 4rem rgb(66 16 122 / 0.35); }
+.deck { position: relative; margin-top: clamp(2rem, 4vw, 3.5rem); border-radius: 1.6rem; overflow: hidden; background: var(--ink); box-shadow: 0 1.8rem 4rem rgb(10 26 28 / 0.35); }
 .slide { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem; min-height: clamp(30rem, 44vw, 38rem); padding: clamp(1.5rem, 4vw, 4rem); padding-bottom: 6.5rem; }
 .copy h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3.9vw, 3.6rem); line-height: 1; letter-spacing: -0.018em; text-wrap: balance; margin-bottom: 1.5rem; }
 .copy p { max-width: 32rem; margin-top: 0.7rem; font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.5; }
@@ -12,7 +12,7 @@
 .nav { position: absolute; left: clamp(1.5rem, 4vw, 4rem); right: clamp(1.5rem, 4vw, 4rem); bottom: 1.6rem; display: flex; align-items: center; gap: 0.6rem; }
 .bars { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-right: 0.6rem; }
 .bars button { height: 2.75rem; display: grid; align-items: center; position: relative; }
-.bars button::before { content: ""; grid-area: 1 / 1; height: 5px; border-radius: 5px; background: rgb(246 243 255 / 0.3); }
+.bars button::before { content: ""; grid-area: 1 / 1; height: 5px; border-radius: 5px; background: rgb(245 248 243 / 0.3); }
 .bars span { grid-area: 1 / 1; height: 5px; border-radius: 5px; background: var(--amber); transform: scaleX(0); transform-origin: left; }
 .bars span[data-state="done"] { transform: none; }
 .bars span[data-state="now"] { transform: scaleX(0.02); }
@@ -56,8 +56,8 @@
 @keyframes rise { from { transform: translateY(350px); } to { transform: translateY(62px); } }
 @keyframes bubble { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-300px); opacity: 0; } }
 @keyframes settle { from { opacity: 0; } }
-@keyframes flicker { 0% { fill: #7df3e1; } 50% { fill: #ff8a6b; } }
-@keyframes heal { from { fill: #ff8a6b; } to { fill: #7df3e1; } }
+@keyframes flicker { 0% { fill: #8fe3c0; } 50% { fill: #f39a3e; } }
+@keyframes heal { from { fill: #f39a3e; } to { fill: #8fe3c0; } }
 @keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.1); opacity: 0; } }
 @keyframes reply { 0%, 45% { offset-distance: 0%; opacity: 0; } 50% { opacity: 1; } 94% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }

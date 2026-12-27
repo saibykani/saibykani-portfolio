@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { PointerEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
+import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
 import data from "@/data/resumeData.json";
 import s from "./Certifications.module.css";
@@ -24,6 +25,7 @@ export default function Certifications() {
 
   return (
     <section className={`section on-light ${s.section}`} id="certifications">
+      <Engraving plate={0} inks={["#1b6b78", "#8f1d40"]} x="92%" y="13rem" size="clamp(22rem, 46vw, 44rem)" strength={0.4} />
       <div className="wrap">
         <Heading lines={["Certified", "in *AI.*"]} />
         <div className={s.grid}>

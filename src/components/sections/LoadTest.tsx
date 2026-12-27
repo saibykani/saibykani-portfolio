@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
+import { Users } from "lucide-react";
 import { createRush, type Rush } from "@/lib/rush";
 import { createTerrain } from "@/lib/terrain";
 import { reducedMotion } from "@/lib/thermal";
 import { useNear } from "@/lib/useNear";
+import Fleet from "./Fleet";
+import LoadShapes from "./LoadShapes";
 import s from "./LoadTest.module.css";
 
 const ACTS = [
@@ -76,15 +80,18 @@ export default function LoadTest() {
     <section className={`section ${s.section}`} id="performance" ref={section}>
       <div className="wrap">
         <Heading lines={["Watch me *break it,*", "then *fix it.*"]} />
-        <p className="lede" data-reveal>Every dot is a customer trying to pay. The hotter the dot, the longer they’ve waited.</p>
+        <p className="lede" data-reveal>Every dot is a customer trying to pay. The hotter the dot, the longer they’ve waited. Click into the crowd to send more.</p>
       </div>
 
+      <div className={s.arena}>
       <div className={s.show}>
-        <canvas ref={canvas} role="img" aria-label="Customers streaming into a payment system. A rush makes a queue build up, then more servers open and it clears." />
+        <canvas ref={canvas} onClick={(e) => { const b = e.currentTarget.getBoundingClientRect(); rush.current?.surge(e.clientX - b.left, e.clientY - b.top); }} role="img" aria-label="Customers streaming into a payment system. A rush makes a queue build up, then more servers open and it clears." />
         <div className={`wrap ${s.over}`} aria-hidden="true">
           <p className={s.clock}><b><span ref={clock as React.RefObject<HTMLSpanElement>}>0.2</span><small>s</small></b>to pay</p>
           <p className={s.paid}>Paid</p>
         </div>
+      </div>
+        <button type="button" className={`btn ${s.surge}`} onClick={() => rush.current?.surge()}>Send 60 more people <Users aria-hidden /></button>
       </div>
 
       <div className="wrap">
@@ -114,11 +121,18 @@ export default function LoadTest() {
         </div>
       </div>
 
+      <LoadShapes />
+
+      <div className={`wrap ${s.fleetRow}`}>
+        <Engraving plate={1} inks={["#dc4a5c", "#f6cb5c"]} x="82%" y="50%" size="clamp(24rem, 54vw, 52rem)" strength={0.24} className={s.fleetArt} />
+        <div>
+          <h3 className={s.sub} data-reveal>One computer can’t fake a crowd</h3>
+          <p className={s.real} data-reveal>So I run <b>Apache JMeter</b> on several machines at once, sending UPI and card payments at <b>two to three times peak</b>. Then I read <b>Grafana</b> and the logs to find what gave way: a locked database, a memory leak, a service running late.</p>
+        </div>
+        <Fleet />
+      </div>
       <div className="wrap">
-        <p className={s.real} data-reveal>
-          For real, I do this with <b>Apache JMeter</b> spread across several machines, sending UPI and card payments at <b>two to three times peak</b>. Then I read <b>Grafana</b> and the logs to find what gave way: a locked database, a memory leak, a service running late.
-        </p>
-        <p className={s.foot}>The animation is a small simulation, not data from a real system.</p>
+        <p className={s.foot}>The animations are small simulations, not data from real systems.</p>
       </div>
     </section>
   );

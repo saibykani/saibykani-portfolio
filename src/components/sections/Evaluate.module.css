@@ -1,7 +1,7 @@
 .section { background: var(--crimson); }
 .bench { margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.2rem, 3vw, 2.6rem); border-radius: 1.2rem; background: var(--pale); color: var(--ink); }
 .dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
-.dots li { height: 0.6rem; border-radius: 0.2rem; background: rgb(7 5 26 / 0.16); transition: background-color 0.3s; }
+.dots li { height: 0.6rem; border-radius: 0.2rem; background: rgb(10 26 28 / 0.16); transition: background-color 0.3s; }
 .dots li[data-now] { background: var(--ink); }
 .dots li[data-ok="true"] { background: #0d8272; }
 .dots li[data-ok="false"] { background: var(--orange); }

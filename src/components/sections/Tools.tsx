@@ -4,23 +4,32 @@ import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Heading from "@/components/Heading";
 import { reducedMotion } from "@/lib/thermal";
+import ToolLogo from "./ToolLogo";
 import s from "./Tools.module.css";
 
-const TOOLS: [name: string, use: string, tone: string, dark?: boolean][] = [
-  ["Java", "The language behind every framework I build", "#07051a"],
-  ["Selenium", "Drives real browsers through checkout", "#17105c"],
-  ["Cucumber", "Tests written so anyone can read them", "#42107a"],
-  ["TestNG", "Runs the suites and reports the damage", "#a3147f"],
-  ["REST Assured", "Asks the API hard questions", "#6b1466"],
-  ["Postman", "Quick checks, then a Newman schedule", "#ffd27d", true],
-  ["JMeter", "Sends a crowd, from several machines", "#f1ecff", true],
-  ["Grafana", "Shows me where it started to hurt", "#0b4a7a"],
-  ["Jenkins", "Runs everything while we sleep", "#07051a"],
-  ["MySQL", "Where settlements are proved", "#17105c"],
-  ["MongoDB", "Where transactions leave their trail", "#42107a"],
-  ["Jira", "Every defect, traced to its cause", "#a3147f"],
+const TOOLS: [name: string, use: string, id: string, ink: string][] = [
+  ["Java", "The language behind every framework I build", "java", "#0074bd"],
+  ["Selenium", "Drives real browsers through checkout", "selenium", "#43b02a"],
+  ["Cucumber", "Tests written so anyone can read them", "cucumber", "#00a818"],
+  ["TestNG", "Runs the suites and reports the damage", "testng", "#c2571a"],
+  ["REST Assured", "Asks the API hard questions", "rest", "#1b6b78"],
+  ["Postman", "Quick checks, then a Newman schedule", "postman", "#f37036"],
+  ["JMeter", "Sends a crowd, from several machines", "jmeter", "#d22128"],
+  ["Grafana", "Shows me where it started to hurt", "grafana", "#f2682a"],
+  ["Jenkins", "Runs everything while we sleep", "jenkins", "#d33833"],
+  ["MySQL", "Where settlements are proved", "mysql", "#00618a"],
+  ["MongoDB", "Where transactions leave their trail", "mongodb", "#439934"],
+  ["Jira", "Every defect, traced to its cause", "jira", "#2684ff"],
 ];
 const STEP = 360 / TOOLS.length;
+
+/** The engraved ring behind every logo: one petal curve, turned a little ten times. */
+const ROSETTE = Array.from({ length: 10 }, (_, k) =>
+  "M" + Array.from({ length: 181 }, (_, i) => {
+    const a = (i / 180) * Math.PI * 2;
+    const r = 84 + 13 * Math.sin(a * 9 + (k / 10) * Math.PI * 2);
+    return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+  }).join("L") + "Z");
 
 /** A drum of tool cards. Spin it by dragging, swiping or with the buttons. */
 export default function Tools() {
@@ -31,7 +40,19 @@ export default function Tools() {
   useEffect(() => {
     const el = stage.current!;
     let angle = 0, speed = 0, goal: number | null = null, raf = 0, last = 0, seen = false, drag = false, hover = false, x0 = 0;
+    const cards = [...drum.current!.children] as HTMLElement[];
+    let front = -1;
     const paint = () => {
+      // Only the cards facing you move their logos
+      const f = (((Math.round(-angle / STEP) % cards.length) + cards.length) % cards.length);
+      if (f !== front) {
+        front = f;
+        cards.forEach((c, i) => {
+          const gap = Math.min((i - f + cards.length) % cards.length, (f - i + cards.length) % cards.length);
+          c.toggleAttribute("data-near", gap < 2);
+          c.toggleAttribute("data-front", gap === 0);
+        });
+      }
       drum.current!.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${angle.toFixed(2)}deg)`;
     };
     const quiet = reducedMotion;
@@ -117,11 +138,17 @@ export default function Tools() {
           <button type="button" onClick={() => nudge.current(-1)} aria-label="Next tool"><ArrowRight aria-hidden /></button>
         </div>
       </div>
-      <div className={s.stage} ref={stage}>
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}><defs><g id="guilloche">{ROSETTE.map((d, i) => <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth=".7" />)}</g></defs></svg>
+      <div className={s.stage} ref={stage} data-live="off">
         <ul className={s.drum} ref={drum}>
-          {TOOLS.map(([name, use, tone, dark], i) => (
-            <li key={name} style={{ "--a": `${i * STEP}deg`, background: tone, color: dark ? "var(--ink)" : "var(--bone)" } as React.CSSProperties}>
-              <b>{name}</b><span>{use}</span>
+          {TOOLS.map(([name, use, id, ink], i) => (
+            <li key={name} style={{ "--a": `${i * STEP}deg`, "--brand": ink } as React.CSSProperties}>
+              <b>{name}</b>
+              <div className={s.medal} aria-hidden="true">
+                <svg viewBox="-100 -100 200 200" className={s.guilloche}><use href="#guilloche" /></svg>
+                <ToolLogo id={id} />
+              </div>
+              <span>{use}</span>
             </li>
           ))}
         </ul>

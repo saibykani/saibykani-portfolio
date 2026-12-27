@@ -88,8 +88,8 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
   },
   {
     weight: 5,
-    keys: ["saige", "saigeai", "saige ai", "touqa", "leadex", "vault", "fit", "prep", "ai project", "ai app"],
-    reply: { title: "AI apps", body: ["SaigeAI, Saige-Prep, TouQA AI, Saige Fit, Saige Vault and Leadex AI."], links: [{ label: "See them all", href: "/#ai-projects" }] },
+    keys: ["saige", "saigeai", "saige ai", "touqa", "saige qa", "leadex", "vault", "fit", "prep", "ai project", "ai app"],
+    reply: { title: "AI apps", body: ["SaigeAI, Saige-Prep, Saige QA AI, Saige Fit, Saige Vault and Leadex AI."], links: [{ label: "See them all", href: "/#ai-projects" }] },
   },
   {
     weight: 4,

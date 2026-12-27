@@ -2,8 +2,8 @@
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: space-between; max-width: 60rem; margin: 0 auto 1.4rem; }
 .toolbar span { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-.sheet { --pad: clamp(1.4rem, 5vw, 3.6rem); max-width: 60rem; margin: 0 auto 1.6rem; overflow: hidden; border-radius: 1rem; background: #fff; color: var(--ink); box-shadow: 0 2rem 5rem rgb(7 5 26 / 0.45); }
-.head { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; padding: var(--pad) var(--pad) 0; background: radial-gradient(55% 110% at 84% 60%, #6a1fd0, transparent 75%), var(--ink); color: var(--bone); }
+.sheet { --pad: clamp(1.4rem, 5vw, 3.6rem); max-width: 60rem; margin: 0 auto 1.6rem; overflow: hidden; border-radius: 1rem; background: #fff; color: var(--ink); box-shadow: 0 2rem 5rem rgb(10 26 28 / 0.45); }
+.head { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; padding: var(--pad) var(--pad) 0; background: radial-gradient(55% 110% at 84% 60%, #134750, transparent 75%), var(--ink); color: var(--bone); }
 .head::after { content: ""; position: absolute; inset: auto 0 0; height: 0.45em; background: var(--ironbow); }
 .head > div { padding-bottom: calc(var(--pad) * 0.8); }
 .head h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2.3rem, 6.6vw, 4.5rem); line-height: 0.92; letter-spacing: -0.018em; }

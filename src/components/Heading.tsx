@@ -1,9 +1,9 @@
-/** Section title. Lines are set by hand so the arrival never re-wraps. *Stars* mark the foil italic. */
+/** Section title. Lines are set by hand so the arrival never re-wraps. *Stars* mark the second-ink italic. */
 export default function Heading({ lines, as: Tag = "h2" }: { lines: string[]; as?: "h1" | "h2" }) {
   return (
     <Tag className="stretch">
       {lines.map((l) => (
-        <span key={l}>{l.split("*").map((p, i) => (i % 2 ? <em key={i} className="foil">{p}</em> : p))} </span>
+        <span key={l}>{l.split("*").map((p, i) => (i % 2 ? <em key={i} className="accent">{p}</em> : p))} </span>
       ))}
     </Tag>
   );

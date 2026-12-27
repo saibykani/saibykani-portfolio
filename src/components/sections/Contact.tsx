@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Send } from "lucide-react";
 import Heading from "@/components/Heading";
-import Bubbles from "@/components/Bubbles";
+import Engraving from "@/components/Engraving";
 import Footer from "@/components/Footer";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import data from "@/data/resumeData.json";
@@ -50,7 +50,7 @@ export default function Contact() {
   return (
     <>
       <section className={`section ${s.section}`} id="contact">
-        <Bubbles spots={[[50, 15, 4], [2, 9, 6], [40, 93, 3], [98, 95, 7]]} />
+        <Engraving plate={2} inks={["#f6cb5c", "#dc4a5c"]} x="6%" y="82%" size="clamp(26rem, 62vw, 60rem)" strength={0.26} />
         <div className={`wrap ${s.grid}`}>
           <div>
             <Heading lines={["Let’s test", "*something.*"]} />

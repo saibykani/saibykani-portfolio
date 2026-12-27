@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Check, Lock, X } from "lucide-react";
+import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
 import { reducedMotion, seeded } from "@/lib/thermal";
 import s from "./Automate.module.css";
@@ -153,6 +154,7 @@ export default function Automate() {
 
   return (
     <section className={`section ${s.section}`} id="automation" onPointerMove={tilt}>
+      <Engraving plate={0} inks={["#8fe3c0", "#f6cb5c"]} x="4%" y="96%" size="clamp(24rem, 54vw, 52rem)" strength={0.28} />
       <div className={`wrap ${s.grid}`} ref={root}>
         <div className={s.intro}>
           <Heading lines={["Watch me test", "*a payment.*"]} />
@@ -183,13 +185,13 @@ export default function Automate() {
                 <div className={s.shop}><b>Checkout</b><Lock /></div>
                 <div className={s.item}>
                   <span className={s.shoe}>
-                    <svg viewBox="0 0 64 40"><path d="M4 30V13c6 5 12 4 15-3l22 13c6 3 17 2 19 9v3H4z" fill="#ff8a6b" /><path d="M3 33h58v4H7c-3 0-4-2-4-4z" fill="#f1ecff" /><path d="M24 14l-4 5M30 17l-4 5M36 21l-4 5" stroke="#f1ecff" strokeWidth="2.4" strokeLinecap="round" /></svg>
+                    <svg viewBox="0 0 64 40"><path d="M4 30V13c6 5 12 4 15-3l22 13c6 3 17 2 19 9v3H4z" fill="#f39a3e" /><path d="M3 33h58v4H7c-3 0-4-2-4-4z" fill="#e6efe6" /><path d="M24 14l-4 5M30 17l-4 5M36 21l-4 5" stroke="#e6efe6" strokeWidth="2.4" strokeLinecap="round" /></svg>
                   </span>
                   <span>Running shoes<b>₹2,499</b></span>
                 </div>
                 {t.method === "upi" ? (
                   <div className={`${s.card} ${s.upi}`}>
-                    <svg viewBox="0 0 15 15" shapeRendering="crispEdges"><path d={QR} fill="#07051a" /></svg>
+                    <svg viewBox="0 0 15 15" shapeRendering="crispEdges"><path d={QR} fill="#0a1a1c" /></svg>
                     <span><b>UPI</b><span className={s.number} key={`${test}-${step >= 1}`}>{step >= 1 ? t.card : "Your UPI ID"}</span></span>
                   </div>
                 ) : (

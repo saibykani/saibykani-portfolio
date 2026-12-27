@@ -1,0 +1,16 @@
+.field { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.plate { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 60.01rem) {
+  .plate canvas { animation: turn 160s linear infinite; }
+  .plate canvas + canvas { animation: turn 110s linear infinite reverse; transition: translate 1s ease-out; }
+  @keyframes turn { to { rotate: 360deg; } }
+}
+/* Turning all the time costs phones a third of their frames, so there the scroll turns them */
+@media (prefers-reduced-motion: no-preference) and (max-width: 60rem) {
+  @supports (animation-timeline: view()) {
+    .plate canvas { animation: wind linear both; animation-timeline: view(); --by: 26deg; }
+    .plate canvas + canvas { --by: -34deg; }
+    @keyframes wind { from { rotate: calc(var(--by) * -1); } to { rotate: var(--by); } }
+  }
+}

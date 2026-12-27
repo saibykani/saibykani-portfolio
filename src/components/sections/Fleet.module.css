@@ -1,0 +1,24 @@
+.fleet { width: 100%; height: auto; overflow: visible; }
+.wire { stroke: rgb(230 239 230 / 0.22); stroke-width: 1.5; }
+.order { stroke: var(--amber); stroke-width: 4; stroke-dasharray: 8 200; stroke-dashoffset: 9; }
+.shot { stroke: var(--orange); stroke-width: 5; stroke-dasharray: 4 200; stroke-dashoffset: 5; }
+.words { fill: var(--bone); font-size: 21px; font-weight: 600; text-anchor: middle; }
+.boss, .machine, .target, .hit, .bar { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .order { animation: go 3.2s ease-in-out infinite; }
+  .shot { animation: go 1.86s linear calc(var(--k) * 1s) infinite; }
+  @keyframes go { to { stroke-dashoffset: -101; } }
+  .bar { transform-origin: bottom; animation: level 0.9s ease-in-out calc(var(--k) * -1s) infinite alternate; }
+  @keyframes level { from { transform: scaleY(0.3); } }
+  .boss { animation: beat 3.2s var(--ease) infinite; }
+  @keyframes beat { 0% { transform: scale(0.9); } 14%, 100% { transform: none; } }
+  .hit { animation: hit 2.1s ease-out calc(var(--k) * 0.7s) infinite; }
+  @keyframes hit { from { opacity: 0.9; } to { transform: scale(1.75); opacity: 0; } }
+  .target { animation: shake 0.24s linear infinite alternate; }
+  @keyframes shake { from { transform: translateX(-1.2px); } to { transform: translateX(1.2px); } }
+}
+/* A lighter version for phones: fewer shots in the air, steady machines */
+@media (max-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  .bar, .target { animation: none; }
+  .shot:not([data-n="0"]) { display: none; }
+}

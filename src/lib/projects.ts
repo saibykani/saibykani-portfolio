@@ -20,7 +20,7 @@ export interface CaseStudy {
 }
 
 export const SLUGS: Record<string, string> = { psp: "payment-gateway", rwa: "residential-platform", ppms: "ngo-management", vcip: "video-kyc" };
-const TONES: Record<string, string> = { psp: "#07051a", rwa: "#6b1466", ppms: "#42107a", vcip: "#17105c" };
+const TONES: Record<string, string> = { psp: "#0a1a1c", rwa: "#6b1a3a", ppms: "#1c4a45", vcip: "#0f3a55" };
 
 export const PROJECTS = data.projects.map((p) => ({
   id: p.id,

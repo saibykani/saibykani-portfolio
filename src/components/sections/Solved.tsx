@@ -9,11 +9,11 @@ import SolvedArt from "./SolvedArt";
 import s from "./Solved.module.css";
 
 const SLIDES = [
-  { tone: "#17105c", title: "Two days of testing, done in three hours", problem: "A full regression run took two days, and most of it was done by hand.", did: "I automated the screens and the APIs, and Jenkins now runs the lot every night.", stat: "3 hours", label: "for a full regression run" },
-  { tone: "#07051a", title: "The leak that only showed under pressure", problem: "In normal traffic everything looked fine. Memory was slipping away underneath.", did: "I pushed the platform to three times its peak with distributed JMeter and found it.", stat: "3× peak", label: "is where it gave way" },
-  { tone: "#42107a", title: "Tests that failed for no good reason", problem: "The page redrew itself mid-test, and the test lost the button it was about to press.", did: "I wrote waits that watch for the page to settle before touching anything.", stat: "99%", label: "of those timing failures gone" },
-  { tone: "#6b1466", title: "The answer that arrives when it likes", problem: "Banks confirm a payment in their own time. A test that looks once will miss it.", did: "I taught the tests to keep checking the database until the update lands.", stat: "No guessing", label: "The database has the final word" },
-  { tone: "#123f6e", title: "Two ledgers that had to agree", problem: "Transactions lived in MongoDB and settlements in MySQL. One missing row costs a merchant money.", did: "I built checks that read both sides and compare them, payment by payment.", stat: "2 databases", label: "cross-checked against each other" },
+  { tone: "#0f3a55", title: "Two days of testing, done in three hours", problem: "A full regression run took two days, and most of it was done by hand.", did: "I automated the screens and the APIs, and Jenkins now runs the lot every night.", stat: "3 hours", label: "for a full regression run" },
+  { tone: "#0a1a1c", title: "The leak that only showed under pressure", problem: "In normal traffic everything looked fine. Memory was slipping away underneath.", did: "I pushed the platform to three times its peak with distributed JMeter and found it.", stat: "3× peak", label: "is where it gave way" },
+  { tone: "#1c4a45", title: "Tests that failed for no good reason", problem: "The page redrew itself mid-test, and the test lost the button it was about to press.", did: "I wrote waits that watch for the page to settle before touching anything.", stat: "99%", label: "of those timing failures gone" },
+  { tone: "#6b1a3a", title: "The answer that arrives when it likes", problem: "Banks confirm a payment in their own time. A test that looks once will miss it.", did: "I taught the tests to keep checking the database until the update lands.", stat: "No guessing", label: "The database has the final word" },
+  { tone: "#124a5e", title: "Two ledgers that had to agree", problem: "Transactions lived in MongoDB and settlements in MySQL. One missing row costs a merchant money.", did: "I built checks that read both sides and compare them, payment by payment.", stat: "2 databases", label: "cross-checked against each other" },
 ];
 const SECONDS = 8;
 

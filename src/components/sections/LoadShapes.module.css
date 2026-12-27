@@ -1,0 +1,13 @@
+.shapes { margin-top: clamp(4rem, 8vw, 7rem); }
+.shapes h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 3.1rem); line-height: 1.02; letter-spacing: -0.02em; }
+.plot { position: relative; margin-top: 1.5rem; }
+.plot canvas { width: 100%; height: clamp(15rem, 27vw, 24rem); }
+/* the dashed limit sits 65.8% up the plot: 0.7 of 94% */
+.plot p { position: absolute; left: 0; bottom: calc(65.8% + 0.4rem); font-weight: 650; font-size: 1rem; line-height: 1.2; color: var(--amber); }
+.shapes ul { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid rgb(230 239 230 / 0.5); }
+.shapes button { position: relative; display: grid; gap: 0.2rem; width: 100%; height: 100%; align-content: start; padding: 1.1rem 1rem 1rem 0; text-align: left; line-height: 1.4; }
+.shapes button::before { content: ""; position: absolute; left: 0; right: 1rem; top: -4px; height: 6px; background: var(--amber); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
+.shapes button[aria-pressed="true"]::before { transform: none; }
+.shapes b { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.15; transition: color 0.3s; }
+.shapes button[aria-pressed="true"] b, .shapes button:hover b { color: var(--amber); }
+@media (max-width: 48rem) { .shapes ul { grid-template-columns: 1fr 1fr; } .shapes li:nth-child(n + 3) button::before { top: 0; height: 4px; } }

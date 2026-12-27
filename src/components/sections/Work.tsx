@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Engraving from "@/components/Engraving";
 import Heading from "@/components/Heading";
 import Num from "@/components/Num";
 import { PROJECTS } from "@/lib/projects";
@@ -8,6 +9,7 @@ import s from "./Work.module.css";
 export default function Work() {
   return (
     <section className={`section on-light ${s.section}`} id="work">
+      <Engraving plate={0} inks={["#8f1d40", "#c2571a"]} x="88%" y="12rem" size="clamp(22rem, 50vw, 48rem)" strength={0.55} />
       <div className="wrap">
         <Heading lines={["Four platforms,", "tested *end to end.*"]} />
         <div className={s.stack}>

@@ -1,12 +1,12 @@
-/** Cold to hot, in the site's own light: indigo, violet, pink, coral, gold, pearl. */
+/** Cold to hot, in printing inks: petrol, blue, madder, red, orange, saffron, paper. */
 export const IRONBOW: [number, number, number][] = [
-  [10, 6, 30],
-  [42, 29, 158],
-  [122, 43, 255],
-  [240, 55, 154],
-  [255, 138, 107],
-  [255, 210, 125],
-  [241, 236, 255],
+  [8, 25, 29],
+  [20, 80, 106],
+  [143, 29, 64],
+  [220, 74, 92],
+  [243, 154, 62],
+  [246, 203, 92],
+  [245, 248, 243],
 ];
 
 export function thermal(t: number): string {

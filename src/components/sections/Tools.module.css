@@ -7,6 +7,49 @@
 .stage { --w: clamp(12.5rem, 25vw, 24rem); --r: calc(var(--w) * 1.98); position: relative; display: grid; place-items: center; height: calc(var(--w) * 1.62); margin-top: clamp(1.5rem, 3vw, 2.5rem); perspective: calc(var(--w) * 5.2); perspective-origin: 50% 32%; touch-action: pan-y; cursor: grab; user-select: none; }
 .stage:active { cursor: grabbing; }
 .drum { position: relative; z-index: 1; width: var(--w); height: calc(var(--w) * 1.22); transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)); }
-.drum li { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1.4rem; border-radius: 1.2rem; line-height: 1.4; font-size: clamp(1.02rem, 1.35vw, 1.3rem); transform: rotateY(var(--a)) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.drum li { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1.4rem; border-radius: 1.2rem; background: #fbfdf9; color: var(--ink); box-shadow: inset 0 -0.5rem 0 var(--brand); line-height: 1.4; font-size: clamp(1.02rem, 1.35vw, 1.3rem); transform: rotateY(var(--a)) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .drum b { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1.02; letter-spacing: -0.02em; }
 .floor { position: absolute; left: 50%; bottom: 0; width: min(86vw, 70rem); height: 5rem; margin-left: calc(min(86vw, 70rem) / -2); background: radial-gradient(50% 50% at 50% 50%, rgb(124 29 31 / 0.55), transparent 72%); }
+.drum li > span { padding-bottom: 0.5rem; }
+.medal { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+.guilloche { position: absolute; height: 100%; aspect-ratio: 1; color: var(--brand); opacity: 0.5; }
+.logo { position: relative; width: 44%; height: auto; aspect-ratio: 1; object-fit: contain; overflow: visible; transition: scale 0.6s var(--ease); }
+.drum li[data-front] .logo { scale: 1.16; }
+
+/* Every logo has its own habit. They rest until their card faces you. */
+@media (prefers-reduced-motion: no-preference) {
+  .guilloche { animation: spin 40s linear infinite paused; }
+  .logo, .steam, .tick, .row, .braceL, .braceR, .dot { animation-play-state: paused !important; }
+  .stage[data-live="on"] li[data-near] :is(.guilloche, .logo, .steam, .tick, .row, .braceL, .braceR, .dot) { animation-play-state: running !important; }
+  .steam { animation: steam 2.8s ease-in-out infinite; }
+  .selenium { animation: press 2.6s var(--ease) infinite; }
+  .cucumber { animation: rock 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+  .postman { animation: launch 4s var(--ease) infinite; }
+  .jmeter { animation: rock 3s ease-in-out infinite; transform-origin: 50% 100%; }
+  .grafana { animation: spin 9s linear infinite; }
+  .jenkins { animation: nod 3.2s ease-in-out infinite; transform-origin: 50% 85%; }
+  .mysql { animation: leap 3.4s ease-in-out infinite; }
+  .mongodb { animation: sway 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  .jira { animation: stack 3.6s var(--ease) infinite; }
+  .tick, .row { stroke-dasharray: 1; animation: draw 3.2s var(--ease) infinite; }
+  .braceL { animation: part 2.6s ease-in-out infinite; --d: -7px; }
+  .braceR { animation: part 2.6s ease-in-out infinite; --d: 7px; }
+  .dot { animation: hop 1.3s ease-in-out infinite; }
+}
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes steam { 0%, 100% { transform: translate(0, 2px); opacity: 1; } 50% { transform: translate(3px, -5px); opacity: 0.55; } }
+@keyframes press { 0%, 60%, 100% { transform: none; } 72% { transform: scale(0.86); } 84% { transform: scale(1.06); } }
+@keyframes rock { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes launch { 0%, 30%, 100% { transform: none; } 48% { transform: translate(14%, -14%) rotate(14deg); } 62% { transform: translate(-5%, 5%) rotate(-5deg); } 74% { transform: none; } }
+@keyframes nod { 0%, 45%, 100% { transform: none; } 55% { transform: rotate(7deg); } 66% { transform: rotate(-3deg); } 76% { transform: rotate(5deg); } }
+@keyframes leap { 0%, 100% { transform: translate(-7%, 7%) rotate(8deg); } 50% { transform: translate(7%, -9%) rotate(-12deg); } }
+@keyframes sway { 0%, 100% { transform: rotate(-6deg) skewX(-3deg); } 50% { transform: rotate(6deg) skewX(3deg); } }
+@keyframes stack { 0%, 50%, 100% { transform: none; } 60% { transform: translate(9%, -9%); } 72% { transform: translate(-3%, 3%); } 82% { transform: none; } }
+@keyframes draw { 0% { stroke-dashoffset: 1; } 30%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes part { 50% { transform: translateX(var(--d)); } }
+@keyframes hop { 40% { transform: translateY(-13px); } 0%, 75%, 100% { transform: none; } }
+/* Phones move only the logo facing you */
+@media (max-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  .guilloche { animation: none; }
+  .stage[data-live="on"] li:not([data-front]) :is(.logo, .steam, .tick, .row, .braceL, .braceR, .dot) { animation-play-state: paused !important; }
+}

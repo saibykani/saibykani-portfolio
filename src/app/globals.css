@@ -6,22 +6,21 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --ink: #07051a;
-  --ink-2: #130f30;
-  --indigo: #17105c;
-  --plum: #42107a;
-  --crimson: #a3147f;
-  --orange: #ff8a6b;
-  --amber: #ffd27d;
-  --pale: #f1ecff;
-  --bone: #f6f3ff;
-  --pass: #7df3e1;
+  --ink: #0a1a1c;
+  --deep: #08191d;
+  --ink-2: #12292b;
+  --indigo: #0f3a55;
+  --plum: #1c4a45;
+  --crimson: #8f1d40;
+  --orange: #f39a3e;
+  --amber: #f6cb5c;
+  --pale: #e6efe6;
+  --bone: #f5f8f3;
+  --pass: #8fe3c0;
   --fail: #ff9db0;
-  --ironbow: linear-gradient(90deg, #2a1d9e, #7a2bff, #f0379a, #ff8a6b, #ffd27d, #7df3e1);
+  --ironbow: linear-gradient(90deg, #14506a, #2b8792, #dc4a5c, #f39a3e, #f6cb5c, #8fe3c0);
 
-  /* foil for dark grounds, ink for light ones */
-  --foil: linear-gradient(100deg, #7df3e1, #a9b8ff 22%, #e6a8ff 42%, #ffb3d1 60%, #ffd27d 80%, #7df3e1);
-  --foil-ink: linear-gradient(100deg, #3b1fd1, #7a1fe0 30%, #b3127f 62%, #3b1fd1);
+  --sky: #8ccbd8;
 
   --display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
   --body: "Jost", "Futura", system-ui, sans-serif;
@@ -58,7 +57,7 @@ p { text-wrap: pretty; }
 .skip:focus { top: 1rem; }
 
 .wrap { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
-.section { position: relative; padding-block: clamp(3.5rem, 7.5vw, 7rem); }
+.section { position: relative; isolation: isolate; padding-block: clamp(3.5rem, 7.5vw, 7rem); }
 
 /* ---------- Headings that expand as they arrive ---------- */
 .stretch {
@@ -71,9 +70,9 @@ p { text-wrap: pretty; }
   contain: layout;
 }
 .stretch > span { display: block; white-space: nowrap; }
-/* The italic words are foil: light slides through them */
-.foil { padding: 0.12em 0.1em 0.3em 0.04em; margin: -0.12em -0.1em -0.3em -0.04em; color: transparent; text-shadow: none; background: var(--foil) 0 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.on-light .foil { background-image: var(--foil-ink); }
+/* The italic words are printed in a second ink */
+.accent { color: var(--amber); }
+.on-light .accent { color: var(--crimson); }
 @media (max-width: 60rem) { .stretch { font-size: 10.5vw; } }
 .x { font-family: var(--body); font-weight: 640; font-size: 0.9em; margin-inline: 0.03em; }
 .lede { max-width: 36rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; margin-top: 1.5rem; }
@@ -106,11 +105,11 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
 /* ---------- Seams ---------- */
 .seam { position: relative; height: clamp(7rem, 17vw, 17rem); margin-block: -1px; overflow: clip; }
 .seam[data-tall] { height: clamp(20rem, 52vw, 50rem); }
-.seam svg { position: absolute; left: -10%; bottom: -1px; width: 120%; max-width: none; height: var(--rise); }
+.seam svg { position: absolute; left: -10%; top: 0; width: 120%; max-width: none; height: 100%; }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .seam svg { animation: dune linear both; animation-timeline: view(); }
-    @keyframes dune { from { transform: translate3d(var(--from), 38%, 0); } to { transform: translate3d(calc(var(--from) * -1), 0, 0); } }
+    .seam svg { animation: drift linear both; animation-timeline: view(); }
+    @keyframes drift { from { transform: translate3d(var(--from), 0, 0); } to { transform: translate3d(calc(var(--from) * -1), 0, 0); } }
   }
 }
 
@@ -122,10 +121,8 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
   .js [data-reveal][data-in] { opacity: 1; transform: none; }
   .js .stretch { opacity: 0; font-weight: 500; letter-spacing: 0.06em; transition: letter-spacing 1.2s var(--ease), font-weight 1.2s var(--ease), opacity 0.6s; }
   .js .stretch[data-in] { opacity: 1; font-weight: 600; letter-spacing: -0.02em; animation: echo 1.4s var(--ease); }
-  .foil { animation: foil 9s linear infinite; }
-  @keyframes foil { to { background-position: -260% 0; } }
   /* a prism ghost that catches up with the letters */
-  @keyframes echo { from { text-shadow: -0.42em 0 #ffd27d, -0.28em 0 #ff8a6b, -0.14em 0 #f0379a; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
+  @keyframes echo { from { text-shadow: -0.42em 0 #f6cb5c, -0.28em 0 #f39a3e, -0.14em 0 #dc4a5c; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
   /* Re-setting type every frame is too much for phones: they get a plain rise */
   @media (max-width: 60rem) {
     .js .stretch { font-weight: 600; letter-spacing: -0.02em; transform: translateY(1.5rem); transition: transform 0.8s var(--ease), opacity 0.5s; }
@@ -150,18 +147,9 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
 /* Sparks from buttons */
 .spark { position: fixed; z-index: 90; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; pointer-events: none; }
 
-/* ---------- Living background ----------
-   One liquid canvas sits behind the whole page (lib/aurora.ts). Without WebGL the plain section colours show. */
-.aurora { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; opacity: 0; transition: opacity 0.9s; pointer-events: none; }
-.fx .aurora { opacity: 1; }
-.fx body, .fx main > section, .fx main > .seam { background: transparent !important; }
-.fx .seam svg, .fx #top::after { display: none; }
-/* the load-test canvases are opaque, so their section keeps its own ground */
-.fx #performance { background: linear-gradient(transparent, #0d0730 9%, #0d0730 92%, transparent) !important; }
-
-/* Iridescent edge that turns while a card is hovered */
+/* A light runs round the edge while a card is hovered */
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-[data-glow]::after { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: inherit; opacity: 0; pointer-events: none; background: conic-gradient(from var(--turn), #7df3e1, #7a2bff, #f0379a, #ffd27d, #7df3e1); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 0.35s; }
+[data-glow]::after { content: ""; position: absolute; inset: 0; padding: 2px; border-radius: inherit; opacity: 0; pointer-events: none; background: conic-gradient(from var(--turn), transparent 55%, #f6cb5c 85%, #f5f8f3 97%, transparent); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity 0.35s; }
 [data-glow]:hover::after { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) { [data-glow]:hover::after { animation: edge 3.2s linear infinite; } }
 @keyframes edge { to { --turn: 360deg; } }

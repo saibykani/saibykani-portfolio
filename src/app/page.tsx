@@ -1,4 +1,3 @@
-import Aurora from "@/components/Aurora";
 import Nav from "@/components/Nav";
 import Reveals from "@/components/Reveals";
 import Seam from "@/components/Seam";
@@ -22,29 +21,28 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#automation">Skip to content</a>
-      <Aurora />
       <Nav />
       <main>
         <Hero />
         <Services />
-        <Seam stops={["var(--ink)", "var(--indigo)"]} />
+        <Seam from="var(--ink)" to="var(--indigo)" />
         <Automate />
-        <Seam stops={["var(--indigo)", "var(--plum)"]} />
+        <Seam from="var(--indigo)" to="var(--deep)" />
         <LoadTest />
-        <Seam stops={["var(--plum)", "var(--crimson)"]} />
+        <Seam from="var(--deep)" to="var(--crimson)" />
         <Evaluate />
         <AiProjects />
-        <Seam stops={["var(--crimson)", "var(--orange)"]} />
+        <Seam from="var(--crimson)" to="var(--orange)" />
         <Work />
         <Solved />
         <Tools />
-        <Seam stops={["var(--orange)", "var(--amber)"]} />
+        <Seam from="var(--orange)" to="var(--sky)" />
         <Experience />
-        <Seam stops={["var(--amber)", "var(--pale)"]} />
+        <Seam from="var(--sky)" to="var(--pale)" />
         <Certifications />
         <FitCheck />
         <SelfTest />
-        <Seam tall stops={["var(--pale)", "var(--amber)", "var(--orange)", "var(--crimson)", "var(--plum)", "var(--ink)"]} />
+        <Seam tall from="var(--pale)" to="var(--ink)" />
         <BugHunt />
         <Contact />
       </main>
