@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Heading from "@/components/Heading";
 import { Users } from "lucide-react";
 import { createRush, type Rush } from "@/lib/rush";
-import { createTerrain } from "@/lib/terrain";
+import type { Terrain } from "@/lib/terrain";
 import { reducedMotion } from "@/lib/thermal";
 import { useNear } from "@/lib/useNear";
 import Fleet from "./Fleet";
@@ -33,11 +33,25 @@ export default function LoadTest() {
     if (!near) return;
     let visible = false;
     let landVisible = false;
-    const terrain = createTerrain(land.current!);
+    let gone = false;
+    let terrain: Terrain | null = null;
+    const early: Float32Array[] = []; // moments that passed before the city was ready
+    // The 3D library arrives only now, when this section is close
+    import("@/lib/city")
+      .then(({ createCity }) => createCity(land.current!))
+      .catch(async () => (await import("@/lib/terrain")).createTerrain(land.current!))
+      .then((t) => {
+        if (gone) return t.destroy();
+        early.forEach((w) => t.push(w));
+        terrain = t;
+        sync();
+      })
+      .catch(() => {});
     const r = createRush(canvas.current!, {
       scene: setAct,
       sample: (now) => {
-        terrain.push(now.waits);
+        if (terrain) terrain.push(now.waits);
+        else if (early.push(now.waits.slice()) > 40) early.shift();
         const dd = counters.current?.querySelectorAll("dd");
         if (dd) [now.waiting, now.paidPerSecond, now.servers].forEach((n, i) => (dd[i].textContent = String(n)));
       },
@@ -55,7 +69,7 @@ export default function LoadTest() {
     const sync = () => {
       const go = !document.hidden && !reducedMotion();
       r.play(go && (visible || landVisible), visible);
-      terrain.play(go && landVisible);
+      terrain?.play(go && landVisible);
     };
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -71,7 +85,8 @@ export default function LoadTest() {
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
       r.destroy();
-      terrain.destroy();
+      gone = true;
+      terrain?.destroy();
     };
   }, [near]);
 
@@ -108,9 +123,9 @@ export default function LoadTest() {
       </div>
 
       <div className={s.land}>
-        <canvas ref={land} role="img" aria-label="The same rush drawn as a mountain range. The ridges slide towards slow when the queue builds and return to fast after the fix." />
+        <canvas ref={land} role="img" aria-label="The same rush seen as a landscape of waiting times. The peak slides towards slow when the queue builds and returns to fast after the fix." />
         <div className={`wrap ${s.landOver}`}>
-          <h3>The same rush, as a landscape</h3>
+          <h3>The same rush in 3D</h3>
           <dl ref={counters} aria-hidden="true">
             <div><dt>waiting</dt><dd>0</dd></div>
             <div><dt>paid each second</dt><dd>0</dd></div>

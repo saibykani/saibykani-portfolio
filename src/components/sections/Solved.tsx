@@ -50,6 +50,7 @@ export default function Solved() {
         <Heading lines={["Problems", "*I’ve solved.*"]} />
         <div
           className={s.deck}
+          data-tip
           ref={root}
           data-run={run && !held ? "on" : "off"}
           onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}

@@ -69,6 +69,7 @@ p { text-wrap: pretty; }
   contain: layout;
 }
 .stretch > span { display: block; white-space: nowrap; }
+.stretch i { display: inline-block; font-style: inherit; }
 /* The italic words are printed in a second ink */
 .accent { color: var(--amber); }
 .on-light .accent { color: var(--crimson); }
@@ -111,14 +112,15 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] { opacity: 0; transform: translateY(2.2rem); transition: opacity 0.8s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
   .js [data-reveal][data-in] { opacity: 1; transform: none; }
-  .js .stretch { opacity: 0; font-weight: 500; letter-spacing: 0.06em; transition: letter-spacing 1.2s var(--ease), font-weight 1.2s var(--ease), opacity 0.6s; }
-  .js .stretch[data-in] { opacity: 1; font-weight: 600; letter-spacing: -0.02em; animation: echo 1.4s var(--ease); }
-  /* a prism ghost that catches up with the letters */
-  @keyframes echo { from { text-shadow: -0.42em 0 #8ab4ff, -0.28em 0 #5b8cff, -0.14em 0 #2f62e8; } to { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
-  /* Re-setting type every frame is too much for phones: they get a plain rise */
-  @media (max-width: 60rem) {
-    .js .stretch { font-weight: 600; letter-spacing: -0.02em; transform: translateY(1.5rem); transition: transform 0.8s var(--ease), opacity 0.5s; }
-    .js .stretch[data-in] { transform: none; }
+  /* Each line rises from behind an invisible edge and settles */
+  .js .stretch > span { clip-path: inset(-0.1em -1em -0.24em); }
+  .js .stretch i { transform: translateY(125%) rotate(4deg); transform-origin: 0 100%; transition: transform 1s var(--ease); }
+  .js .stretch > span + span i { transition-delay: 0.1s; }
+  .js .stretch[data-in] i { transform: none; }
+  /* Large panels tip up out of the page as you reach them */
+  @supports (animation-timeline: view()) {
+    [data-tip] { animation: tip linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 0; }
+    @keyframes tip { from { transform: perspective(90rem) rotateX(-24deg) translateY(4rem) scale(0.93); } }
   }
 }
 @media print { html, body { background: #fff; } }
@@ -136,8 +138,6 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
    one section at a time while the browser is idle, so jumps still land exactly. */
 .js main > section ~ section:not([data-ready]) { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
 
-/* Sparks from buttons */
-.spark { position: fixed; z-index: 90; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; pointer-events: none; }
 
 /* A light runs round the edge while a card is hovered */
 @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }

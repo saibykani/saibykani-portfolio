@@ -6,7 +6,7 @@ import { ArrowDown, FileText } from "lucide-react";
 import { reducedMotion } from "@/lib/thermal";
 import Num from "@/components/Num";
 import data from "@/data/resumeData.json";
-import type { Portrait } from "@/lib/particlePortrait";
+import type { Hero3D } from "@/lib/hero3d";
 import s from "./Hero.module.css";
 
 const { kpis } = data.experience[0];
@@ -18,47 +18,36 @@ const FACTS: [string, string][] = [
 
 export default function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const portrait = useRef<Portrait | null>(null);
-  const [state, setState] = useState<"loading" | "live" | "still" | "fallback">("loading");
+  const photo = useRef<HTMLImageElement>(null);
+  const [on, setOn] = useState(false);
 
   useEffect(() => {
     let dead = false;
-    const still = reducedMotion();
-    // The photo and text come first; particles wait until the page has settled
+    let show: Hero3D | null = null;
+    // The photo and text come first; the 3D scene joins once the page has settled
     const settled = document.readyState === "complete" ? Promise.resolve() : new Promise<unknown>((r) => window.addEventListener("load", r, { once: true }));
     settled
-      .then(() => import("@/lib/particlePortrait"))
-      .then(({ createPortrait }) =>
-        createPortrait(canvas.current!, {
-          still,
-          cancelled: () => dead,
-          onLost: () => !dead && setState("fallback"),
-          onReady: () => !dead && setState(still ? "still" : "live"),
-        }),
-      )
-      .then((p) => {
-        if (dead) p?.destroy();
-        else if (p) portrait.current = p;
-        else setState("fallback");
-      })
-      .catch(() => !dead && setState("fallback"));
+      .then(() => photo.current!.decode().catch(() => {}))
+      .then(() => import("@/lib/hero3d"))
+      .then(({ startHero }) => startHero(canvas.current!, photo.current!, { still: reducedMotion(), cancelled: () => dead, onReady: () => !dead && setOn(true), onLost: () => !dead && setOn(false) }))
+      .then((h) => (dead ? h?.destroy() : (show = h)))
+      .catch(() => {}); // no WebGL: the photo stands on its own
     return () => {
       dead = true;
-      portrait.current?.destroy();
-      portrait.current = null;
+      show?.destroy();
     };
   }, []);
 
   return (
     <section className={s.hero} id="top">
       <div className={s.glow} aria-hidden />
-      <Image src="/portrait.webp" alt="" width={900} height={1125} preload fetchPriority="high" quality={60} sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} />
-      <canvas ref={canvas} className={s.canvas} data-state={state} role="img" aria-label="Portrait of Sai Krishna Bykani" />
+      <Image ref={photo} src="/portrait-cut.webp" alt="Sai Krishna Bykani" width={900} height={1125} preload fetchPriority="high" quality={60} sizes="(max-width: 60rem) 90vw, 50vw" className={s.photo} />
+      <canvas ref={canvas} className={s.canvas} data-on={on || undefined} aria-hidden="true" />
 
       <div className={`wrap ${s.content}`}>
         <div className={s.text}>
           <h1 className={s.name}>
-            <span>Sai Krishna</span> <span><em className="accent">Bykani</em></span>
+            <span><i>Sai Krishna</i></span> <span><i><em className="accent">Bykani</em></i></span>
           </h1>
           <p className={s.roles}>Automation, Performance &amp; AI Test Engineer</p>
           <p className={s.lead}>

@@ -150,7 +150,7 @@
         "impact": "Drastically reduced post-release hotfixes and automated 95% of the manual regression cycle.",
         "achievements": [
           "Identified memory leaks at 3x peak load.",
-          "Automated 2,000+ test scenarios across UI and API."
+          "Automated 1,000+ test cases across UI and API."
         ],
         "testingMetrics": [
           "99.8% Test Script Reliability",

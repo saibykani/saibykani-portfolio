@@ -1,8 +1,9 @@
+import { BINS } from "./rush";
+
 /**
- * The rush as a landscape. Each ridge is one moment: left is a fast payment, right is a slow one,
+ * Flat stand-in for the 3D city (city.ts) on devices without WebGL. Each ridge is one moment: left is a fast payment, right is a slow one,
  * and height is how many people had that wait. New ridges appear at the front and drift back.
  */
-export const BINS = 56;
 
 export interface Terrain {
   push(bins: Float32Array): void;

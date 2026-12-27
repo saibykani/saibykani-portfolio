@@ -1,4 +1,5 @@
-import { BINS } from "./terrain";
+
+export const BINS = 56; // slots from fastest to slowest
 
 /**
  * The payment rush: customers (dots) arrive from the left, queue at servers (gates), and leave paid.

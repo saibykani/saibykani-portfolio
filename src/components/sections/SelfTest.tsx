@@ -190,7 +190,7 @@ export default function SelfTest() {
           <p className="lede" data-reveal>A tester’s own website should survive a test. Press run and {CHECK_NAMES.length} real checks go through the page you’re on. Then plant a bug and see if it gets caught.</p>
         </div>
 
-        <div className={s.rig}>
+        <div className={s.rig} data-tip>
           <canvas ref={canvas} role="img" aria-label="A map of this page on its side. Each mark is a real link, picture, button or heading." />
           <p className={s.ends} aria-hidden="true"><span>Top of the page</span><span>Bottom</span></p>
           <div className={s.bar}>

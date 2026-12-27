@@ -40,19 +40,6 @@ export default function Reveals() {
     document.addEventListener("click", jump, true);
 
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const sparks = (e: MouseEvent) => {
-      if (calm || !(e.target as Element).closest?.(".btn") || !e.clientX) return;
-      for (let i = 0; i < 14; i++) {
-        const dot = document.createElement("i");
-        dot.className = "spark";
-        dot.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${["#8ab4ff", "#5b8cff", "#2f62e8", "#eef1f6"][i % 4]}`;
-        document.body.append(dot);
-        const a = (i / 14) * Math.PI * 2 + Math.random();
-        const d = 40 + Math.random() * 60;
-        dot.animate([{ transform: "scale(1)" }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 26}px) scale(0)` }], { duration: 550 + Math.random() * 350, easing: "cubic-bezier(.15,.7,.3,1)" }).onfinish = () => dot.remove();
-      }
-    };
-    document.addEventListener("click", sparks);
 
     // Numbers count up the first time they are seen
     const count = new IntersectionObserver((entries) =>
@@ -87,7 +74,6 @@ export default function Reveals() {
       document.removeEventListener("pointermove", glow);
       clearTimeout(timer);
       document.removeEventListener("click", jump, true);
-      document.removeEventListener("click", sparks);
       count.disconnect();
       once.disconnect();
       live.disconnect();

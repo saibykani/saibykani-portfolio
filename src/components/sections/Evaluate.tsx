@@ -80,7 +80,7 @@ export default function Evaluate() {
           A payments chatbot gives five answers. You’re the tester. Ship the good ones and block the rest.
         </p>
 
-        <div className={s.bench} ref={bench}>
+        <div className={s.bench} data-tip ref={bench}>
           <ol className={s.dots} aria-label="Progress">
             {CASES.map((x, k) => {
               const ok = picks[k] === undefined ? undefined : picks[k] === x.checks.every(([, y]) => y);

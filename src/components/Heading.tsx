@@ -3,7 +3,7 @@ export default function Heading({ lines, as: Tag = "h2" }: { lines: string[]; as
   return (
     <Tag className="stretch">
       {lines.map((l) => (
-        <span key={l}>{l.split("*").map((p, i) => (i % 2 ? <em key={i} className="accent">{p}</em> : p))} </span>
+        <span key={l}><i>{l.split("*").map((p, i) => (i % 2 ? <em key={i} className="accent">{p}</em> : p))}</i> </span>
       ))}
     </Tag>
   );
