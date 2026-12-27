@@ -11,6 +11,8 @@ export const JUMPS: { label: string; href: string; nav?: boolean }[] = [
   { label: "Automation", href: "/#automation", nav: true },
   { label: "Performance", href: "/#performance", nav: true },
   { label: "AI testing", href: "/#ai", nav: true },
+  { label: "AI projects", href: "/#ai-projects" },
+  { label: "Case study: Testing a payments chatbot", href: "/work/ai-evals" },
   { label: "Work", href: "/#work", nav: true },
   { label: "Playbook", href: "/playbook", nav: true },
   { label: "Problems I’ve solved", href: "/#solved" },
@@ -72,7 +74,7 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
   {
     weight: 4,
     keys: ["cert", "certificate", "certification", "certified", "ibm", "google", "course", "ai", "artificial intelligence", "llm"],
-    reply: { title: "AI certifications", body: certifications.map((c) => `${c.name}, ${c.issuer}, ${c.issued}`), links: [{ label: "Try the AI testing demo", href: "/#ai" }, ...certifications.map((c) => ({ label: `Verify ${c.issuer}`, href: c.url }))] },
+    reply: { title: "AI certifications", body: certifications.map((c) => `${c.name}, ${c.issuer}, ${c.issued}`), links: [{ label: "See my AI projects", href: "/#ai-projects" }, { label: "Try the AI testing demo", href: "/#ai" }, ...certifications.map((c) => ({ label: `Verify ${c.issuer}`, href: c.url }))] },
   },
   {
     weight: 4,

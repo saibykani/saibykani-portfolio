@@ -1,0 +1,49 @@
+.page { background: var(--bone); color: var(--ink); }
+.head { padding: clamp(6.5rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 5rem); background: radial-gradient(45% 70% at 82% 55%, rgb(242 106 40 / 0.4), transparent 70%), var(--crimson); color: var(--bone); }
+.headGrid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: center; }
+.back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; text-decoration: none; }
+.head h1 { margin-top: 0.6rem; font-family: var(--display); font-weight: 820; font-stretch: 112%; font-size: clamp(2.2rem, 5.2vw, 5rem); line-height: 0.97; letter-spacing: -0.03em; text-wrap: balance; }
+.intro { max-width: 36rem; margin: 1.5rem 0 1.8rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; }
+.chat { display: flex; flex-direction: column; gap: 1rem; padding: clamp(1.2rem, 2.4vw, 2rem); border-radius: 1.6rem; background: var(--ink); }
+.chat .ask, .chat .reply { font-size: 1.2rem; }
+.ask { align-self: flex-end; max-width: 90%; padding: 0.85rem 1.15rem; border-radius: 1.1rem 1.1rem 0.2rem; background: var(--indigo); color: var(--bone); line-height: 1.4; }
+.reply { align-self: flex-start; max-width: 95%; padding: 0.85rem 1.15rem; border-radius: 1.1rem 1.1rem 1.1rem 0.2rem; background: #fff; color: var(--ink); font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.note { font-size: 0.95rem; }
+
+.story { display: grid; gap: clamp(3.5rem, 7vw, 7rem); padding-block: clamp(3.5rem, 7vw, 7rem); }
+.story h2 { margin-bottom: 1.2rem; font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.05; letter-spacing: -0.02em; }
+.lede { max-width: 50rem; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.35; }
+.small { margin-top: 1.2rem; }
+.scores + .lede { margin-top: 1.8rem; }
+.scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.2rem; margin-top: 2.2rem; }
+.scores article { padding: clamp(1.3rem, 2.5vw, 2.2rem); border-radius: 1.3rem; background: #fff; }
+.scores h3 { font-size: 1.15rem; }
+.big { display: flex; align-items: baseline; gap: 0.7rem; margin: 0.4rem 0 1rem; font-size: 1.2rem; font-weight: 600; }
+.big b { font-family: var(--display); font-weight: 850; font-size: clamp(4rem, 8vw, 7rem); line-height: 0.85; }
+.bar { display: flex; gap: 3px; height: 1.1rem; margin-bottom: 1.3rem; border-radius: 0.4rem; overflow: hidden; }
+.bar i { flex-basis: 0; }
+.scores table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.scores th, .scores td { padding: 0.5rem 0.4rem; text-align: right; border-top: 1px solid rgb(11 8 18 / 0.15); }
+.scores th:first-child { padding-left: 0; text-align: left; }
+.scores thead th { border: 0; font-weight: 600; }
+
+.finds { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.finds article { --gx: 50%; --gy: -40%; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 0.9rem; padding: clamp(1.4rem, 2.6vw, 2.2rem); border-radius: 1.3rem; background: var(--plum); color: var(--bone); }
+.finds article:nth-child(2) { background: var(--ink); }
+.finds article:nth-child(3) { background: #14304f; }
+.finds article:nth-child(4) { background: #7c1d1f; }
+.finds article::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(22rem circle at var(--gx) var(--gy), rgb(255 188 66 / 0.3), transparent 65%); transition: opacity 0.3s; }
+.finds article:hover::before { opacity: 1; }
+.finds h3 { margin-bottom: 0.4rem; font-family: var(--display); font-weight: 780; font-size: clamp(1.4rem, 2.2vw, 1.95rem); line-height: 1.08; }
+.truth { display: flex; gap: 0.7rem; margin-top: auto; padding-top: 0.6rem; line-height: 1.45; }
+.truth svg { flex: none; width: 1.6rem; height: 1.6rem; padding: 0.25rem; border-radius: 0.4rem; background: var(--orange); color: var(--ink); stroke-width: 4; }
+
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 0.5rem 4rem; }
+.split p { max-width: 44rem; font-size: 1.12rem; }
+.split .lede { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.split p + p { margin-top: 1rem; }
+.tools { font-weight: 600; }
+.how li { padding: 1.1rem 0; border-top: 2px solid var(--ink); font-size: 1.12rem; line-height: 1.5; }
+.how li:last-child { border-bottom: 2px solid var(--ink); }
+.how b { display: block; font-size: 1.25rem; }
+@media (max-width: 60rem) { .headGrid, .finds, .split { grid-template-columns: minmax(0, 1fr); } }

@@ -7,6 +7,7 @@ import PlaybookTeaser from "@/components/sections/PlaybookTeaser";
 import Automate from "@/components/sections/Automate";
 import LoadTest from "@/components/sections/LoadTest";
 import Evaluate from "@/components/sections/Evaluate";
+import AiProjects from "@/components/sections/AiProjects";
 import Work from "@/components/sections/Work";
 import Solved from "@/components/sections/Solved";
 import Tools from "@/components/sections/Tools";
@@ -30,6 +31,7 @@ export default function Home() {
         <LoadTest />
         <Seam stops={["var(--plum)", "var(--crimson)"]} />
         <Evaluate />
+        <AiProjects />
         <Seam stops={["var(--crimson)", "var(--orange)"]} />
         <Work />
         <Solved />

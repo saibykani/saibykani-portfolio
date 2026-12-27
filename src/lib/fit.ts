@@ -24,13 +24,13 @@ const TERMS: [name: string, pattern: RegExp, proof?: string][] = [
   ["Agile and Scrum", /\bagile\b|\bscrum\b/i, "How my team works"],
   ["Payments and fintech", /\bpayments?\b|\bfin ?tech\b|\bupi\b|\bbanking\b|iso[- ]?8583/i, "Gateway, acquiring, UPI and settlement since 2023"],
   ["KYC", /\be?kyc\b/i, "Video KYC onboarding project"],
-  ["AI fundamentals", /\bai\b|\bllms?\b|generative|prompt|machine learning|\bml\b/i, "IBM and Google certificates, 2026"],
+  ["AI and LLM testing", /\bai\b|\bllms?\b|generative|prompt|machine learning|\bml\b/i, "Java suite that tests a payments chatbot"],
   ["Playwright", /\bplaywright\b/i], ["Cypress", /\bcypress\b/i], ["Appium", /\bappium\b|mobile (app )?(test|automation)/i],
   ["Python", /\bpython\b/i], ["JavaScript", /\bjavascript\b/i], ["TypeScript", /\btypescript\b/i], ["C#", /\bc#|\.net\b/i],
   ["LoadRunner", /\bload ?runner\b/i], ["k6", /\bk6\b/i], ["Gatling", /\bgatling\b/i], ["Locust", /\blocust\b/i],
   ["Kubernetes", /\bkubernetes\b|\bk8s\b/i], ["AWS", /\baws\b/i], ["Google Cloud", /\bgcp\b|google cloud/i], ["Kafka", /\bkafka\b/i],
   ["GraphQL", /\bgraphql\b/i], ["SoapUI", /\bsoap ?ui\b/i], ["JUnit", /\bjunit\b/i], ["Karate", /\bkarate\b/i], ["Dynatrace", /\bdynatrace\b/i],
-  ["RAG evaluation", /\brag\b/i], ["LangChain", /\blang ?chain\b/i], ["Security testing", /security test|penetration test/i],
+  ["RAG", /\brag\b/i], ["LangChain", /\blang ?chain\b/i], ["Security testing", /security test|penetration test/i],
 ];
 
 export interface Fit {

@@ -131,7 +131,7 @@ export default function Evaluate() {
           <p data-reveal>
             I’m bringing payment-testing habits to AI: known inputs, strict checks, and no release on a hunch. A model that is confidently wrong about money is a defect like any other.
           </p>
-          <a data-reveal className="btn ghost" href="#certifications">See my AI certifications</a>
+          <a data-reveal className="btn ghost" href="/work/ai-evals">See me do it for real</a>
         </div>
       </div>
     </section>

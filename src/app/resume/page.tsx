@@ -98,6 +98,14 @@ export default function ResumePage() {
               </div>
             </section>
             <section>
+              <h2>AI projects</h2>
+              <dl className={s.skills}>
+                <div><dt>Payment chatbot evals</dt><dd>Java and TestNG suite that asks an AI chatbot 24 payment questions, three times each, and checks for leaks, false claims and wrong amounts.</dd></div>
+                <div><dt>TouQA AI</dt><dd>AI helper for testers that writes test cases and drafts bug reports for Spira and Jira, with human approval before anything is sent.</dd></div>
+                <div><dt>SaigeAI</dt><dd>Job-search assistant that blocks any claim it can’t trace to the user’s verified profile. Live at saige-ai.vercel.app.</dd></div>
+              </dl>
+            </section>
+            <section>
               <h2>Skills</h2>
               <dl className={s.skills}>
                 {skills.categories.map((c) => <div key={c.title}><dt>{c.title.replaceAll("&", "and")}</dt><dd>{c.skills.join(", ")}</dd></div>)}

@@ -211,7 +211,10 @@
         ],
         "testingStrategy": "Layered approach: API first, then UI, followed by backend verification.",
         "framework": "Page Object Model with Cucumber BDD",
-        "impact": "Reduced manual regression time by 70% and improved release confidence."
+        "impact": "Reduced manual regression time by 70% and improved release confidence.",
+        "challenges": [
+          "Automating the community CRM: I automated the CRM behind the residential community, alongside visitor approvals and maintenance payments."
+        ]
       }
     },
     {
@@ -325,7 +328,11 @@
         ],
         "testingStrategy": "Combine UI video flow tests with API contract validation.",
         "framework": "Hybrid Page Object Model with Cucumber BDD",
-        "impact": "Reduced onboarding time from days to minutes and ensured 99.5% verification accuracy."
+        "impact": "Reduced onboarding time from days to minutes and ensured 99.5% verification accuracy.",
+        "performanceTesting": "Ran performance tests with multiple agents and multiple customers in session at the same time.",
+        "challenges": [
+          "Two people on every call: A video KYC session needs an agent and a customer together. Testing it under load meant running many agents and many customers at once, not just adding more users."
+        ]
       }
     }
   ],
