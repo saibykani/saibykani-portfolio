@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, FileText, Pause, Play } from "lucide-react";
+import { ArrowDown, FileText } from "lucide-react";
 import { reducedMotion } from "@/lib/thermal";
 import Num from "@/components/Num";
 import data from "@/data/resumeData.json";
-import { setPaused } from "@/lib/motion";
 import type { Portrait } from "@/lib/particlePortrait";
 import s from "./Hero.module.css";
 
@@ -20,7 +19,6 @@ const FACTS: [string, string][] = [
 export default function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const portrait = useRef<Portrait | null>(null);
-  const [paused, setPausedState] = useState(false);
   const [state, setState] = useState<"loading" | "live" | "still" | "fallback">("loading");
 
   useEffect(() => {
@@ -85,12 +83,6 @@ export default function Hero() {
             <li key={label} style={{ "--i": i } as React.CSSProperties}><b><Num>{n}</Num></b>{label}</li>
           ))}
         </ul>
-
-        {state === "live" && (
-          <button type="button" className={s.pause} onClick={() => { setPaused(!paused); setPausedState(!paused); }}>
-            {paused ? <Play aria-hidden /> : <Pause aria-hidden />}{paused ? "Resume motion" : "Pause motion"}
-          </button>
-        )}
       </div>
     </section>
   );

@@ -62,7 +62,6 @@ void main(){
   o=vec4(iron(vHeat)*a,a);
 }`;
 
-import { isPaused, onMotionChange } from "./motion";
 
 export interface Portrait {
   destroy(): void;
@@ -171,9 +170,9 @@ export async function createPortrait(
 
   let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
   let shownStay = 1;
-  let photo = opts.still ? 1 : 0;
+  const photo = 1; // the real photo is never covered; particles only show as it scrolls away
   let shock = 9; // seconds since the last click
-  let form = opts.still ? 1 : 0;
+  const form = 1;
   let time = 0;
   let raf = 0;
   let last = 0;
@@ -234,11 +233,7 @@ export async function createPortrait(
     last = now;
     const s = Math.min(dt, 50) / 1000;
     time += s;
-    // Real elapsed time, so a busy computer skips ahead instead of dragging the intro out
-    const real = Math.min(dt, 400) / 1000;
-    form = Math.min(1, form + real / 1.25);
     shock += s;
-    if (form > 0.55) photo = Math.min(1, photo + real / 0.6);
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, s * 9);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, s * 9);
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, s * 4);
@@ -262,7 +257,7 @@ export async function createPortrait(
     }
   };
 
-  const running = () => !dead && onScreen && !document.hidden && !opts.still && !isPaused();
+  const running = () => !dead && onScreen && !document.hidden && !opts.still;
   const sync = () => {
     cancelAnimationFrame(raf);
     raf = 0;
@@ -319,7 +314,6 @@ export async function createPortrait(
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerdown", onClick, { passive: true });
-  const offMotion = onMotionChange(sync);
   onScroll();
   draw();
   opts.onReady();
@@ -331,7 +325,6 @@ export async function createPortrait(
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      offMotion();
       canvas.removeEventListener("webglcontextlost", onLost);
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("scroll", onScroll);

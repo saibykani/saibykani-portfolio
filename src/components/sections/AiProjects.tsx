@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
+import AiWall from "./AiWall";
 import Heading from "@/components/Heading";
 import { evalReports } from "@/lib/evals";
 import s from "./AiProjects.module.css";
@@ -27,25 +27,8 @@ export default function AiProjects() {
             )}
           </a>
 
-          <article className={`${s.card} ${s.touqa}`} data-glow data-reveal>
-            <div className={s.flow} data-live="off" aria-hidden="true">
-              <span>Notes</span><i /><span>AI draft</span><i /><b><Check /></b><i /><span>Jira</span>
-            </div>
-            <h3>TouQA AI</h3>
-            <p>An AI helper for testers. It reads requirements from Spira, writes test cases and drafts bug reports. Vague steps get flagged, and nothing is sent until a person approves it.</p>
-            <a href="https://github.com/saibykani/TouQA-AI" target="_blank" rel="noreferrer">Read the code <ArrowUpRight size={18} aria-hidden /></a>
-          </article>
-
-          <article className={`${s.card} ${s.saige}`} data-glow data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-            <div className={s.shot}><Image src="/saige-dashboard.jpg" alt="SaigeAI dashboard with sample data" width={1280} height={800} sizes="(max-width: 60rem) 85vw, 36rem" /></div>
-            <h3>SaigeAI</h3>
-            <p>A job-search assistant that may only use facts from your verified profile. If it can’t trace a claim, the claim is blocked.</p>
-            <p className={s.links}>
-              <a href="https://saige-ai.vercel.app" target="_blank" rel="noreferrer">Open the app <ArrowUpRight size={18} aria-hidden /></a>
-              <a href="https://github.com/saibykani/SaigeAI" target="_blank" rel="noreferrer">Read the code <ArrowUpRight size={18} aria-hidden /></a>
-            </p>
-          </article>
         </div>
+        <AiWall />
       </div>
     </section>
   );

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Num from "@/components/Num";
 import Heading from "@/components/Heading";
-import { isPaused, onMotionChange } from "@/lib/motion";
 import { reducedMotion } from "@/lib/thermal";
 import SolvedArt from "./SolvedArt";
 import s from "./Solved.module.css";
@@ -27,7 +26,7 @@ export default function Solved() {
 
   useEffect(() => {
     let visible = false;
-    const sync = () => setRun(visible && !reducedMotion() && !isPaused());
+    const sync = () => setRun(visible && !reducedMotion());
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       sync();
@@ -36,11 +35,9 @@ export default function Solved() {
     // Drawings stop completely once the deck leaves the screen
     const edge = new IntersectionObserver(([e]) => setNear(e.isIntersecting));
     edge.observe(root.current!);
-    const off = onMotionChange(sync);
     return () => {
       io.disconnect();
       edge.disconnect();
-      off();
     };
   }, []);
 

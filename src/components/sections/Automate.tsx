@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Check, Lock, X } from "lucide-react";
 import Heading from "@/components/Heading";
-import { isPaused, onMotionChange } from "@/lib/motion";
 import { reducedMotion, seeded } from "@/lib/thermal";
 import s from "./Automate.module.css";
 
@@ -120,19 +119,13 @@ export default function Automate() {
   const [still, setStill] = useState(false);
 
   useEffect(() => {
-    const sync = () => {
-      const stop = reducedMotion() || isPaused();
-      setStill(stop);
-      if (stop) setStep(DONE);
-    };
-    sync();
+    if (reducedMotion()) {
+      setStill(true);
+      setStep(DONE);
+    }
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "120px 0px" });
     io.observe(root.current!);
-    const off = onMotionChange(sync);
-    return () => {
-      io.disconnect();
-      off();
-    };
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {

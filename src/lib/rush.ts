@@ -1,3 +1,4 @@
+import { BINS } from "./terrain";
 import { thermal } from "./thermal";
 
 /**
@@ -14,19 +15,30 @@ const GAP = 12;
 
 interface Dot { x: number; y: number; vx: number; vy: number; gate: number; age: number; joined: number; paid: boolean; j: number; row: number }
 
+/** What the crowd looks like right now, for the landscape and the counters. */
+export interface Sample {
+  waits: Float32Array;
+  waiting: number;
+  paidPerSecond: number;
+  servers: number;
+}
+const SLOWEST = 5; // seconds at the right-hand edge of the landscape
+
 export interface Rush {
   start(scene: number): void;
-  play(on: boolean): void;
+  play(on: boolean, visible?: boolean): void;
   destroy(): void;
 }
 
-export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) => void; progress: (scene: number, p: number) => void; scene: (i: number) => void }): Rush {
+export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) => void; progress: (scene: number, p: number) => void; scene: (i: number) => void; sample: (s: Sample) => void }): Rush {
   const ctx = canvas.getContext("2d", { alpha: false })!;
   const small = window.innerWidth < 760;
   // Glows are drawn once and stamped, which is far cheaper than blurring every dot
   const sprites = Array.from({ length: 13 }, (_, i) => glow(i === 12 ? "rgb(110,231,183)" : thermal(0.42 + i * 0.05)));
   let W = 1, H = 1, raf = 0, last = 0, scene = 0, t = 0, owed = 0, wait = BASE, shownAt = 0;
   let served = 0;
+  let paidLog: { at: number; wait: number }[] = [];
+  let clock = 0, sampledAt = 0, showing = true;
   let dots: Dot[] = [];
   let queues: Dot[][] = [];
   let ready: number[] = [];
@@ -51,6 +63,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   const step = (dt: number) => {
     const s = SCENES[scene];
     t += dt;
+    clock += dt;
     owed += s.arrivals * dt;
     while (owed >= 1) {
       owed--;
@@ -73,7 +86,9 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
         ready[g] = 1 / s.rate;
         flash[g] = 1;
         // Time beyond the walk across the screen is time spent queueing
-        wait += (BASE + Math.max(0, first.age - 1.15) - wait) * 0.08;
+        const took = BASE + Math.max(0, first.age - 1.15);
+        wait += (took - wait) * 0.08;
+        paidLog.push({ at: clock, wait: took });
       }
       // Each customer keeps their row, so the crowd shuffles forward instead of jittering
       const ahead = new Array(rows).fill(0);
@@ -130,6 +145,21 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
     on.progress(scene, Math.min(1, t / SCENES[scene].seconds));
   };
 
+  const sample = () => {
+    if (clock - sampledAt < 0.2) return;
+    sampledAt = clock;
+    paidLog = paidLog.filter((p) => clock - p.at < 1);
+    const waits = new Float32Array(BINS);
+    // Each payment adds a soft bump at the time it took
+    for (const p of paidLog) {
+      const c = (Math.min(SLOWEST, p.wait + ((p.at * 997) % 1) * 0.25) / SLOWEST) * (BINS - 9) + 4;
+      for (let i = Math.max(0, Math.floor(c - 6)); i < Math.min(BINS, c + 7); i++) waits[i] += Math.exp(-((i - c) ** 2) / 5);
+    }
+    const top = Math.max(9, ...waits);
+    for (let i = 0; i < BINS; i++) waits[i] = (waits[i] / top) * Math.min(1, 0.35 + paidLog.length / 60);
+    on.sample({ waits, waiting: queues.reduce((n, q) => n + q.filter((d) => d.age > 1.3).length, 0), paidPerSecond: paidLog.length, servers: SCENES[scene].gates });
+  };
+
   const enter = (i: number) => {
     scene = i;
     t = 0;
@@ -157,8 +187,9 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
       }
     }
     step(dt);
-    draw(false);
+    if (showing) draw(false);
     report(now);
+    sample();
     if (t >= SCENES[scene].seconds) enter((scene + 1) % SCENES.length);
   };
 
@@ -175,7 +206,10 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   };
 
   const run = (seconds: number) => {
-    for (let i = 0; i < seconds * 40; i++) step(1 / 40);
+    for (let i = 0; i < seconds * 40; i++) {
+      step(1 / 40);
+      sample();
+    }
   };
 
   size();
@@ -187,6 +221,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
     start(i) {
       dots = [];
       queues = [];
+      paidLog = [];
       wait = BASE;
       owed = 0;
       if (i === 2) {
@@ -203,7 +238,8 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
         on.progress(i, 1);
       }
     },
-    play(go) {
+    play(go, visible = true) {
+      showing = visible;
       cancelAnimationFrame(raf);
       raf = 0;
       last = 0;

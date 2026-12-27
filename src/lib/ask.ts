@@ -14,7 +14,7 @@ export const JUMPS: { label: string; href: string; nav?: boolean }[] = [
   { label: "AI projects", href: "/#ai-projects" },
   { label: "Case study: Testing a payments chatbot", href: "/work/ai-evals" },
   { label: "Work", href: "/#work", nav: true },
-  { label: "Playbook", href: "/playbook", nav: true },
+  { label: "Self-test", href: "/#self-test", nav: true },
   { label: "Problems I’ve solved", href: "/#solved" },
   { label: "Experience", href: "/#experience", nav: true },
   { label: "Certifications", href: "/#certifications" },
@@ -87,9 +87,14 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
     reply: { title: "Problems I’ve solved", body: ["A memory leak at three times peak, flaky tests, late messages, and a two-day test run cut to three hours."], links: [{ label: "Watch the slides", href: "/#solved" }] },
   },
   {
+    weight: 5,
+    keys: ["saige", "saigeai", "saige ai", "touqa", "leadex", "vault", "fit", "prep", "ai project", "ai app"],
+    reply: { title: "AI apps", body: ["SaigeAI, Saige-Prep, TouQA AI, Saige Fit, Saige Vault and Leadex AI."], links: [{ label: "See them all", href: "/#ai-projects" }] },
+  },
+  {
     weight: 4,
-    keys: ["playbook", "checklist", "guide", "test idea", "test case"],
-    reply: { title: "Payment testing playbook", body: ["Checks for UPI, cards, refunds, settlement, load and AI that you can filter and copy."], links: [{ label: "Open the playbook", href: "/playbook" }] },
+    keys: ["self test", "test this", "site", "website", "page"],
+    reply: { title: "This page tests itself", body: ["Run 12 real checks on this website, then plant a bug and see if it gets caught."], links: [{ label: "Run the self-test", href: "/#self-test" }] },
   },
   {
     weight: 5,

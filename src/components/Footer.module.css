@@ -1,6 +1,6 @@
 .footer { background: var(--ink); color: var(--bone); }
 .grid { display: grid; grid-template-columns: 1.6fr 1.5fr 1fr 1fr; gap: 2rem; padding-block: clamp(2.5rem, 5vw, 4.5rem) 2.5rem; border-top: 1px solid rgb(255 243 208 / 0.16); }
-.name { font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.1; }
+.name { font-family: var(--display); font-weight: 640; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.1; }
 .name span { display: block; margin-top: 0.6rem; font: 400 1rem/1.4 var(--body); }
 .grid nav { display: flex; flex-direction: column; align-items: flex-start; }
 .grid b { margin-bottom: 0.4rem; color: var(--amber); }

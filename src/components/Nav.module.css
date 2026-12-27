@@ -4,8 +4,8 @@
   height: 3.4rem; padding: 0 0.45rem 0 1.2rem; border-radius: 0.9rem; background: var(--ink); color: var(--bone);
   box-shadow: 0 0 0 1px rgb(255 243 208 / 0.14), 0 0.6rem 2rem rgb(11 8 18 / 0.35);
 }
-.logo { font-family: var(--display); font-stretch: 90%; font-weight: 500; font-size: 1.1rem; text-decoration: none; margin-right: 0.8rem; }
-.logo b { font-weight: 850; font-stretch: 120%; }
+.logo { font-family: var(--display); font-weight: 400; font-size: 1.1rem; text-decoration: none; margin-right: 0.8rem; }
+.logo b { font-weight: 640; font-stretch: 104%; }
 .links { display: flex; }
 .links a { padding: 0.5rem 0.7rem; font-size: 0.95rem; text-decoration: none; border-radius: 0.5rem; opacity: 0.78; transition: opacity 0.2s, background-color 0.2s; }
 .links a:hover { opacity: 1; background: rgb(255 243 208 / 0.1); }

@@ -3,7 +3,7 @@
 .card { --gx: 50%; --gy: -30%; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 17rem; padding: clamp(1.3rem, 2.2vw, 2rem); border-radius: 1.3rem; text-decoration: none; background: var(--tone); }
 .card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(24rem circle at var(--gx) var(--gy), rgb(255 243 208 / 0.24), transparent 65%); transition: opacity 0.4s; }
 .card:hover::before { opacity: 1; }
-.card h3 { font-family: var(--display); font-weight: 780; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.05; letter-spacing: -0.015em; }
+.card h3 { font-family: var(--display); font-weight: 640; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.05; letter-spacing: -0.015em; }
 .card p { max-width: 24rem; margin-top: 0.6rem; line-height: 1.45; }
 .go { position: absolute; right: 1.5rem; top: 1.5rem; width: 1.7rem; height: 1.7rem; transition: transform 0.4s var(--ease); }
 .card:hover .go { transform: translate(0.25rem, -0.25rem); }

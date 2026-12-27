@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Heading from "@/components/Heading";
-import { isPaused, onMotionChange } from "@/lib/motion";
 import { reducedMotion } from "@/lib/thermal";
 import s from "./Tools.module.css";
 
@@ -35,7 +34,7 @@ export default function Tools() {
     const paint = () => {
       drum.current!.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${angle.toFixed(2)}deg)`;
     };
-    const quiet = () => reducedMotion() || isPaused();
+    const quiet = reducedMotion;
     const loop = (now: number) => {
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
       last = now;
@@ -95,12 +94,10 @@ export default function Tools() {
     window.addEventListener("pointercancel", up);
     el.addEventListener("pointerenter", over);
     el.addEventListener("pointerleave", over);
-    const off = onMotionChange(go);
     paint();
     return () => {
       stop();
       io.disconnect();
-      off();
       el.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);

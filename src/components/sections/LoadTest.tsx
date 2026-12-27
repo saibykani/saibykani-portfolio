@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Heading from "@/components/Heading";
-import { isPaused, onMotionChange } from "@/lib/motion";
 import { createRush, type Rush } from "@/lib/rush";
+import { createTerrain } from "@/lib/terrain";
 import { reducedMotion } from "@/lib/thermal";
 import { useNear } from "@/lib/useNear";
 import s from "./LoadTest.module.css";
@@ -16,6 +16,8 @@ const ACTS = [
 
 export default function LoadTest() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const land = useRef<HTMLCanvasElement>(null);
+  const counters = useRef<HTMLDListElement>(null);
   const rush = useRef<Rush | null>(null);
   const clock = useRef<HTMLElement>(null);
   const list = useRef<HTMLOListElement>(null);
@@ -27,9 +29,15 @@ export default function LoadTest() {
   useEffect(() => {
     if (!near) return;
     let visible = false;
-    const still = () => reducedMotion() || isPaused();
+    let landVisible = false;
+    const terrain = createTerrain(land.current!);
     const r = createRush(canvas.current!, {
       scene: setAct,
+      sample: (now) => {
+        terrain.push(now.waits);
+        const dd = counters.current?.querySelectorAll("dd");
+        if (dd) [now.waiting, now.paidPerSecond, now.servers].forEach((n, i) => (dd[i].textContent = String(n)));
+      },
       // These change several times a second, so they skip React
       wait: (v) => {
         if (!clock.current) return;
@@ -41,19 +49,26 @@ export default function LoadTest() {
     });
     rush.current = r;
     if (reducedMotion()) r.start(1);
-    const sync = () => r.play(visible && !document.hidden && !still());
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
+    const sync = () => {
+      const go = !document.hidden && !reducedMotion();
+      r.play(go && (visible || landVisible), visible);
+      terrain.play(go && landVisible);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === canvas.current) visible = e.isIntersecting;
+        else landVisible = e.isIntersecting;
+      }
       sync();
-    }, { threshold: 0.15 });
+    });
     io.observe(canvas.current!);
-    const off = onMotionChange(sync);
+    io.observe(land.current!);
     document.addEventListener("visibilitychange", sync);
     return () => {
       io.disconnect();
-      off();
       document.removeEventListener("visibilitychange", sync);
       r.destroy();
+      terrain.destroy();
     };
   }, [near]);
 
@@ -84,6 +99,22 @@ export default function LoadTest() {
             </li>
           ))}
         </ol>
+      </div>
+
+      <div className={s.land}>
+        <canvas ref={land} role="img" aria-label="The same rush drawn as a mountain range. The ridges slide towards slow when the queue builds and return to fast after the fix." />
+        <div className={`wrap ${s.landOver}`}>
+          <h3>The same rush, as a landscape</h3>
+          <dl ref={counters} aria-hidden="true">
+            <div><dt>waiting</dt><dd>0</dd></div>
+            <div><dt>paid each second</dt><dd>0</dd></div>
+            <div><dt>servers open</dt><dd>3</dd></div>
+          </dl>
+          <p className={s.axis} aria-hidden="true"><span>Fast payments</span><span>Slow payments</span></p>
+        </div>
+      </div>
+
+      <div className="wrap">
         <p className={s.real} data-reveal>
           For real, I do this with <b>Apache JMeter</b> spread across several machines, sending UPI and card payments at <b>two to three times peak</b>. Then I read <b>Grafana</b> and the logs to find what gave way: a locked database, a memory leak, a service running late.
         </p>

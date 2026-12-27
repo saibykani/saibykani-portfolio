@@ -41,7 +41,7 @@ export default function Reveals() {
 
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const sparks = (e: MouseEvent) => {
-      if (calm || document.documentElement.hasAttribute("data-paused") || !(e.target as Element).closest?.(".btn") || !e.clientX) return;
+      if (calm || !(e.target as Element).closest?.(".btn") || !e.clientX) return;
       for (let i = 0; i < 14; i++) {
         const dot = document.createElement("i");
         dot.className = "spark";

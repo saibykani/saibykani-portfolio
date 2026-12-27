@@ -8,5 +8,5 @@
 .stage:active { cursor: grabbing; }
 .drum { position: relative; z-index: 1; width: var(--w); height: calc(var(--w) * 1.22); transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)); }
 .drum li { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1.4rem; border-radius: 1.2rem; line-height: 1.4; font-size: clamp(1.02rem, 1.35vw, 1.3rem); transform: rotateY(var(--a)) translateZ(var(--r)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.drum b { font-family: var(--display); font-weight: 820; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1.02; letter-spacing: -0.02em; }
+.drum b { font-family: var(--display); font-weight: 640; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1.02; letter-spacing: -0.02em; }
 .floor { position: absolute; left: 50%; bottom: 0; width: min(86vw, 70rem); height: 5rem; margin-left: calc(min(86vw, 70rem) / -2); background: radial-gradient(50% 50% at 50% 50%, rgb(124 29 31 / 0.55), transparent 72%); }

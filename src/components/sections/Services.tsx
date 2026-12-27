@@ -39,7 +39,7 @@ export default function Services() {
             <div className={s.wire} data-live="off" aria-hidden="true"><b /><u /><u /><u /><b /></div>
           </a>
 
-          <a className={`${s.card} ${s.data}`} href="/playbook#settlement" data-glow data-reveal style={v({ "--i": 1 })}>
+          <a className={`${s.card} ${s.data}`} href="#solved" data-glow data-reveal style={v({ "--i": 1 })}>
             <div className={s.copy}><h3>Money and data</h3><p>Every rupee matched across the screen, the API and the ledger.</p></div>
             <div className={s.coins} data-live="off" aria-hidden="true">{[0, 1, 2, 3, 4].map((k) => <span key={k} style={v({ "--k": k })}>₹</span>)}</div>
           </a>

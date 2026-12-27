@@ -3,7 +3,7 @@ import Reveals from "@/components/Reveals";
 import Seam from "@/components/Seam";
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
-import PlaybookTeaser from "@/components/sections/PlaybookTeaser";
+import SelfTest from "@/components/sections/SelfTest";
 import Automate from "@/components/sections/Automate";
 import LoadTest from "@/components/sections/LoadTest";
 import Evaluate from "@/components/sections/Evaluate";
@@ -41,7 +41,7 @@ export default function Home() {
         <Seam stops={["var(--amber)", "var(--pale)"]} />
         <Certifications />
         <FitCheck />
-        <PlaybookTeaser />
+        <SelfTest />
         <Seam tall stops={["var(--pale)", "var(--amber)", "var(--orange)", "var(--crimson)", "var(--plum)", "var(--ink)"]} />
         <BugHunt />
         <Contact />

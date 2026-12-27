@@ -72,7 +72,7 @@
 
 .float { position: absolute; display: grid; gap: 0.15em; min-width: 14.5em; padding: 1.1em 1.3em 1.2em; border-radius: 1.3em; color: var(--ink); background: var(--bone); box-shadow: 0 1.6em 3em rgb(11 8 18 / 0.45); opacity: 0; transition: opacity 0.35s, transform 0.9s var(--ease); }
 .float small { font-size: 0.95em; font-weight: 600; }
-.float b { font-family: var(--display); font-weight: 850; font-size: 1.75em; line-height: 1.1; }
+.float b { font-family: var(--display); font-weight: 640; font-size: 1.75em; line-height: 1.1; }
 .float span { display: flex; align-items: center; gap: 0.45em; margin-top: 0.3em; white-space: nowrap; }
 .float svg { flex: none; width: 1.3em; height: 1.3em; padding: 0.22em; border-radius: 50%; background: #138a5e; color: #fff; stroke-width: 4; }
 .api { right: 74%; top: 40%; transform: translate3d(8em, 1em, 0) scale(0.7); }
