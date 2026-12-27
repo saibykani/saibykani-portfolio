@@ -2,6 +2,8 @@ import Nav from "@/components/Nav";
 import Reveals from "@/components/Reveals";
 import Seam from "@/components/Seam";
 import Hero from "@/components/sections/Hero";
+import Services from "@/components/sections/Services";
+import PlaybookTeaser from "@/components/sections/PlaybookTeaser";
 import Automate from "@/components/sections/Automate";
 import LoadTest from "@/components/sections/LoadTest";
 import Evaluate from "@/components/sections/Evaluate";
@@ -20,21 +22,23 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Seam from="var(--ink)" to="var(--indigo)" seed={1} />
+        <Services />
+        <Seam stops={["var(--ink)", "var(--indigo)"]} />
         <Automate />
-        <Seam from="var(--indigo)" to="var(--plum)" seed={2} />
+        <Seam stops={["var(--indigo)", "var(--plum)"]} />
         <LoadTest />
-        <Seam from="var(--plum)" to="var(--crimson)" seed={3} />
+        <Seam stops={["var(--plum)", "var(--crimson)"]} />
         <Evaluate />
-        <Seam from="var(--crimson)" to="var(--orange)" seed={4} />
+        <Seam stops={["var(--crimson)", "var(--orange)"]} />
         <Work />
         <Solved />
-        <Seam from="var(--orange)" to="var(--amber)" seed={5} />
+        <Seam stops={["var(--orange)", "var(--amber)"]} />
         <Experience />
-        <Seam from="var(--amber)" to="var(--pale)" seed={6} />
+        <Seam stops={["var(--amber)", "var(--pale)"]} />
         <Certifications />
         <FitCheck />
-        <Seam from="var(--pale)" to="var(--ink)" seed={7} />
+        <PlaybookTeaser />
+        <Seam tall stops={["var(--pale)", "var(--amber) 18%", "var(--orange) 38%", "var(--crimson) 58%", "var(--plum) 76%", "var(--ink)"]} />
         <BugHunt />
         <Contact />
       </main>

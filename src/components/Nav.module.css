@@ -7,7 +7,7 @@
 .logo { font-family: var(--display); font-stretch: 90%; font-weight: 500; font-size: 1.1rem; text-decoration: none; margin-right: 0.8rem; }
 .logo b { font-weight: 850; font-stretch: 120%; }
 .links { display: flex; }
-.links a { padding: 0.5rem 0.75rem; font-size: 0.95rem; text-decoration: none; border-radius: 0.5rem; opacity: 0.78; transition: opacity 0.2s, background-color 0.2s; }
+.links a { padding: 0.5rem 0.7rem; font-size: 0.95rem; text-decoration: none; border-radius: 0.5rem; opacity: 0.78; transition: opacity 0.2s, background-color 0.2s; }
 .links a:hover { opacity: 1; background: rgb(255 243 208 / 0.1); }
 .links a[aria-current] { opacity: 1; color: var(--amber); }
 .ask { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; padding: 0 1rem; margin-left: 0.4rem; border-radius: 0.6rem; background: var(--bone); color: var(--ink); font-weight: 650; font-size: 0.95rem; transition: background-color 0.2s; }
@@ -40,7 +40,7 @@
 .reply a { display: inline-block; margin: 0.8rem 1rem 0 0; color: var(--amber); font-weight: 600; }
 .none { padding: 1rem 0.8rem; }
 
-@media (max-width: 60rem) {
+@media (max-width: 64rem) {
   .header { justify-content: stretch; }
   .bar { width: 100%; justify-content: space-between; }
   .links, .askText { display: none; }

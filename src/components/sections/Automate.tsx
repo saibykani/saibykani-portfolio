@@ -126,7 +126,7 @@ export default function Automate() {
       if (stop) setStep(DONE);
     };
     sync();
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "120px 0px" });
     io.observe(root.current!);
     const off = onMotionChange(sync);
     return () => {

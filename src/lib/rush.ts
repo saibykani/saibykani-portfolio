@@ -21,7 +21,8 @@ export interface Rush {
 }
 
 export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) => void; progress: (scene: number, p: number) => void; scene: (i: number) => void }): Rush {
-  const ctx = canvas.getContext("2d")!;
+  const ctx = canvas.getContext("2d", { alpha: false })!;
+  const small = window.innerWidth < 760;
   // Glows are drawn once and stamped, which is far cheaper than blurring every dot
   const sprites = Array.from({ length: 13 }, (_, i) => glow(i === 12 ? "rgb(110,231,183)" : thermal(0.42 + i * 0.05)));
   let W = 1, H = 1, raf = 0, last = 0, scene = 0, t = 0, owed = 0, wait = BASE, shownAt = 0;
@@ -94,7 +95,9 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
         d.y += Math.sin(d.age * 4 + d.j * 9) * 14 * dt;
       }
     }
-    dots = dots.filter((d) => d.x < W + 20);
+    let keep = 0;
+    for (const d of dots) if (d.x < W + 20) dots[keep++] = d;
+    dots.length = keep;
   };
 
   const draw = (fresh: boolean) => {
@@ -121,7 +124,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   };
 
   const report = (now: number) => {
-    if (now - shownAt < 160) return;
+    if (now - shownAt < 200) return;
     shownAt = now;
     on.wait(wait);
     on.progress(scene, Math.min(1, t / SCENES[scene].seconds));
@@ -134,10 +137,25 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
     on.scene(i);
   };
 
+  // Slow device: halve the frame rate and the pixels rather than stutter
+  let lite = false;
+  let slow = 0;
+  let drawnAt = 0;
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
-    const dt = last ? Math.min(0.04, (now - last) / 1000) : 0.016;
+    if (lite && now - drawnAt < 30) return;
+    drawnAt = now;
+    const gap = last ? now - last : 16;
+    const dt = Math.min(0.06, gap / 1000);
     last = now;
+    if (!lite) {
+      slow = gap > 26 ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 12) {
+        lite = true;
+        W = 0;
+        size();
+      }
+    }
     step(dt);
     draw(false);
     report(now);
@@ -147,7 +165,7 @@ export function createRush(canvas: HTMLCanvasElement, on: { wait: (s: number) =>
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || (w === W && h === H)) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = lite ? 0.75 : small ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     W = w;
     H = h;
     canvas.width = W * dpr;

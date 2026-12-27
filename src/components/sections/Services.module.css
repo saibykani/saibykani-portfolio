@@ -1,0 +1,74 @@
+.section { background: var(--ink); }
+.board { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(17rem, auto); gap: 1.1rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.card { --gx: 50%; --gy: -30%; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 17rem; padding: clamp(1.3rem, 2.2vw, 2rem); border-radius: 1.3rem; text-decoration: none; background: var(--tone); }
+.card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(24rem circle at var(--gx) var(--gy), rgb(255 243 208 / 0.24), transparent 65%); transition: opacity 0.4s; }
+.card:hover::before { opacity: 1; }
+.card h3 { font-family: var(--display); font-weight: 780; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.05; letter-spacing: -0.015em; }
+.card p { max-width: 24rem; margin-top: 0.6rem; line-height: 1.45; }
+.go { position: absolute; right: 1.5rem; top: 1.5rem; width: 1.7rem; height: 1.7rem; transition: transform 0.4s var(--ease); }
+.card:hover .go { transform: translate(0.25rem, -0.25rem); }
+
+.auto { --tone: linear-gradient(140deg, #2d1c7c, #4d1159); grid-column: span 3; grid-row: span 2; justify-content: flex-start; min-height: 30rem; }
+.perf { --tone: #1c0726; grid-column: span 3; min-height: 20rem; }
+.api { --tone: #14304f; grid-column: span 3; }
+.data { --tone: var(--amber); color: var(--ink); grid-column: span 3; }
+.ai { --tone: var(--crimson); grid-column: span 3; }
+.auto h3 { font-size: clamp(1.8rem, 3.4vw, 3rem); }
+
+/* page objects sliding into a run */
+.pages { position: absolute; inset: 42% 0 0; perspective: 60rem; }
+.sheet { position: absolute; left: calc(10% + var(--k) * 23%); top: calc(28% - var(--k) * 12%); width: 42%; aspect-ratio: 1 / 1.05; padding: 1.1rem; border-radius: 1rem; background: var(--bone); box-shadow: 0 1.4rem 3rem rgb(11 8 18 / 0.45); transform: rotateY(-24deg) rotateX(10deg); animation: lift 6s var(--ease) calc(var(--k) * 0.5s) infinite; }
+.sheet i { display: block; height: 0.8rem; margin-bottom: 0.7rem; border-radius: 0.3rem; background: linear-gradient(90deg, #c4265c, #f26a28); transform-origin: left; animation: type 6s var(--ease) calc(var(--k) * 0.5s + 0.3s) infinite; }
+.sheet i:nth-child(2) { width: 72%; background: #cfc4d8; animation-delay: calc(var(--k) * 0.5s + 0.5s); }
+.sheet i:nth-child(3) { width: 48%; background: #cfc4d8; animation-delay: calc(var(--k) * 0.5s + 0.7s); }
+.sheet span { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #138a5e; color: #fff; animation: stamp 6s var(--ease) calc(var(--k) * 0.5s + 1.3s) infinite; }
+.sheet svg { width: 1.4rem; stroke-width: 4; }
+@keyframes lift { 0% { translate: 0 3rem; opacity: 0; } 12%, 90% { translate: 0 0; opacity: 1; } 100% { translate: 0 -1rem; opacity: 0; } }
+@keyframes type { 0% { transform: scaleX(0); } 14%, 100% { transform: scaleX(1); } }
+@keyframes stamp { 0%, 8% { scale: 0; } 16%, 100% { scale: 1; } }
+
+/* rolling load */
+.perf .copy { margin-top: auto; }
+.waves { position: absolute; inset: 0 0 32%; z-index: -1; overflow: hidden; }
+.waves svg { width: 200%; max-width: none; height: 100%; }
+.waves path { animation: roll calc(9s + var(--k) * 4s) linear infinite; opacity: 0.9; fill: #701678; }
+.waves path:nth-child(2) { fill: #c4265c; translate: 0 34px; }
+.waves path:nth-child(3) { fill: #f26a28; translate: 0 74px; }
+.waves::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #1c0726 92%); }
+@keyframes roll { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+
+/* request and reply */
+.wire { display: flex; align-items: center; margin-top: auto; padding-top: 1.5rem; }
+.wire b { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 0.9rem; background: var(--bone); }
+.wire b:last-child { background: var(--pass); border-radius: 50%; }
+.wire { position: relative; justify-content: space-between; }
+.wire::before { content: ""; position: absolute; left: 4.2rem; right: 4.2rem; height: 3px; bottom: 1.6rem; border-radius: 3px; background: rgb(247 239 230 / 0.25); }
+.wire u { position: absolute; left: 3.4rem; right: 3.4rem; bottom: 1.25rem; height: 0.85rem; animation: send 2.7s linear infinite; }
+.wire u:nth-child(3) { animation-delay: -0.9s; }
+.wire u:nth-child(4) { animation-delay: -1.8s; }
+.wire u::before { content: ""; position: absolute; left: -0.4rem; width: 1.7rem; height: 0.85rem; border-radius: 0.3rem; background: var(--amber); }
+@keyframes send { from { transform: translateX(0); opacity: 0; } 10%, 85% { opacity: 1; } to { transform: translateX(calc(100% - 1rem)); opacity: 0; } }
+
+/* coins landing in line */
+.coins { display: flex; gap: 0.7rem; margin-top: auto; padding-top: 1.5rem; }
+.coins span { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--ink); color: var(--amber); font-size: 1.5rem; font-weight: 800; animation: flip 4.5s var(--ease) calc(var(--k) * 0.16s) infinite; }
+@keyframes flip { 0% { transform: rotateY(0) translateY(0); } 12% { transform: rotateY(180deg) translateY(-1.2rem); } 24%, 100% { transform: rotateY(360deg) translateY(0); } }
+
+/* a wrong answer corrected */
+.card .say { max-width: none; margin-top: auto; padding: 1rem 1.2rem; border-radius: 1rem 1rem 1rem 0.2rem; background: var(--bone); color: var(--ink); font-weight: 650; font-size: 1.12rem; }
+.say s { text-decoration: none; background: linear-gradient(var(--crimson), var(--crimson)) 0 55% / 100% 3px no-repeat; animation: strike 5s var(--ease) infinite; }
+.say ins { text-decoration: none; padding: 0.05em 0.35em; border-radius: 0.3rem; background: var(--amber); display: inline-block; animation: fixin 5s var(--ease) infinite; }
+@keyframes strike { 0%, 18% { background-size: 0 3px; } 30%, 100% { background-size: 100% 3px; } }
+@keyframes fixin { 0%, 30% { opacity: 0; transform: translateY(0.5rem); } 42%, 100% { opacity: 1; transform: none; } }
+
+@media (min-width: 60.01rem) {
+  .board { grid-template-rows: auto auto auto; }
+  .api { grid-column: 4 / span 3; }
+  .data { grid-column: 1 / span 3; }
+  .ai { grid-column: 4 / span 3; }
+}
+@media (max-width: 60rem) {
+  .board { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .card { grid-column: auto; grid-row: auto; }
+  .auto { min-height: 27rem; }
+}

@@ -7,7 +7,7 @@ import s from "./Nav.module.css";
 
 const LINKS = JUMPS.filter((j) => j.nav);
 
-export default function Nav() {
+export default function Nav({ path = "" }: { path?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
@@ -47,10 +47,10 @@ export default function Nav() {
   return (
     <header className={s.header}>
       <div className={s.bar}>
-        <a href="#top" className={s.logo}>Sai<b>Bykani</b></a>
+        <a href="/#top" className={s.logo}>Sai<b>Bykani</b></a>
         <nav aria-label="Main" className={s.links}>
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} aria-current={`#${active}` === l.href ? "true" : undefined}>{l.label}</a>
+            <a key={l.href} href={l.href} aria-current={(active ? `/#${active}` : path) === l.href ? "true" : undefined}>{l.label}</a>
           ))}
         </nav>
         <button type="button" onClick={open} className={s.ask}>

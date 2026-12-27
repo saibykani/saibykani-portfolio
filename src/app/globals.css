@@ -88,10 +88,13 @@ input[type="range"]::-moz-range-track { height: 0.6rem; border-radius: 1rem; bac
 input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.575rem; border-radius: 0.5rem; background: var(--bone); border: 4px solid var(--ink); box-shadow: 0 0 0 1.5px var(--bone); }
 input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-radius: 0.5rem; background: var(--bone); border: 4px solid var(--ink); box-shadow: 0 0 0 1.5px var(--bone); }
 
-/* ---------- Seams: one temperature dissolving into the next ---------- */
-.seam { display: block; width: 100%; height: auto; margin-bottom: -1px; position: relative; }
+/* ---------- Seams ---------- */
+.seam { height: clamp(5rem, 13vw, 13rem); margin-block: -1px; }
+.seam[data-tall] { height: clamp(16rem, 42vw, 40rem); }
 
 /* ---------- Motion ---------- */
+/* Off-screen scenes are not painted at all. Pausing alone still leaves the browser juggling their layers. */
+.js [data-live="off"] * { visibility: hidden; animation-play-state: paused !important; }
 [data-paused] [data-live] * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] { opacity: 0; transform: translateY(2.2rem); transition: opacity 0.8s var(--ease), transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
@@ -103,16 +106,14 @@ input[type="range"]::-moz-range-thumb { width: 1.3rem; height: 1.3rem; border-ra
     .js .stretch { font-stretch: 112%; transform: translateY(1.5rem); transition: transform 0.8s var(--ease), opacity 0.5s; }
     .js .stretch[data-in] { transform: none; }
   }
-  @supports (animation-timeline: view()) { @media (min-width: 60.01rem) {
-    .seam g { animation: dissolve linear both; animation-timeline: view(); }
-    .seam g:nth-child(2) { animation-range: entry 0% cover 30%; }
-    .seam g:nth-child(3) { animation-range: entry 40% cover 42%; }
-    .seam g:nth-child(4) { animation-range: cover 18% cover 55%; }
-    @keyframes dissolve { from { opacity: 0; } to { opacity: 1; } }
-  } }
 }
 @media print { html, body { background: #fff; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Page to page ---------- */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

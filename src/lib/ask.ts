@@ -1,4 +1,5 @@
 import data from "@/data/resumeData.json";
+import { SLUGS } from "./projects";
 
 export interface Answer {
   title: string;
@@ -6,17 +7,19 @@ export interface Answer {
   links?: { label: string; href: string }[];
 }
 
-export const JUMPS = [
-  { label: "Automation", href: "#automation", nav: true },
-  { label: "Performance", href: "#performance", nav: true },
-  { label: "AI testing", href: "#ai", nav: true },
-  { label: "Work", href: "#work", nav: true },
-  { label: "Problems I’ve solved", href: "#solved" },
-  { label: "Experience", href: "#experience", nav: true },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Check my fit for a job", href: "#fit" },
-  { label: "Bug Hunt game", href: "#game" },
-  { label: "Contact", href: "#contact", nav: true },
+export const JUMPS: { label: string; href: string; nav?: boolean }[] = [
+  { label: "Automation", href: "/#automation", nav: true },
+  { label: "Performance", href: "/#performance", nav: true },
+  { label: "AI testing", href: "/#ai", nav: true },
+  { label: "Work", href: "/#work", nav: true },
+  { label: "Playbook", href: "/playbook", nav: true },
+  { label: "Problems I’ve solved", href: "/#solved" },
+  { label: "Experience", href: "/#experience", nav: true },
+  { label: "Certifications", href: "/#certifications" },
+  { label: "Check my fit for a job", href: "/#fit" },
+  { label: "Bug Hunt game", href: "/#game" },
+  { label: "Contact", href: "/#contact", nav: true },
+  ...data.projects.map((p) => ({ label: `Case study: ${p.title}`, href: `/work/${SLUGS[p.id]}` })),
   { label: "Résumé", href: "/resume" },
 ];
 
@@ -34,12 +37,12 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
   ...projects.map((p) => ({
     weight: 4,
     keys: { psp: ["gateway", "psp", "payment gateway"], rwa: ["rwa", "resident", "community", "welfare"], ppms: ["ngo", "donor", "ppms"], vcip: ["kyc", "video", "vcip", "banking", "bank"] }[p.id] ?? [],
-    reply: { title: p.title, body: [p.summary], links: [{ label: "See the project", href: "#work" }] },
+    reply: { title: p.title, body: [p.summary], links: [{ label: "Read the case study", href: `/work/${SLUGS[p.id]}` }] },
   })),
   {
     weight: 3,
     keys: ["performance", "jmeter", "load", "stress", "spike", "endurance", "grafana", "scalability"],
-    reply: { title: "Performance testing", body: [cat(2).skills.join(", "), ...job.contributions["Performance Engineering"].slice(0, 2)], links: [{ label: "Watch the load test", href: "#performance" }] },
+    reply: { title: "Performance testing", body: [cat(2).skills.join(", "), ...job.contributions["Performance Engineering"].slice(0, 2)], links: [{ label: "Watch the load test", href: "/#performance" }] },
   },
   {
     weight: 3,
@@ -49,7 +52,7 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
   {
     weight: 3,
     keys: ["automation", "automate", "selenium", "java", "cucumber", "bdd", "testng", "maven", "ui"],
-    reply: { title: "Test automation", body: [cat(0).skills.join(", "), job.contributions["UI Automation & Testing"][1]], links: [{ label: "See automation", href: "#automation" }] },
+    reply: { title: "Test automation", body: [cat(0).skills.join(", "), job.contributions["UI Automation & Testing"][1]], links: [{ label: "See automation", href: "/#automation" }] },
   },
   {
     weight: 3,
@@ -64,22 +67,27 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
   {
     weight: 3,
     keys: ["upi", "payment", "card", "settlement", "acquiring", "fintech"],
-    reply: { title: "Payments", body: [job.domain], links: [{ label: "Follow a payment", href: "#automation" }] },
+    reply: { title: "Payments", body: [job.domain], links: [{ label: "Follow a payment", href: "/#automation" }] },
   },
   {
     weight: 4,
     keys: ["cert", "certificate", "certification", "certified", "ibm", "google", "course", "ai", "artificial intelligence", "llm"],
-    reply: { title: "AI certifications", body: certifications.map((c) => `${c.name}, ${c.issuer}, ${c.issued}`), links: [{ label: "Try the AI testing demo", href: "#ai" }, ...certifications.map((c) => ({ label: `Verify ${c.issuer}`, href: c.url }))] },
+    reply: { title: "AI certifications", body: certifications.map((c) => `${c.name}, ${c.issuer}, ${c.issued}`), links: [{ label: "Try the AI testing demo", href: "/#ai" }, ...certifications.map((c) => ({ label: `Verify ${c.issuer}`, href: c.url }))] },
   },
   {
     weight: 4,
     keys: ["contact", "email", "mail", "phone", "call", "hire", "hiring", "reach", "linkedin", "github", "available"],
-    reply: { title: "Contact Sai", body: [personal.email, personal.phone], links: [{ label: "Send a message", href: "#contact" }, { label: "Check a job description", href: "#fit" }, { label: "LinkedIn", href: personal.linkedin }, { label: "GitHub", href: personal.github }] },
+    reply: { title: "Contact Sai", body: [personal.email, personal.phone], links: [{ label: "Send a message", href: "/#contact" }, { label: "Check a job description", href: "/#fit" }, { label: "LinkedIn", href: personal.linkedin }, { label: "GitHub", href: personal.github }] },
   },
   {
     weight: 4,
     keys: ["problem", "challenge", "bug", "flaky", "webhook", "leak"],
-    reply: { title: "Problems I’ve solved", body: ["A memory leak at three times peak, flaky tests, late messages, and a two-day test run cut to three hours."], links: [{ label: "Watch the slides", href: "#solved" }] },
+    reply: { title: "Problems I’ve solved", body: ["A memory leak at three times peak, flaky tests, late messages, and a two-day test run cut to three hours."], links: [{ label: "Watch the slides", href: "/#solved" }] },
+  },
+  {
+    weight: 4,
+    keys: ["playbook", "checklist", "guide", "test idea", "test case"],
+    reply: { title: "Payment testing playbook", body: ["Checks for UPI, cards, refunds, settlement, load and AI that you can filter and copy."], links: [{ label: "Open the playbook", href: "/playbook" }] },
   },
   {
     weight: 5,
@@ -89,11 +97,11 @@ const TOPICS: { keys: string[]; weight: number; reply: Answer }[] = [
   {
     weight: 2,
     keys: ["job", "work", "company", "experience", "toucan", "role", "year", "employer"],
-    reply: { title: job.company, body: [`${job.role}, ${job.duration}`, job.contributions["UI Automation & Testing"][0]], links: [{ label: "Read more", href: "#experience" }] },
+    reply: { title: job.company, body: [`${job.role}, ${job.duration}`, job.contributions["UI Automation & Testing"][0]], links: [{ label: "Read more", href: "/#experience" }] },
   },
   { weight: 3, keys: ["education", "college", "degree", "study", "btech", "university"], reply: { title: education[0].degree, body: [`${education[0].institution}, ${education[0].duration}`] } },
   { weight: 3, keys: ["where", "location", "based", "city", "hyderabad"], reply: { title: "Location", body: [personal.location] } },
-  { weight: 2, keys: ["project", "portfolio"], reply: { title: "Projects", body: projects.map((p) => p.title), links: [{ label: "See the work", href: "#work" }] } },
+  { weight: 2, keys: ["project", "portfolio"], reply: { title: "Projects", body: projects.map((p) => p.title), links: [{ label: "See the work", href: "/#work" }] } },
   { weight: 2, keys: ["skill", "tool", "stack", "tech", "technology"], reply: { title: "Tools", body: skills.categories.slice(0, 5).map((c) => `${c.title}: ${c.skills.join(", ")}`) } },
   { weight: 1, keys: ["who", "about", "sai", "summary", "krishna", "bykani"], reply: { title: personal.name, body: [personal.summary] } },
 ];

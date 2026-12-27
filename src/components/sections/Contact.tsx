@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Send } from "lucide-react";
 import Heading from "@/components/Heading";
+import Footer from "@/components/Footer";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import data from "@/data/resumeData.json";
 import s from "./Contact.module.css";
 
-const { email, phone, location, linkedin, github, name } = data.personal;
+const { email, phone, linkedin, github } = data.personal;
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -83,13 +84,7 @@ export default function Contact() {
           </div>
         </div>
       </section>
-      <footer className={s.footer}>
-        <div className="wrap">
-          <span>{name}, {location}</span>
-          <span><a href="/resume">Résumé</a><a href="#top">Back to top</a></span>
-        </div>
-        <div className={s.bar} aria-hidden />
-      </footer>
+      <Footer />
     </>
   );
 }
