@@ -10,8 +10,37 @@ import s from "./Contact.module.css";
 
 const { email, phone, linkedin, github } = data.personal;
 
+const TOPICS = ["A full-time role", "Contract or freelance work", "A testing problem", "Just saying hello"];
+
+const cameFrom = () => {
+  try {
+    const host = new URL(document.referrer).hostname.replace(/^www\./, "");
+    return host === location.hostname ? "" : host;
+  } catch {
+    return "";
+  }
+};
+
+/** Backup: a free form service, used whenever my own email isn't available. */
+async function sendBackup(f: Record<string, string>) {
+  const body = new FormData();
+  const { name, email: from, company, topic, message } = f;
+  Object.entries({
+    Name: name, email: from, Company: company || "Not given", About: topic, Message: message, "Came from": cameFrom() || "Opened directly",
+    _subject: `${name}${company ? ` from ${company}` : ""}: ${topic}`,
+    _template: "box",
+    _captcha: "false",
+    _autoresponse: "Thank you for writing. Your message reached me safely. I read every one myself, and I’ll reply to this address.\n\nSai Krishna Bykani\nAutomation, Performance & AI Test Engineer\nhttps://saibykani-portfolio.vercel.app",
+  }).forEach(([k, v]) => body.append(k, v));
+  const res = await fetch(`https://formsubmit.co/ajax/${email}`, { method: "POST", body });
+  // The service can answer 200 and still refuse, so read what it says
+  const reply = await res.json().catch(() => null);
+  return res.ok && String(reply?.success) === "true";
+}
+
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [problem, setProblem] = useState("");
   const [copied, setCopied] = useState(false);
 
   const sent = useRef<HTMLHeadingElement>(null);
@@ -33,14 +62,16 @@ export default function Contact() {
     e.preventDefault();
     if (status === "sending") return;
     setStatus("sending");
-    const body = new FormData(e.currentTarget);
-    body.append("_subject", "New Portfolio Message!");
-    body.append("_captcha", "false");
+    setProblem("");
+    const fields = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${email}`, { method: "POST", body });
-      // The service can answer 200 and still refuse, so read what it says
-      const reply = await res.json().catch(() => null);
-      setStatus(res.ok && String(reply?.success) === "true" ? "sent" : "error");
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...fields, from: cameFrom() }) }).catch(() => null);
+      const reply = await res?.json().catch(() => null);
+      if (reply?.error) {
+        setProblem(reply.error);
+        return setStatus("error");
+      }
+      setStatus(reply?.sent || (await sendBackup(fields)) ? "sent" : "error");
     } catch {
       setStatus("error");
     }
@@ -76,8 +107,11 @@ export default function Contact() {
               <form onSubmit={submit} action={`https://formsubmit.co/${email}`} method="POST">
                 <label>Your name<input name="name" required autoComplete="name" /></label>
                 <label>Your email<input name="email" type="email" required autoComplete="email" /></label>
-                <label>Message<textarea name="message" required rows={5} /></label>
-                {status === "error" && <p className={s.error} role="alert">That didn’t send. Please email me directly instead.</p>}
+                <label>Company (optional)<input name="company" autoComplete="organization" maxLength={80} /></label>
+                <label>What’s it about?<select name="topic">{TOPICS.map((t) => <option key={t}>{t}</option>)}</select></label>
+                <label className={s.trap} aria-hidden="true">Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+                <label className={s.full}>Message<textarea name="message" required rows={5} /></label>
+                {status === "error" && <p className={s.error} role="alert">{problem || "That didn’t send. Please email me directly instead."}</p>}
                 <button type="submit" className="btn" aria-disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"} <Send aria-hidden /></button>
               </form>
             )}
