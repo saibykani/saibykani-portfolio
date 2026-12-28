@@ -44,7 +44,7 @@ export function createCity(canvas: HTMLCanvasElement): Terrain {
   const spots = mesh.instanceMatrix.array;
   const rows = Array.from({ length: ROWS + 1 }, () => new Float32Array(COLS));
   const now = new Float32Array(COLS * ROWS);
-  let W = 0, H = 0, raf = 0, last = 0, born = 0, every = 200, time = 0;
+  let W = 0, H = 0, raf = 0, nap = 0, last = 0, born = 0, every = 200, time = 0;
   const TALL = small ? 5 : 5.6;
 
   const draw = (dt: number) => {
@@ -68,8 +68,9 @@ export function createCity(canvas: HTMLCanvasElement): Terrain {
     renderer.render(scene, camera);
   };
   const loop = (t: number) => {
-    raf = requestAnimationFrame(loop);
-    if (small && t - last < 28) return;
+    // Phones sleep between frames instead of waking the page for each one
+    if (small) nap = window.setTimeout(() => (raf = requestAnimationFrame(loop)), 22);
+    else raf = requestAnimationFrame(loop);
     const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
     last = t;
     draw(dt);
@@ -102,12 +103,14 @@ export function createCity(canvas: HTMLCanvasElement): Terrain {
     },
     play(on) {
       cancelAnimationFrame(raf);
+      clearTimeout(nap);
       raf = 0;
       last = 0;
       if (on) raf = requestAnimationFrame(loop);
     },
     destroy() {
       cancelAnimationFrame(raf);
+      clearTimeout(nap);
       ro.disconnect();
       renderer.dispose();
     },

@@ -1,5 +1,5 @@
 import {
-  AmbientLight, BufferAttribute, CanvasTexture, CircleGeometry, Color, CustomBlending, CylinderGeometry, DirectionalLight, InstancedMesh, Object3D, ExtrudeGeometry, Group, Mesh,
+  AmbientLight, BufferAttribute, CanvasTexture, CircleGeometry, Color, CustomBlending, CylinderGeometry, DirectionalLight, InstancedMesh, MeshLambertMaterial, MeshMatcapMaterial, Object3D, ExtrudeGeometry, Group, Mesh,
   MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, OneMinusSrcAlphaFactor, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight,
   Scene, Shape, ShapeGeometry, SRGBColorSpace, TextureLoader, TorusGeometry, WebGLRenderer, ZeroFactor, AdditiveBlending, DoubleSide,
 } from "three";
@@ -118,6 +118,24 @@ function coinFace() {
   return t;
 }
 
+/** Polished metal painted on a ball. Phones use this in place of real reflections, which cost far more. */
+function polish() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const x = c.getContext("2d")!;
+  const g = x.createLinearGradient(20, 0, 80, 128);
+  g.addColorStop(0, "#ffffff");
+  g.addColorStop(0.3, "#dfe7f7");
+  g.addColorStop(0.5, "#7f93c4");
+  g.addColorStop(0.62, "#c5d0e8");
+  g.addColorStop(1, "#34466f");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+
 const out = (k: number) => 1 - (1 - Math.min(1, Math.max(0, k))) ** 4;
 const pop = (k: number) => { const x = Math.min(1, Math.max(0, k)) - 1; return 1 + 2.7 * x * x * x + 1.7 * x * x; };
 
@@ -129,22 +147,25 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
   const cut = await new TextureLoader().loadAsync(photo.currentSrc || photo.src);
   if (opts.cancelled()) return null;
   const small = window.innerWidth < 960;
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-  let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: false, powerPreference: "high-performance" });
+  let dpr = Math.min(window.devicePixelRatio || 1, small ? 1.3 : 1.75);
   renderer.setPixelRatio(dpr);
   const scene = new Scene();
-  const env = new PMREMGenerator(renderer);
-  scene.environment = env.fromScene(new RoomEnvironment(), 0.03).texture;
-  scene.environmentIntensity = 0.75;
+  const env = small ? null : new PMREMGenerator(renderer);
+  if (env) {
+    scene.environment = env.fromScene(new RoomEnvironment(), 0.03).texture;
+    scene.environmentIntensity = 0.75;
+  }
+  const matcap = small ? polish() : null;
   const camera = new PerspectiveCamera(30, 1, 200, 5000);
   camera.position.z = DISTANCE;
-  scene.add(new AmbientLight("#8ab4ff", 0.35));
+  scene.add(new AmbientLight(small ? "#dfe8ff" : "#8ab4ff", small ? 1.5 : 0.35));
   const key = new DirectionalLight("#ffffff", 2.4);
   key.position.set(-500, 900, 900);
   scene.add(key);
   const rim = new PointLight("#2f62e8", 6e6, 0, 2);
   rim.position.set(300, 200, -600);
-  scene.add(rim);
+  if (!small) scene.add(rim);
 
   // The portrait-shaped hole
   const hole = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: cut, transparent: true, depthWrite: false, blending: CustomBlending, blendSrc: ZeroFactor, blendDst: OneMinusSrcAlphaFactor, blendSrcAlpha: ZeroFactor, blendDstAlpha: OneMinusSrcAlphaFactor }));
@@ -171,9 +192,9 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
   const cards = Array.from({ length: COUNT }, (_, i) => {
     const look = LOOKS[i % LOOKS.length];
     const g = new Group();
-    g.add(new Mesh(bodyGeo, new MeshStandardMaterial({ color: look.to, metalness: 0.7, roughness: 0.3 })));
+    if (!small) g.add(new Mesh(bodyGeo, new MeshStandardMaterial({ color: look.to, metalness: 0.7, roughness: 0.3 })));
     const map = skins[i % LOOKS.length];
-    const mat = small ? new MeshStandardMaterial({ map, roughness: 0.3, metalness: 0.2 }) : new MeshPhysicalMaterial({ map, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
+    const mat = small ? new MeshLambertMaterial({ map }) : new MeshPhysicalMaterial({ map, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
     const front = new Mesh(faceGeo, mat), back = new Mesh(faceGeo, mat);
     front.position.z = 2.1;
     back.position.z = -2.1;
@@ -191,7 +212,7 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
   });
 
   // Coins
-  const coinGeo = new CylinderGeometry(30, 30, 7, 56);
+  const coinGeo = new CylinderGeometry(30, 30, 7, small ? 28 : 56);
   coinGeo.rotateX(Math.PI / 2);
   // Lay the design upright on both faces
   const cp = coinGeo.attributes.position, cn = coinGeo.attributes.normal, cu = coinGeo.attributes.uv as BufferAttribute;
@@ -200,7 +221,7 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
   coinGeo.clearGroups();
   const relief = coinFace();
   const metal = { color: "#dfe7f7", metalness: 1, roughness: 0.22 };
-  const capMat = new MeshStandardMaterial({ ...metal, roughness: 0.34, map: relief, bumpMap: relief, bumpScale: 6 });
+  const capMat = matcap ? new MeshMatcapMaterial({ matcap, map: relief }) : new MeshStandardMaterial({ ...metal, roughness: 0.34, map: relief, bumpMap: relief, bumpScale: 6 });
   const COINS = small ? 6 : 12;
   const purse = new InstancedMesh(coinGeo, capMat, COINS); // one draw call for all of them
   purse.frustumCulled = false;
@@ -213,8 +234,8 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
   // Scanner
   const gate = new Group();
   const glow = new MeshBasicMaterial({ color: "#8ab4ff" });
-  gate.add(new Mesh(new TorusGeometry(150, 3.2, 14, 96), glow));
-  const chrome = new Mesh(new TorusGeometry(161, 7, 18, 96), new MeshStandardMaterial({ color: "#b9c7e6", metalness: 1, roughness: 0.16 }));
+  gate.add(new Mesh(new TorusGeometry(150, 3.2, small ? 6 : 14, small ? 56 : 96), glow));
+  const chrome = new Mesh(new TorusGeometry(161, 7, small ? 10 : 18, small ? 56 : 96), matcap ? new MeshMatcapMaterial({ matcap }) : new MeshStandardMaterial({ color: "#b9c7e6", metalness: 1, roughness: 0.16 }));
   gate.add(chrome);
   const sheet = new MeshBasicMaterial({ color: "#2f62e8", transparent: true, opacity: 0.16, blending: AdditiveBlending, depthWrite: false, side: DoubleSide });
   const film = new Mesh(new CircleGeometry(148, 64), sheet);
@@ -302,7 +323,7 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
       // In shadow where the name is, so the letters stay easy to read
       const lit = small ? 1 : Math.min(1, Math.max(0.28, 1.15 + (x / rx) * 1.5));
       c.mat.color.setScalar(lit);
-      c.mat.envMapIntensity = lit;
+      if (c.mat instanceof MeshPhysicalMaterial) c.mat.envMapIntensity = lit;
       c.stamp.visible = c.stampAt > 0;
       if (c.stampAt > 0) c.stamp.scale.setScalar(Math.max(0.001, pop((time - c.stampAt) / 0.4)));
     }
@@ -325,28 +346,34 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
     if (!opts.still) gate.scale.setScalar(unit * (small ? 0.72 : 0.74) * Math.max(0.001, pop((time - 0.6) / 0.9)));
     renderer.render(scene, camera);
   };
-  let budget = 0, frames = 0;
+  let budget = 0, frames = 0, pace = small ? 28 : 0, nap = 0;
   const loop = (now: number) => {
-    raf = requestAnimationFrame(loop);
+    // Asking for every frame wakes the whole page each time, so phones sleep until the next one is due
+    if (pace) nap = window.setTimeout(() => (raf = requestAnimationFrame(loop)), pace - 6);
+    else raf = requestAnimationFrame(loop);
     const gap = last ? now - last : 33;
-    if (small && gap < 28) return;
     last = now;
     step(Math.min(gap, 50) / 1000);
     if (gap > 200) return;
     budget += gap;
     // Struggling for a while: draw fewer pixels
     if (++frames === 40) {
-      slow = budget / frames > (small ? 45 : 25) ? slow + 1 : 0;
+      slow = budget / frames > (pace ? pace + 14 : 25) ? slow + 1 : 0;
       budget = frames = 0;
       if (slow >= 2 && dpr > 0.8) {
         dpr = Math.max(0.75, dpr * 0.75);
         slow = 0;
         size();
+      } else if (slow >= 2 && pace < 45) {
+        // Still struggling: a steady slower rhythm looks better than an uneven one, and leaves room for scrolling
+        pace = 45;
+        slow = 0;
       }
     }
   };
   const sync = () => {
     cancelAnimationFrame(raf);
+    clearTimeout(nap);
     last = 0;
     if (!dead && seen && !document.hidden && !opts.still) raf = requestAnimationFrame(loop);
   };
@@ -361,7 +388,7 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
   // Prepare everything without holding up the page
   await renderer.compileAsync(scene, camera);
   if (opts.cancelled()) {
-    env.dispose();
+    env?.dispose();
     renderer.dispose();
     return null;
   }
@@ -370,7 +397,7 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
   ro.observe(canvas);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; onScroll(); sync(); });
   io.observe(canvas);
-  const lost = () => { dead = true; cancelAnimationFrame(raf); opts.onLost(); };
+  const lost = () => { dead = true; cancelAnimationFrame(raf); clearTimeout(nap); opts.onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
   document.addEventListener("visibilitychange", sync);
   if (!opts.still) {
@@ -384,6 +411,7 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);
+      clearTimeout(nap);
       ro.disconnect();
       io.disconnect();
       canvas.removeEventListener("webglcontextlost", lost);
@@ -391,7 +419,7 @@ export async function startHero(canvas: HTMLCanvasElement, photo: HTMLImageEleme
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerdown", onTap);
-      env.dispose();
+      env?.dispose();
       renderer.dispose();
     },
   };

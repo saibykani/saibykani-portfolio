@@ -28,6 +28,8 @@ export default function Hero() {
     const settled = document.readyState === "complete" ? Promise.resolve() : new Promise<unknown>((r) => window.addEventListener("load", r, { once: true }));
     settled
       .then(() => photo.current!.decode().catch(() => {}))
+      // On phones, wait for a quiet moment so the first scroll is never held up
+      .then(() => new Promise<void>((r) => ("requestIdleCallback" in window && window.innerWidth < 960 ? requestIdleCallback(() => r(), { timeout: 2500 }) : r())))
       .then(() => import("@/lib/hero3d"))
       .then(({ startHero }) => startHero(canvas.current!, photo.current!, { still: reducedMotion(), cancelled: () => dead, onReady: () => !dead && setOn(true), onLost: () => !dead && setOn(false) }))
       .then((h) => (dead ? h?.destroy() : (show = h)))
